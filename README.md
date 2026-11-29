@@ -66,6 +66,7 @@ Players sign in with their Battle.net account, add their characters, and join a 
   | 🎣 **Old Man and the Sea** | Highest Fishing skill |
   | 🩹 **Field Medic** | Highest First Aid skill |
   | 👥 **Altaholic** | Player title: most characters in the tavern, at least 2 |
+  | 🕹️ **He Who Has No Life** | Player title: highest combined level of their characters in the tavern |
   | 💀 **Corpse Runner** | Most total deaths |
   | 🪂 **Gravity Tester** | Most deaths from falling |
   | 🍺 **Regular** | Most drinks consumed |
