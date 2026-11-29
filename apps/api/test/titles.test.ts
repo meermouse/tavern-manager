@@ -106,6 +106,20 @@ describe('rankTitles', () => {
     expect(awardTitles(roster).size).toBe(0);
     expect(standings('altaholic', roster.slice(3))[0].holder).toBe(false);
   });
+
+  it('He Who Has No Life ranks players by their characters\' combined level', () => {
+    const rows = standings('no-life', [
+      { id: 'a1', user_id: 'u1', owner_name: 'Alice', statistics: null, level: 60 },
+      { id: 'a2', user_id: 'u1', owner_name: 'Alice', statistics: null, level: 12 },
+      { id: 'b1', user_id: 'u2', owner_name: 'Bob', statistics: null, level: 70 },
+      { id: 'b2', user_id: 'u2', owner_name: 'Bob', statistics: null, level: null },
+      { id: 'c1', user_id: 'u3', owner_name: 'Cat', statistics: null },
+    ]);
+    expect(rows.map((r) => [r.player.displayName, r.value, r.character, r.holder])).toEqual([
+      ['Alice', '72 levels combined', null, true],
+      ['Bob', '70 levels combined', null, false],
+    ]);
+  });
 });
 
 describe('new titles', () => {
@@ -204,7 +218,7 @@ describe('title routes', () => {
     expect(byId(grim.id).titles.map((a: { name: string }) => a.name)).toEqual(['The Ninja']);
     const titleKeys = detail.titles.map((t: { key: string }) => t.key);
     expect(titleKeys).toEqual([
-      'ninja', 'head-chef', 'old-man-sea', 'field-medic', 'altaholic', 'corpse-runner', 'gravity-tester',
+      'ninja', 'head-chef', 'old-man-sea', 'field-medic', 'altaholic', 'no-life', 'corpse-runner', 'gravity-tester',
       'regular', 'bunny-slayer', 'unimpressed', 'happy-camper', 'punching-bag', 'juiced', 'hello-there',
       'errand-runner', 'homebody', 'class-clown', 'tiny-violinist', 'the-butcher', 'not-useless', 'best-dressed', 'moneybags', 'town-crier', 'gone-fishin',
     ]);
@@ -230,7 +244,7 @@ describe('title routes', () => {
     // Leaving the tavern takes the title with it.
     await bob.del(`/api/taverns/${tavern.id}/characters/${grim.id}`);
     expect((await bob.get('/api/me')).body.titles).toEqual([]);
-    expect((await alice.get('/api/me')).body.titles.map((a: { key: string }) => a.key).sort()).toEqual(['head-chef', 'ninja']);
+    expect((await alice.get('/api/me')).body.titles.map((a: { key: string }) => a.key).sort()).toEqual(['head-chef', 'ninja', 'no-life']);
   });
 
   it('remembers the holder between requests, so matching their score doesn’t take the title', async () => {

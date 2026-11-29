@@ -20,6 +20,8 @@ export interface TitleCandidate {
   owner_name?: string;
   statistics: unknown;
   professions?: unknown;
+  /** Character level. */
+  level?: number | null;
   /** Blizzard's equipped item level. */
   item_level?: number | null;
   last_login_at?: Date | string | null;
@@ -35,6 +37,8 @@ export interface ScoreInput {
   professions: CharacterProfession[];
   /** How many characters this character's player has in the tavern. */
   playerCharacterCount: number;
+  /** The levels of this character's player's characters in the tavern added up, or `null` if none are known. */
+  playerTotalLevel: number | null;
   itemLevel: number | null;
   /** Days since the character last logged in, or `null` if Blizzard hasn't said. */
   daysSinceSeen: number | null;
@@ -215,6 +219,15 @@ export const TITLES: TitleDef[] = [
     holds: (n) => n >= ALTAHOLIC_MIN_CHARACTERS,
     format: (n) => `${n} character${n === 1 ? '' : 's'}`,
   },
+  {
+    key: 'no-life',
+    name: 'He Who Has No Life',
+    icon: '🕹️',
+    description: 'The player with the highest combined level of their characters in the tavern.',
+    subject: 'player',
+    score: ({ playerTotalLevel }) => playerTotalLevel,
+    format: (n) => `${plural(n, 'level')} combined`,
+  },
   statTitle('corpse-runner', 'Corpse Runner', '💀', 'Most deaths in the tavern.',
     ['Total deaths', /^total deaths$/i, /^deaths$/i], (n) => plural(n, 'death')),
   statTitle('gravity-tester', 'Gravity Tester', '🪂', 'Most deaths from falling in the tavern.',
@@ -320,13 +333,18 @@ function professionList(value: unknown): CharacterProfession[] {
  */
 export function rankTitles(characters: TitleCandidate[], incumbents: ReadonlyMap<string, Incumbent> = new Map()): TitleStandings[] {
   const perPlayer = new Map<string, number>();
-  for (const c of characters) perPlayer.set(c.user_id, (perPlayer.get(c.user_id) ?? 0) + 1);
+  const levelsPerPlayer = new Map<string, number>();
+  for (const c of characters) {
+    perPlayer.set(c.user_id, (perPlayer.get(c.user_id) ?? 0) + 1);
+    if (c.level != null) levelsPerPlayer.set(c.user_id, (levelsPerPlayer.get(c.user_id) ?? 0) + c.level);
+  }
   const inputs = characters.map((c) => ({
     c,
     input: {
       stats: statMap(c.statistics),
       professions: professionList(c.professions),
       playerCharacterCount: perPlayer.get(c.user_id) ?? 0,
+      playerTotalLevel: levelsPerPlayer.get(c.user_id) ?? null,
       itemLevel: c.item_level ?? null,
       daysSinceSeen: daysSince(c.last_login_at),
       feedPosts: c.feed_posts ?? null,
@@ -516,7 +534,7 @@ export function awardTitles(characters: TitleCandidate[], ranked = rankTitles(ch
 export async function userTitles(db: Db, userId: string) {
   const rows = await db.query<TitleCandidate & { tavern_id: string; tavern_name: string; name: string; surname: string }>(
     `select tc.tavern_id, t.name as tavern_name, c.id, c.user_id, c.name, c.surname, c.statistics, c.professions,
-       c.item_level, c.last_login_at, u.display_name as owner_name, ${FEED_POSTS_SQL} as feed_posts,
+       c.level, c.item_level, c.last_login_at, u.display_name as owner_name, ${FEED_POSTS_SQL} as feed_posts,
        ${TITLE_GEAR_VALUE_SQL} as gear_value
      from tavern_members m
      join taverns t on t.id = m.tavern_id
