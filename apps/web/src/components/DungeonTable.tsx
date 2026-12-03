@@ -91,7 +91,7 @@ function QuestCard({ quest }: { quest: DungeonQuest }) {
         </dl>
       )}
       <a className="qc-wowhead" href={wowheadQuestUrl(quest)} target="_blank" rel="noreferrer">
-        {quest.id ? 'View on Wowhead ↗' : 'Search Wowhead ↗'}
+        {quest.id || quest.foreverId ? 'View on Wowhead ↗' : 'Search Wowhead ↗'}
       </a>
     </div>
   );

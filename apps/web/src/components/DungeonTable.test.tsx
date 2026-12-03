@@ -142,8 +142,8 @@ describe('Dungeon quest markers', () => {
     const marker = within(row('Alcaz Prison')).getByText(/The Dragon's Journal/).closest('.quest-marker') as HTMLElement;
     fireEvent.click(marker);
     const card = within(screen.getByRole('tooltip'));
-    expect(card.getByRole('link', { name: /Search Wowhead/ }).getAttribute('href'))
-      .toBe('https://www.wowhead.com/classic/search?q=The%20Dragon\'s%20Journal');
+    expect(card.getByRole('link', { name: /View on Wowhead/ }).getAttribute('href'))
+      .toBe('https://www.wowhead.com/forever/quest=96772');
     fireEvent.pointerLeave(marker);
     fireEvent.blur(marker);
     act(() => { vi.runAllTimers(); });
@@ -183,7 +183,7 @@ describe('Dungeon quest markers', () => {
     act(() => { vi.runAllTimers(); });
     const card = within(screen.getByRole('tooltip'));
     expect(card.queryByText(/shareable/i)).toBeNull();
-    expect(card.getByRole('link', { name: /Search Wowhead/ })).toBeTruthy();
+    expect(card.getByRole('link', { name: /View on Wowhead/ }).getAttribute('href')).toBe('https://www.wowhead.com/forever/quest=96403');
   });
 
   it('shows no markers when the faction filter leaves no quests', () => {
