@@ -11,7 +11,7 @@
  * database (https://github.com/Questie/Questie, Database/Classic/classicQuestDB.lua at v9.0.0): shareable is the
  * QUEST_FLAGS_SHARABLE (8) bit of questFlags, and a chain follows the prerequisite links back to its first quest and
  * forward while exactly one quest follows on. The new Forever quests aren't in that database, so they have none of
- * this and link to a Wowhead search instead.
+ * this; they link to their page on Wowhead's WoW Forever database instead, by the ID the mmonster.co list links them to.
  */
 
 /** Which faction can pick the quest up. */
@@ -26,6 +26,8 @@ export interface DungeonQuest {
   faction: QuestFaction;
   /** The quest's ID, for its Wowhead page; missing for the new Forever quests. */
   id?: number;
+  /** For the new Forever quests: the quest's ID on Wowhead's WoW Forever database. */
+  foreverId?: number;
   /** Whether a party member can share it; unknown (missing) for the new Forever quests. */
   shareable?: boolean;
   /** Set when the quest is one step in a chain: its first and last quests and how many steps there are. */
@@ -41,7 +43,7 @@ export interface QuestRef {
   name: string;
 }
 
-type QuestDetails = Pick<DungeonQuest, 'id' | 'shareable' | 'chain'>;
+type QuestDetails = Pick<DungeonQuest, 'id' | 'foreverId' | 'shareable' | 'chain'>;
 
 const q = (
   name: string,
@@ -69,11 +71,11 @@ const ch = (length: number, firstId: number, firstName: string, lastId: number, 
 const orbOfSoranruk = cq(['Warlock'], 'The Orb of Soran\'ruk', 'Doan Karhan', 'The Barrens', 'Both', { id: 1740, shareable: true });
 const testOfRighteousness = cq(['Paladin'], 'The Test of Righteousness', 'Jordan Stilwell', 'Dun Morogh, outside the Ironforge gates', 'Alliance', { id: 1654, shareable: false, chain: ch(7, 1649, 'The Tome of Valor', 1806, 'The Test of Righteousness') });
 
-/** The quest's Wowhead page, or a Wowhead search for it when its ID isn't known. */
-export function wowheadQuestUrl(quest: { name: string; id?: number }): string {
-  return quest.id
-    ? `https://www.wowhead.com/classic/quest=${quest.id}`
-    : `https://www.wowhead.com/classic/search?q=${encodeURIComponent(quest.name)}`;
+/** The quest's Wowhead page (its WoW Forever page for the new Forever quests), or a Wowhead search for it when its ID isn't known. */
+export function wowheadQuestUrl(quest: { name: string; id?: number; foreverId?: number }): string {
+  if (quest.id) return `https://www.wowhead.com/classic/quest=${quest.id}`;
+  if (quest.foreverId) return `https://www.wowhead.com/forever/quest=${quest.foreverId}`;
+  return `https://www.wowhead.com/classic/search?q=${encodeURIComponent(quest.name)}`;
 }
 
 // Kill-the-four-bosses quests that need a trip through several Scarlet Monastery wings.
@@ -291,84 +293,84 @@ export const DUNGEON_QUESTS: Record<string, DungeonQuest[]> = {
 
   // New WoW Forever dungeons.
   'Hall of Thanes': [
-    q('A Visitor to Dun Morogh', 'Beldin Steelgrill', 'Dun Morogh', 'Alliance'),
-    q('Farsen\'s Watch', 'Earthseer Farsen', 'Dun Morogh', 'Alliance'),
-    q('Nip \'Em in the Bud', 'Earthseer Farsen', 'Dun Morogh', 'Alliance'),
-    q('An Ancient Grudge', 'Ghostly Attendant', 'Inside Hall of Thanes', 'Both'),
-    q('Important Heirlooms', 'Thom Filch', 'Ironforge', 'Both'),
-    q('The Restless Dead', 'Afadra Dunwall', 'Ironforge', 'Alliance'),
+    q('A Visitor to Dun Morogh', 'Beldin Steelgrill', 'Dun Morogh', 'Alliance', { foreverId: 96408 }),
+    q('Farsen\'s Watch', 'Earthseer Farsen', 'Dun Morogh', 'Alliance', { foreverId: 96392 }),
+    q('Nip \'Em in the Bud', 'Earthseer Farsen', 'Dun Morogh', 'Alliance', { foreverId: 96390 }),
+    q('An Ancient Grudge', 'Ghostly Attendant', 'Inside Hall of Thanes', 'Both', { foreverId: 96395 }),
+    q('Important Heirlooms', 'Thom Filch', 'Ironforge', 'Both', { foreverId: 96403 }),
+    q('The Restless Dead', 'Afadra Dunwall', 'Ironforge', 'Alliance', { foreverId: 96394 }),
   ],
   'Ruins of Lordaeron': [
-    q('Abominable Creatures', 'Captain Truman', 'Inside Ruins of Lordaeron', 'Alliance'),
-    q('A Frightened Request', 'Tabitha Heartweaver', 'Silverpine Forest', 'Horde'),
-    q('Light\'s Justice', 'Morbin Lightbane', 'Undercity', 'Horde'),
-    q('The Wrath of Rath\'mael', 'Deathguard Kristof', 'Tirisfal Glades', 'Horde'),
-    q('The New Plague', 'Theodore Griffs', 'Undercity', 'Horde'),
+    q('Abominable Creatures', 'Captain Truman', 'Inside Ruins of Lordaeron', 'Alliance', { foreverId: 95250 }),
+    q('A Frightened Request', 'Tabitha Heartweaver', 'Silverpine Forest', 'Horde', { foreverId: 92401 }),
+    q('Light\'s Justice', 'Morbin Lightbane', 'Undercity', 'Horde', { foreverId: 92421 }),
+    q('The Wrath of Rath\'mael', 'Deathguard Kristof', 'Tirisfal Glades', 'Horde', { foreverId: 92422 }),
+    q('The New Plague', 'Theodore Griffs', 'Undercity', 'Horde', { foreverId: 95216 }),
   ],
   'Excavation Site': [
-    q('Highland Hides', 'James Halloran', 'Wetlands', 'Alliance'),
-    q('Changing Tastes', 'Borstan', 'Orgrimmar', 'Horde'),
-    q('Dragonmaw Rumors', 'Zaruk', 'Arathi Highlands', 'Horde'),
-    q('Fallen in the Fen', 'Daewyn Songblade', 'Inside Excavation Site', 'Alliance'),
-    q('Heartwoven', 'Ardin Grassman', 'Inside Excavation Site', 'Alliance'),
-    q('Horrors in the Highland', 'Rethiel the Greenwarden', 'Wetlands', 'Alliance'),
-    q('Lost in the Thicket Things', 'Caitlin Grassman', 'Wetlands', 'Alliance'),
-    q('Open the Maw', 'Deathstalker Agent', 'Wetlands', 'Horde'),
-    q('Seeking Caitlin', 'Llana', 'Ashenvale', 'Alliance'),
-    q('Songblade Search', 'Dorin Songblade', 'Redridge Mountains', 'Alliance'),
+    q('Highland Hides', 'James Halloran', 'Wetlands', 'Alliance', { foreverId: 98815 }),
+    q('Changing Tastes', 'Borstan', 'Orgrimmar', 'Horde', { foreverId: 95697 }),
+    q('Dragonmaw Rumors', 'Zaruk', 'Arathi Highlands', 'Horde', { foreverId: 95663 }),
+    q('Fallen in the Fen', 'Daewyn Songblade', 'Inside Excavation Site', 'Alliance', { foreverId: 95795 }),
+    q('Heartwoven', 'Ardin Grassman', 'Inside Excavation Site', 'Alliance', { foreverId: 95809 }),
+    q('Horrors in the Highland', 'Rethiel the Greenwarden', 'Wetlands', 'Alliance', { foreverId: 95646 }),
+    q('Lost in the Thicket Things', 'Caitlin Grassman', 'Wetlands', 'Alliance', { foreverId: 95647 }),
+    q('Open the Maw', 'Deathstalker Agent', 'Wetlands', 'Horde', { foreverId: 95682 }),
+    q('Seeking Caitlin', 'Llana', 'Ashenvale', 'Alliance', { foreverId: 95737 }),
+    q('Songblade Search', 'Dorin Songblade', 'Redridge Mountains', 'Alliance', { foreverId: 95772 }),
   ],
   'City of Dalaran': [
-    q('Prison Break In', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde'),
-    q('A Green Sample', 'Shylamiir', 'Stormwind City', 'Alliance'),
-    q('Friend of the Kirin Tor', 'Image of Archmage Modera', 'Silverpine Forest', 'Alliance'),
-    q('Heart of Disruption', 'Image of Archmage Modera', 'Silverpine Forest', 'Alliance'),
-    q('Heart of Disruption', 'Image of Archmage Modera', 'Silverpine Forest', 'Horde'),
-    q('Opportunistic Education', 'Rexxie Copperclutch', null, 'Horde'),
-    q('Power Overwhelming', 'High Sorcerer Andromath', 'Stormwind City', 'Alliance'),
-    q('Shrewd Negotiations', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde'),
-    q('Source of Power', 'Doctor Martin Felben', 'Undercity', 'Horde'),
-    q('Starving Arcane', 'Image of Archmage Modera', 'Silverpine Forest', 'Alliance'),
-    q('The Grave Knight', 'Melisara', 'Hillsbrad Foothills', 'Horde'),
-    q('An Alarming Request', 'Emissary Jacques', 'Hillsbrad Foothills', 'Alliance'),
-    q('Key to the City', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde'),
-    q('Blood in the Streets', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde'),
+    q('Prison Break In', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde', { foreverId: 544 }),
+    q('A Green Sample', 'Shylamiir', 'Stormwind City', 'Alliance', { foreverId: 92456 }),
+    q('Friend of the Kirin Tor', 'Image of Archmage Modera', 'Silverpine Forest', 'Alliance', { foreverId: 92459 }),
+    q('Heart of Disruption', 'Image of Archmage Modera', 'Silverpine Forest', 'Alliance', { foreverId: 92458 }),
+    q('Heart of Disruption', 'Image of Archmage Modera', 'Silverpine Forest', 'Horde', { foreverId: 96984 }),
+    q('Opportunistic Education', 'Rexxie Copperclutch', null, 'Horde', { foreverId: 96987 }),
+    q('Power Overwhelming', 'High Sorcerer Andromath', 'Stormwind City', 'Alliance', { foreverId: 92489 }),
+    q('Shrewd Negotiations', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde', { foreverId: 97287 }),
+    q('Source of Power', 'Doctor Martin Felben', 'Undercity', 'Horde', { foreverId: 96988 }),
+    q('Starving Arcane', 'Image of Archmage Modera', 'Silverpine Forest', 'Alliance', { foreverId: 92457 }),
+    q('The Grave Knight', 'Melisara', 'Hillsbrad Foothills', 'Horde', { foreverId: 96986 }),
+    q('An Alarming Request', 'Emissary Jacques', 'Hillsbrad Foothills', 'Alliance', { foreverId: 92432 }),
+    q('Key to the City', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde', { foreverId: 93680 }),
+    q('Blood in the Streets', 'Magus Wordeen Voidglare', 'Hillsbrad Foothills', 'Horde', { foreverId: 92434 }),
   ],
   'The Drowned City': [
-    q('The Only Good Brinescale...', null, null, 'Horde'),
-    q('Ancient Gurubashi Idol', 'Mazu\'kon', 'Mulgore', 'Horde'),
-    q('Magics of the Drowned City', null, null, 'Alliance'),
-    q('Take Two With Water', 'Loremaster Dibbs', 'Hillsbrad Foothills', 'Alliance'),
-    q('The Drowned City', null, null, 'Horde'),
-    q('Ancient Gurubashi Secrets', null, null, 'Alliance'),
-    q('Shady Saltseers', null, null, 'Both'),
-    q('The Saltseer Captain', null, null, 'Both'),
+    q('The Only Good Brinescale...', null, null, 'Horde', { foreverId: 95776 }),
+    q('Ancient Gurubashi Idol', 'Mazu\'kon', 'Mulgore', 'Horde', { foreverId: 96774 }),
+    q('Magics of the Drowned City', null, null, 'Alliance', { foreverId: 95788 }),
+    q('Take Two With Water', 'Loremaster Dibbs', 'Hillsbrad Foothills', 'Alliance', { foreverId: 95787 }),
+    q('The Drowned City', null, null, 'Horde', { foreverId: 95775 }),
+    q('Ancient Gurubashi Secrets', null, null, 'Alliance', { foreverId: 97130 }),
+    q('Shady Saltseers', null, null, 'Both', { foreverId: 95789 }),
+    q('The Saltseer Captain', null, null, 'Both', { foreverId: 95791 }),
   ],
   'Krol’dok Stronghold': [
-    q('Key Ingredients', null, null, 'Horde'),
-    q('Key Ingredients', 'Alphonse Dumas', null, 'Alliance'),
-    q('Krol\'dok Moulding', null, null, 'Horde'),
-    q('Krol\'dok Moulding', null, null, 'Alliance'),
-    q('A Token of Vengeance', null, null, 'Horde'),
-    q('Curios of Curiosity', null, null, 'Alliance'),
-    q('Twilight Mementos', null, null, 'Alliance'),
-    q('Tome of Twilight', null, null, 'Horde'),
-    q('Tome of Twilight', null, null, 'Alliance'),
-    q('Eye of Mugg', null, null, 'Horde'),
-    q('Eye of Mugg', null, null, 'Alliance'),
-    q('Vengeance of the Highborne', null, null, 'Alliance'),
+    q('Key Ingredients', null, null, 'Horde', { foreverId: 94974 }),
+    q('Key Ingredients', 'Alphonse Dumas', null, 'Alliance', { foreverId: 94981 }),
+    q('Krol\'dok Moulding', null, null, 'Horde', { foreverId: 94973 }),
+    q('Krol\'dok Moulding', null, null, 'Alliance', { foreverId: 94980 }),
+    q('A Token of Vengeance', null, null, 'Horde', { foreverId: 94975 }),
+    q('Curios of Curiosity', null, null, 'Alliance', { foreverId: 94998 }),
+    q('Twilight Mementos', null, null, 'Alliance', { foreverId: 94983 }),
+    q('Tome of Twilight', null, null, 'Horde', { foreverId: 94972 }),
+    q('Tome of Twilight', null, null, 'Alliance', { foreverId: 94984 }),
+    q('Eye of Mugg', null, null, 'Horde', { foreverId: 94968 }),
+    q('Eye of Mugg', null, null, 'Alliance', { foreverId: 94982 }),
+    q('Vengeance of the Highborne', null, null, 'Alliance', { foreverId: 96771 }),
   ],
   'Alcaz Prison': [
-    q('The Dragon\'s Journal', null, null, 'Alliance'),
+    q('The Dragon\'s Journal', null, null, 'Alliance', { foreverId: 96772 }),
   ],
   'Blackmaw Hold': [
-    q('Get to the Roots of It', null, null, 'Horde'),
-    q('Get to the Roots of It', null, null, 'Alliance'),
-    q('Claws That Rend, Tusks that Gore', null, null, 'Both'),
-    q('Blackmaw Magic', null, null, 'Alliance'),
-    q('Blackmaw Magic', null, null, 'Horde'),
+    q('Get to the Roots of It', null, null, 'Horde', { foreverId: 92343 }),
+    q('Get to the Roots of It', null, null, 'Alliance', { foreverId: 92344 }),
+    q('Claws That Rend, Tusks that Gore', null, null, 'Both', { foreverId: 92069 }),
+    q('Blackmaw Magic', null, null, 'Alliance', { foreverId: 97173 }),
+    q('Blackmaw Magic', null, null, 'Horde', { foreverId: 97198 }),
   ],
   'Shaper’s Terrace': [
-    q('Crystalline Elements', null, null, 'Horde'),
+    q('Crystalline Elements', null, null, 'Horde', { foreverId: 95928 }),
   ],
 };
 
