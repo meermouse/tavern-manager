@@ -1,9 +1,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render as rtlRender, screen, waitFor, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DungeonRun, TavernCharacter } from '../api/client';
 import { keys } from '../api/hooks';
 import { knownBosses, localToday, tallyBosses, TavernDungeons } from './DungeonRuns';
+
+/** The finder links each dungeon to its page, so it needs a router. */
+const render = (ui: ReactElement) => rtlRender(ui, { wrapper: MemoryRouter });
 
 afterEach(() => {
   cleanup();

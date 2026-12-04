@@ -13,7 +13,38 @@ export interface Dungeon {
    * for the new WoW Forever ones the run log offers whatever names the tavern has logged before.
    */
   bosses?: string[];
+  /** The dungeon's zone ID in Wowhead's Classic database, for its page there (bosses, loot, quests); original dungeons only. */
+  wowheadZone?: number;
 }
+
+/** Wowhead Classic zone IDs for the original dungeons (see `Dungeon.wowheadZone`). The Scarlet Monastery wings share one. */
+const WOWHEAD_ZONES: Record<string, number> = {
+  'Ragefire Chasm': 2437,
+  'The Deadmines': 1581,
+  'Wailing Caverns': 718,
+  'Shadowfang Keep': 209,
+  'The Stockade': 717,
+  'Blackfathom Deeps': 719,
+  'Scarlet Monastery: Graveyard': 796,
+  Gnomeregan: 721,
+  'Scarlet Monastery: Library': 796,
+  'Razorfen Kraul': 491,
+  'Scarlet Monastery: Armory': 796,
+  'Scarlet Monastery: Cathedral': 796,
+  'Razorfen Downs': 722,
+  Uldaman: 1337,
+  "Zul'Farrak": 1176,
+  Maraudon: 2100,
+  'Sunken Temple': 1477,
+  'Blackrock Depths': 1584,
+  'Dire Maul: East': 2557,
+  'Lower Blackrock Spire': 1583,
+  'Dire Maul: West': 2557,
+  'Dire Maul: North': 2557,
+  Scholomance: 2057,
+  Stratholme: 2017,
+  'Upper Blackrock Spire': 1583,
+};
 
 /** Boss lists for the original dungeons (see `Dungeon.bosses`). */
 const BOSSES: Record<string, string[]> = {
@@ -124,7 +155,11 @@ export const dungeons: Dungeon[] = ([
   { name: 'Stratholme', minLevel: 58, maxLevel: 60, players: 5, faction: 'Both' },
   { name: 'Upper Blackrock Spire', minLevel: 58, maxLevel: 60, players: 10, faction: 'Both' },
   { name: 'Shaper’s Terrace', minLevel: 58, maxLevel: 60, players: 5, faction: 'Both' },
-] satisfies Dungeon[]).map((d): Dungeon => (BOSSES[d.name] ? { ...d, bosses: BOSSES[d.name] } : d));
+] satisfies Dungeon[]).map((d): Dungeon => ({
+  ...d,
+  ...(BOSSES[d.name] && { bosses: BOSSES[d.name] }),
+  ...(WOWHEAD_ZONES[d.name] && { wowheadZone: WOWHEAD_ZONES[d.name] }),
+}));
 
 export type DungeonListRow<T extends Character = Character> =
   | { type: 'dungeon'; dungeon: Dungeon; characters: T[] }
@@ -184,4 +219,19 @@ export function assignCharactersToDungeons<T extends Character>(characters: T[])
 /** The listed dungeon with this name, if any. */
 export function findDungeon(name: string): Dungeon | undefined {
   return dungeons.find((d) => d.name === name);
+}
+
+/** The dungeon's name for its page's URL, e.g. "scarlet-monastery-graveyard". */
+export function dungeonSlug(name: string): string {
+  return name.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/** The path of the dungeon's page. */
+export function dungeonPath(name: string): string {
+  return `/dungeons/${dungeonSlug(name)}`;
+}
+
+/** The listed dungeon whose page this slug names, if any. */
+export function findDungeonBySlug(slug: string): Dungeon | undefined {
+  return dungeons.find((d) => dungeonSlug(d.name) === slug);
 }
