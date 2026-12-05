@@ -1,6 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, type Character } from '../api/client';
+import { useMemo, type MouseEvent } from 'react';
+import { api, type TavernCharacter } from '../api/client';
 import { keys, useCharacters, useMe, useSetRoles } from '../api/hooks';
+import { useCharacterSelection } from '../characterSelection';
 import { AddCharacterForm } from '../components/AddCharacterForm';
 import { CharacterAvatar } from '../components/CharacterAvatar';
 import { CharacterLink } from '../components/CharacterLink';
@@ -8,8 +10,20 @@ import { CharacterLevel } from '../components/CharacterLevel';
 import { ClassName } from '../components/ClassName';
 import { ProfessionSlots } from '../components/ProfessionIcons';
 import { RolePicker } from '../components/RoleIcons';
+import { selectableRowProps } from '../components/selectableRow';
 
-function CharacterRow({ character }: { character: Character }) {
+// The row toggles the details pane on click; its controls shouldn't.
+const keepClick = (e: MouseEvent) => e.stopPropagation();
+
+function CharacterRow({
+  character,
+  selectedId,
+  onSelect,
+}: {
+  character: TavernCharacter;
+  selectedId: string | null;
+  onSelect: (character: TavernCharacter | null) => void;
+}) {
   const qc = useQueryClient();
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: keys.characters });
@@ -20,9 +34,9 @@ function CharacterRow({ character }: { character: Character }) {
   const setRoles = useSetRoles(character.id);
 
   return (
-    <tr>
+    <tr {...selectableRowProps(character, selectedId, onSelect)}>
       <td data-label="Character">
-        <CharacterLink character={character}>
+        <CharacterLink character={character} onDetails={() => onSelect(character)}>
           <span className="char-cell">
             <CharacterAvatar character={character} size="xs" />
             <strong>{character.name} {character.surname}</strong>
@@ -35,11 +49,11 @@ function CharacterRow({ character }: { character: Character }) {
       <td data-label="Race">{character.race ?? <span className="muted">—</span>}</td>
       <td data-label="Level"><CharacterLevel character={character} /></td>
       <td data-label="Professions"><ProfessionSlots professions={character.professions} /></td>
-      <td data-label="Roles">
+      <td data-label="Roles" onClick={keepClick}>
         <RolePicker roles={character.roles ?? []} onChange={(roles) => setRoles.mutate(roles)} />
         {setRoles.error && <p className="error small-text">{setRoles.error.message}</p>}
       </td>
-      <td className="actions">
+      <td className="actions" onClick={keepClick}>
         <button className="ghost small" onClick={() => refresh.mutate()} disabled={refresh.isPending}>
           {refresh.isPending ? 'Refreshing…' : 'Refresh'}
         </button>
@@ -67,6 +81,13 @@ export function MyCharactersPage() {
     mutationFn: api.importCharacters,
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.characters }),
   });
+  // Your characters as the details pane sees them (it shows the owner's role picker when they're yours).
+  const owned = useMemo<TavernCharacter[]>(() => {
+    const owner = me.data;
+    if (!owner) return [];
+    return (characters.data ?? []).map((c) => ({ ...c, ownerId: owner.id, ownerName: owner.displayName }));
+  }, [characters.data, me.data]);
+  const { details, selectedId, onSelect } = useCharacterSelection(undefined, owned);
 
   return (
     <div className="stack">
@@ -103,7 +124,8 @@ export function MyCharactersPage() {
         </section>
       </div>
 
-      <section>
+      <section className="stack roster">
+        {details}
         {characters.isPending && <p className="muted">Loading…</p>}
         {characters.error && <p className="error">{characters.error.message}</p>}
         {characters.data && characters.data.length === 0 && <p className="muted">No characters yet.</p>}
@@ -116,7 +138,9 @@ export function MyCharactersPage() {
                 </tr>
               </thead>
               <tbody>
-                {characters.data.map((c) => <CharacterRow key={c.id} character={c} />)}
+                {owned.map((c) => (
+                  <CharacterRow key={c.id} character={c} selectedId={selectedId} onSelect={onSelect} />
+                ))}
               </tbody>
             </table>
           </div>
