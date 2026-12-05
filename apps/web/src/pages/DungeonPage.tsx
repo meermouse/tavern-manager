@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useCharacters } from '../api/hooks';
 import type { Character } from '../api/client';
@@ -7,6 +8,7 @@ import { ClassName } from '../components/ClassName';
 import { QuestCard } from '../components/DungeonTable';
 import { dungeonPath, dungeons, findDungeonBySlug, type Dungeon } from '../dungeons';
 import { questsFor } from '../dungeonQuests';
+import { bossLoot, formatChance, qualityName, wowheadItemUrl, wowheadNpcUrl, type BossDrop } from '../bossLoot';
 import { POIS, ZONES } from '../map/azeroth';
 
 /** Where the dungeon's entrance is, from the world map's entrances; null when it isn't on the map yet. */
@@ -26,6 +28,99 @@ export function wowheadBossUrl(boss: string): string {
 export function wowheadDungeonUrl(dungeon: Dungeon): string {
   if (dungeon.wowheadZone) return `https://www.wowhead.com/classic/zone=${dungeon.wowheadZone}`;
   return `https://www.wowhead.com/forever/search?q=${encodeURIComponent(dungeon.name)}`;
+}
+
+function DropCard({ drop }: { drop: BossDrop }) {
+  const quality = qualityName(drop.quality);
+  return (
+    <li className={`boss-drop drop-${quality}`}>
+      <a className="boss-drop-link" href={wowheadItemUrl(drop.id)} target="_blank" rel="noreferrer">
+        <span className={`boss-drop-name quality q-${quality}`}>{drop.name}</span>
+        <span className="boss-drop-kind muted small-text">
+          {drop.kind}
+          {drop.quest && <span className="badge quest-drop">Quest</span>}
+        </span>
+      </a>
+      <span className="boss-drop-chance" title={drop.quest ? 'Drop chance while on the quest' : 'Drop chance per kill'}>
+        {formatChance(drop.chance)}
+      </span>
+      <span className="boss-drop-bar" aria-hidden="true">
+        <span style={{ width: `${Math.max(drop.chance, 2)}%` }} />
+      </span>
+    </li>
+  );
+}
+
+function BossPane({ dungeon, boss, number, open, onToggle }: {
+  dungeon: string; boss: string; number: number; open: boolean; onToggle: (open: boolean) => void;
+}) {
+  const record = bossLoot(dungeon, boss);
+  const drops = record?.loot ?? [];
+  return (
+    <li>
+      <details className="boss-pane" open={open} onToggle={(e) => onToggle(e.currentTarget.open)}>
+        <summary>
+          <span className="boss-number">{number}</span>
+          <strong className="boss-name">{boss}</strong>
+          <span className="muted small-text boss-drop-count">
+            {record ? (drops.length ? `${drops.length} drop${drops.length === 1 ? '' : 's'}` : 'No notable drops') : 'No loot on record'}
+          </span>
+        </summary>
+        <div className="boss-pane-body">
+          {drops.length > 0 ? (
+            <ul className="boss-loot">
+              {drops.map((drop) => <DropCard key={drop.id} drop={drop} />)}
+            </ul>
+          ) : (
+            <p className="muted small-text">
+              {record ? 'Nothing but grey and white items and coin.' : 'Its loot isn’t on record here.'}
+            </p>
+          )}
+          <p className="small-text boss-pane-link">
+            <a href={record ? wowheadNpcUrl(record.npc) : wowheadBossUrl(boss)} target="_blank" rel="noreferrer">
+              {boss} on Wowhead ↗
+            </a>
+          </p>
+        </div>
+      </details>
+    </li>
+  );
+}
+
+function Bosses({ dungeon, bosses }: { dungeon: string; bosses: string[] }) {
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const allOpen = open.size === bosses.length;
+  const toggle = (boss: string, isOpen: boolean) =>
+    setOpen((prev) => {
+      if (prev.has(boss) === isOpen) return prev;
+      const next = new Set(prev);
+      if (isOpen) next.add(boss); else next.delete(boss);
+      return next;
+    });
+  return (
+    <>
+      <div className="bosses-header">
+        <p className="muted small-text">
+          In rough kill order. Open a boss to see what it drops and the chance per kill; click an item for its Wowhead page.
+        </p>
+        <button className="ghost small" onClick={() => setOpen(allOpen ? new Set() : new Set(bosses))}>
+          {allOpen ? 'Collapse all' : 'Expand all'}
+        </button>
+      </div>
+      <ol className="dungeon-bosses">
+        {bosses.map((boss, i) => (
+          <BossPane
+            key={boss}
+            dungeon={dungeon}
+            boss={boss}
+            number={i + 1}
+            open={open.has(boss)}
+            onToggle={(isOpen) => toggle(boss, isOpen)}
+          />
+        ))}
+      </ol>
+    </>
+  );
 }
 
 function InRange({ dungeon, characters }: { dungeon: Dungeon; characters: Character[] }) {
@@ -113,17 +208,7 @@ export function DungeonPage() {
       <section className="card">
         <h2>Bosses</h2>
         {dungeon.bosses ? (
-          <>
-            <p className="muted small-text">In rough kill order. Each one links to its Wowhead page, which lists what it drops.</p>
-            <ol className="dungeon-bosses">
-              {dungeon.bosses.map((boss) => (
-                <li key={boss}>
-                  <strong>{boss}</strong>{' '}
-                  <a href={wowheadBossUrl(boss)} target="_blank" rel="noreferrer">Loot ↗</a>
-                </li>
-              ))}
-            </ol>
-          </>
+          <Bosses dungeon={dungeon.name} bosses={dungeon.bosses} />
         ) : (
           <p className="muted">
             This dungeon is new in WoW Forever and its bosses aren’t on record here yet.{' '}

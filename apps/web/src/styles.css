@@ -879,7 +879,43 @@ button.details-portrait.enlargeable:hover .enlarge-hint, button.details-portrait
 .dungeon-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 1rem 0; }
 .dungeon-facts dt { color: var(--muted); }
 .dungeon-facts dd { margin: 0; }
-.dungeon-bosses { display: grid; gap: 0.35rem; padding-left: 1.5rem; margin: 0.5rem 0 0; }
-.dungeon-bosses a { font-size: 0.85rem; }
+.bosses-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.bosses-header p { margin: 0; }
+.dungeon-bosses { list-style: none; display: grid; gap: 0.5rem; padding: 0; margin: 0.75rem 0 0; }
+.boss-pane { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-input); }
+.boss-pane > summary {
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.6rem 0.85rem; cursor: pointer; list-style: none;
+  border-radius: var(--radius);
+}
+.boss-pane > summary::-webkit-details-marker { display: none; }
+.boss-pane > summary::after { content: '▸'; margin-left: auto; color: var(--muted); transition: transform 0.15s; }
+.boss-pane[open] > summary::after { transform: rotate(90deg); }
+.boss-pane > summary:hover .boss-name, .boss-pane > summary:focus-visible .boss-name { color: var(--accent); }
+.boss-pane[open] > summary { border-bottom: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
+.boss-number {
+  display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none;
+  border: 1px solid var(--border); color: var(--muted); font-size: 0.8rem;
+}
+.boss-pane-body { padding: 0.75rem 0.85rem; }
+.boss-pane-body > p { margin: 0; }
+.boss-pane-link { margin-top: 0.6rem !important; }
+.boss-loot { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
+.boss-drop {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 0.15rem 0.6rem;
+  padding: 0.55rem 0.7rem 0.75rem; border: 1px solid var(--border); border-left: 3px solid currentColor;
+  border-radius: var(--radius); background: var(--bg-raised); overflow: hidden;
+}
+.boss-drop.drop-common, .boss-drop.drop-poor { border-left-color: var(--border); }
+.boss-drop.drop-uncommon { border-left-color: #1eff00; }
+.boss-drop.drop-rare { border-left-color: var(--q-rare); }
+.boss-drop.drop-epic { border-left-color: var(--q-epic); }
+.boss-drop.drop-legendary { border-left-color: var(--q-legendary); }
+.boss-drop-link { display: grid; gap: 0.15rem; text-decoration: none; min-width: 0; }
+.boss-drop-link:hover .boss-drop-name, .boss-drop-link:focus-visible .boss-drop-name { text-decoration: underline; }
+.boss-drop-kind { display: flex; align-items: center; gap: 0.4rem; }
+.boss-drop-kind .badge.quest-drop { margin-left: 0; color: #ffd27a; border-color: #ffd27a; }
+.boss-drop-chance { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.boss-drop-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.06); }
+.boss-drop-bar > span { display: block; height: 100%; background: var(--accent); opacity: 0.7; }
 .dungeon-quests { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
 .dungeon-quests > li { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.8rem; }
