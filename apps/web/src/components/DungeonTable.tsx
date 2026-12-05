@@ -1,10 +1,11 @@
+import { Link } from 'react-router';
 import type { Character } from '../api/client';
 import { CharacterLevel } from './CharacterLevel';
 import { CharacterAvatar } from './CharacterAvatar';
 import { CharacterLink } from './CharacterLink';
 import { ClassName } from './ClassName';
 import { RoleCounts, RoleIcons } from './RoleIcons';
-import { assignCharactersToDungeons } from '../dungeons';
+import { assignCharactersToDungeons, dungeonPath } from '../dungeons';
 import { questsFor, wowheadQuestUrl, type DungeonQuest, type QuestRef } from '../dungeonQuests';
 import { HoverCard } from './HoverCard';
 
@@ -57,7 +58,7 @@ function QuestLink({ quest, current }: { quest: QuestRef; current: DungeonQuest 
   );
 }
 
-function QuestCard({ quest }: { quest: DungeonQuest }) {
+export function QuestCard({ quest }: { quest: DungeonQuest }) {
   return (
     <div className="quest-card">
       <div className="qc-name">{quest.name}</div>
@@ -196,7 +197,7 @@ export function DungeonTable({
             <tr key={row.dungeon.name}>
               <td data-label="Dungeon">
                 <div className="dungeon-name">
-                  <strong>{row.dungeon.name}</strong>
+                  <Link className="dungeon-link" to={dungeonPath(row.dungeon.name)}><strong>{row.dungeon.name}</strong></Link>
                   <QuestMarkers dungeon={row.dungeon.name} faction={questFaction} />
                   {showTotals && <EligibleSummary characters={row.characters} />}
                   {onLogRun && (

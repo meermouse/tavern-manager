@@ -1,4 +1,6 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render as rtlRender, screen, within } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Character, Role } from '../api/client';
 import { DungeonTable } from './DungeonTable';
@@ -13,6 +15,9 @@ function char(name: string, level: number | null, roles: Role[] = []): Character
     level, status: level == null ? 'pending' : 'ok', syncError: null, lastSyncedAt: null, roles,
   };
 }
+
+/** Dungeon names link to their pages, so the table needs a router. */
+const render = (ui: ReactElement) => rtlRender(ui, { wrapper: MemoryRouter });
 
 const row = (dungeon: string) => screen.getByText(dungeon).closest('tr')!;
 
@@ -189,5 +194,13 @@ describe('Dungeon quest markers', () => {
   it('shows no markers when the faction filter leaves no quests', () => {
     render(<DungeonTable characters={[]} questFaction="Alliance" />);
     expect(within(row('Shaper’s Terrace')).queryByRole('list', { name: /quests? for/ })).toBeNull();
+  });
+});
+
+describe('DungeonTable dungeon links', () => {
+  it('links each dungeon to its page', () => {
+    render(<DungeonTable characters={[]} />);
+    expect(screen.getByRole('link', { name: 'Scarlet Monastery: Graveyard' }).getAttribute('href')).toBe('/dungeons/scarlet-monastery-graveyard');
+    expect(screen.getByRole('link', { name: 'Krol’dok Stronghold' }).getAttribute('href')).toBe('/dungeons/kroldok-stronghold');
   });
 });

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { useMe } from './api/hooks';
 import { Layout } from './components/Layout';
+import { DungeonPage } from './pages/DungeonPage';
 import { MyDungeonsPage } from './pages/MyDungeonsPage';
 import { JoinPage } from './pages/JoinPage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
@@ -30,6 +31,7 @@ export function App() {
       <Route path="/taverns/:id/:view?/:sub?" element={<RequireAuth><TavernDetailPage /></RequireAuth>} />
       <Route path="/characters" element={<RequireAuth><MyCharactersPage /></RequireAuth>} />
       <Route path="/dungeons" element={<RequireAuth><MyDungeonsPage /></RequireAuth>} />
+      <Route path="/dungeons/:slug" element={<RequireAuth><DungeonPage /></RequireAuth>} />
       <Route path="/leaderboard" element={<RequireAuth><LeaderboardPage /></RequireAuth>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
