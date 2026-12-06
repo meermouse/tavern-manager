@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dungeons, dungeonSlug, findDungeonBySlug } from '../dungeons';
-import { bossLoot } from '../bossLoot';
+import { bossLoot, dungeonLoot } from '../bossLoot';
 import { DungeonPage } from './DungeonPage';
 
 vi.mock('../api/hooks', () => ({
@@ -47,13 +47,21 @@ describe('dungeon slugs', () => {
 });
 
 describe('boss loot', () => {
-  it('has a loot table for every boss of the original dungeons, except the group events', () => {
+  it('has bosses and loot for every dungeon, the new Forever ones included', () => {
     for (const d of dungeons) {
-      for (const boss of d.bosses ?? []) {
-        if (boss === 'Ring of Law' || boss === 'The Seven') continue;
-        expect(bossLoot(d.name, boss), `${d.name}: ${boss}`).toBeDefined();
-      }
+      expect(d.bosses?.length, d.name).toBeGreaterThan(0);
+      expect(dungeonLoot(d.name).some((b) => b.loot.length), d.name).toBe(true);
     }
+  });
+
+  it('uses the Forever qualities and new drops, keeping the Classic odds where the item is the same', () => {
+    const taragaman = bossLoot('Ragefire Chasm', 'Taragaman the Hungerer')!;
+    const felblade = taragaman.loot.find((d) => d.name === 'Cursed Felblade')!;
+    expect(felblade.quality).toBe(3);
+    expect(felblade.chance).toBe(20);
+    const scepter = bossLoot('Ragefire Chasm', 'Oggleflint')!.loot.find((d) => d.name === 'Trogg Scepter')!;
+    expect(scepter.quality).toBe(3);
+    expect(scepter.chance).toBeUndefined();
   });
 });
 
@@ -66,16 +74,18 @@ describe('DungeonPage', () => {
     expect(screen.getByRole('link', { name: /Full dungeon guide/ }).getAttribute('href')).toBe('https://www.wowhead.com/classic/zone=1581');
 
     const panes = document.querySelectorAll<HTMLDetailsElement>('.boss-pane');
-    expect(panes).toHaveLength(7);
+    // The seven bosses, then Miner Johnson, a rare spawn with loot.
+    expect(panes).toHaveLength(8);
+    expect(within(panes[7]).getByText('Rare spawn')).toBeTruthy();
     const vanCleef = panes[5];
     expect(vanCleef.open).toBe(false);
     expect(within(vanCleef).getByText('Edwin VanCleef')).toBeTruthy();
     // Each drop is a card with its chance per kill and a link to the item.
     const cape = within(vanCleef).getByText('Cape of the Brotherhood').closest('li')!;
     expect(cape.textContent).toContain('30%');
-    expect(cape.querySelector('a')!.getAttribute('href')).toBe('https://www.wowhead.com/classic/item=5193');
+    expect(cape.querySelector('a')!.getAttribute('href')).toBe('https://www.wowhead.com/forever/item=5193');
     expect(within(vanCleef).getByRole('link', { name: 'Edwin VanCleef on Wowhead ↗' }).getAttribute('href'))
-      .toBe('https://www.wowhead.com/classic/npc=639');
+      .toBe('https://www.wowhead.com/forever/npc=639');
 
     fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
     expect([...panes].every((p) => p.open)).toBe(true);
@@ -88,10 +98,13 @@ describe('DungeonPage', () => {
     expect(screen.getByText('✔ Done')).toBeTruthy();
   });
 
-  it('points a new WoW Forever dungeon to Wowhead for its bosses', () => {
+  it('shows a new WoW Forever dungeon’s bosses and loot, with unknown odds as a question mark', () => {
     open('/dungeons/kroldok-stronghold');
     expect(screen.getByText('New in WoW Forever')).toBeTruthy();
-    expect(screen.getByText(/bosses aren’t on record here yet/)).toBeTruthy();
+    const panes = document.querySelectorAll<HTMLDetailsElement>('.boss-pane');
+    expect(panes).toHaveLength(5);
+    expect(within(panes[0]).getByText('Slavecrusher Grox')).toBeTruthy();
+    expect(panes[0].querySelector('.boss-drop-chance.unknown')!.textContent).toBe('?');
   });
 
   it('says so for an unknown dungeon', () => {

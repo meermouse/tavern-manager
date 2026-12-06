@@ -9,8 +9,8 @@ export interface Dungeon {
   players: number;
   faction: DungeonFaction;
   /**
-   * The dungeon's bosses, in rough kill order, for the run log's checklist. Only the original dungeons have a list;
-   * for the new WoW Forever ones the run log offers whatever names the tavern has logged before.
+   * The dungeon's bosses, in rough kill order, for the run log's checklist and the dungeon page. The run log also offers
+   * whatever other names the tavern has logged before.
    */
   bosses?: string[];
   /** The dungeon's zone ID in Wowhead's Classic database, for its page there (bosses, loot, quests); original dungeons only. */
@@ -120,6 +120,29 @@ const BOSSES: Record<string, string[]> = {
   ],
 };
 
+/** Boss lists for the new WoW Forever dungeons, from mmonster.co's dungeon guides: the main bosses plus event encounters with loot. */
+const FOREVER_BOSSES: Record<string, string[]> = {
+  'Hall of Thanes': ['Faldrim Anvilmar', 'Magmatus', 'Plunder', 'Durgen Dirgehammer'],
+  'Ruins of Lordaeron': ['The Baron', 'Witherfang', 'The Abandoned', 'Bjork', 'Viktor the Vile', "Rath'mael"],
+  'Excavation Site': ['Saltspine', 'Shadetooth', 'Highland Horror', 'Relic Guardian'],
+  'City of Dalaran': [
+    'Atrexis the Grave Knight', 'Arcane Anomaly', 'Mana Devourer', 'Fel Ancient', 'Unstable Sentinel',
+    'Arcanic Enigma', 'Shade of the Archmage',
+  ],
+  'The Drowned City': [
+    "Zul'Alai", "Var'Taka", 'Captain Dreadrise', 'Deathless Marrow', "Min'loth the Serpent", 'Primeval Elemental',
+  ],
+  'Krol’dok Stronghold': [
+    'Slavecrusher Grox', 'Twilight Commander Zarmok', 'War Handler Ashka', "Nar'gurk", 'Overlord Mugg',
+  ],
+  'Alcaz Prison': ['Overseer Wrex', "Tidemistress Ca'zass", 'Katerina the Cleaner', 'The Questioner', 'Blazeroar'],
+  'Blackmaw Hold': [
+    'Withermaw', 'Impaan the Imprisoner', 'Elder Shaman Bloodmane', 'Bonesnout the Unbroken', 'Blackmaw Behemoth',
+    'Unbound Spirit', 'Varrox Bleakhoof',
+  ],
+  'Shaper’s Terrace': ['Nanaya', 'Cinder', 'Titanosaur', 'Thunderhoof', 'Venomridge', 'Direhorn Matriarch'],
+};
+
 export const dungeons: Dungeon[] = ([
   { name: 'Ragefire Chasm', minLevel: 13, maxLevel: 18, players: 5, faction: 'Horde' },
   { name: 'Hall of Thanes', minLevel: 13, maxLevel: 18, players: 5, faction: 'Both' },
@@ -157,7 +180,7 @@ export const dungeons: Dungeon[] = ([
   { name: 'Shaper’s Terrace', minLevel: 58, maxLevel: 60, players: 5, faction: 'Both' },
 ] satisfies Dungeon[]).map((d): Dungeon => ({
   ...d,
-  ...(BOSSES[d.name] && { bosses: BOSSES[d.name] }),
+  ...((BOSSES[d.name] ?? FOREVER_BOSSES[d.name]) && { bosses: BOSSES[d.name] ?? FOREVER_BOSSES[d.name] }),
   ...(WOWHEAD_ZONES[d.name] && { wowheadZone: WOWHEAD_ZONES[d.name] }),
 }));
 
