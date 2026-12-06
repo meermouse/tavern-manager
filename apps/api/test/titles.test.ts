@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { awardTitles, needPercent, rankTitles } from '../src/titles.js';
+import { syncStatistics } from '../src/sync.js';
+import type { BlizzardClient } from '../src/blizzard/client.js';
 import { setup } from './helpers.js';
 
 const rolls = (need: number, greed: number) => ({ 'Need rolls made on loot': need, 'Greed rolls made on loot': greed });
@@ -35,6 +37,14 @@ describe('awardTitles', () => {
 });
 
 describe('rankTitles', () => {
+  it('leaves The Ninja out while no one has loot roll statistics, and brings it back when someone does', () => {
+    const keys = (chars: Parameters<typeof rankTitles>[0]) => rankTitles(chars).map((t) => t.key);
+    expect(keys([{ id: 'a', user_id: 'u1', statistics: { 'Total deaths': 3 } }])).not.toContain('ninja');
+    // Other titles still show, greyed out, with no one in the running.
+    expect(keys([])).toContain('head-chef');
+    expect(keys([{ id: 'a', user_id: 'u1', statistics: rolls(5, 5) }])).toContain('ninja');
+  });
+
   const tied = [
     { id: 'a', user_id: 'u1', name: 'Ann', owner_name: 'P1', statistics: rolls(1, 9) },
     { id: 'b', user_id: 'u2', name: 'Bob', owner_name: 'P2', statistics: rolls(5, 5) },
@@ -357,5 +367,22 @@ describe('title routes', () => {
     expect(posts).toHaveLength(3);
     expect(posts[0].character!.id).toBe(judy.id);
     expect(posts[0].data.previous).toBeNull();
+  });
+});
+
+describe('syncStatistics', () => {
+  it('merges new counters into the stored ones, so a category Blizzard stops sending keeps its last values', async () => {
+    const { login, db } = await setup();
+    const alice = await login('Alice#1234');
+    const judy = (await alice.post('/api/characters', { name: 'Judgement', surname: 'Judy' })).body;
+    await db.query('update characters set statistics = $2::jsonb, statistics_synced_at = null where id = $1', [
+      judy.id,
+      JSON.stringify({ ...rolls(12, 3), 'Total deaths': 4 }),
+    ]);
+    const [row] = await db.query<Parameters<typeof syncStatistics>[2]>('select * from characters where id = $1', [judy.id]);
+    // Blizzard's answer no longer has the Loot category.
+    const blizzard = { getStatistics: async () => ({ 'Total deaths': 9 }) } as unknown as BlizzardClient;
+    const updated = await syncStatistics(db, blizzard, row, null);
+    expect(updated.statistics).toEqual({ ...rolls(12, 3), 'Total deaths': 9 });
   });
 });

@@ -57,6 +57,11 @@ export interface TitleDef {
   lowestWins?: boolean;
   /** The score; `null` = not eligible (no data yet). */
   score: (input: ScoreInput) => number | null;
+  /**
+   * Leave the title out altogether while no one has a score, for titles built on data Blizzard may stop sending
+   * (rather than showing it greyed out with empty standings). It comes back as soon as anyone scores again.
+   */
+  hiddenWithoutScores?: boolean;
   /** Whether the leading score is good enough to hold the title. Default: above 0. */
   holds?: (score: number) => boolean;
   /** Human-readable score. */
@@ -181,6 +186,8 @@ export const TITLES: TitleDef[] = [
     subject: 'character',
     score: ({ stats }) => needPercent(stats),
     format: (p) => `${p.toFixed(1)}% need rolls`,
+    // WoW Forever's statistics stopped including the Loot category (need/greed rolls) in late 2026.
+    hiddenWithoutScores: true,
   },
   {
     key: 'head-chef',
@@ -352,7 +359,7 @@ export function rankTitles(characters: TitleCandidate[], incumbents: ReadonlyMap
     },
   }));
 
-  return TITLES.map((def) => {
+  return TITLES.flatMap((def): TitleStandings[] => {
     type Row = Omit<TitleStanding, 'rank' | 'holder' | 'value'>;
     let rows: Row[] = [];
     for (const { c, input } of inputs) {
@@ -376,6 +383,7 @@ export function rankTitles(characters: TitleCandidate[], incumbents: ReadonlyMap
         (a.character?.name ?? '').localeCompare(b.character?.name ?? '') ||
         a.player.displayName.localeCompare(b.player.displayName),
     );
+    if (def.hiddenWithoutScores && !rows.length) return [];
     const holds = def.holds ?? ((s: number) => s > 0);
     const subjectId = (r: Row) => r.character?.id ?? r.player.userId;
     const leaders = rows.filter((r) => r.score === rows[0].score);
@@ -393,7 +401,7 @@ export function rankTitles(characters: TitleCandidate[], incumbents: ReadonlyMap
       return { ...r, rank, holder: subjectId(r) === holderId, value: def.format(r.score) };
     });
     const keptSince = holderId && incumbent?.subjectId === holderId ? incumbent.since : null;
-    return {
+    return [{
       key: def.key,
       name: def.name,
       icon: def.icon,
@@ -403,7 +411,7 @@ export function rankTitles(characters: TitleCandidate[], incumbents: ReadonlyMap
       standings,
       holderSince: holderId ? (keptSince ?? new Date()).toISOString() : null,
       tiedLeaders: !holderId && rows.length && holds(rows[0].score) && leaders.length > 1 ? leaders.length : 0,
-    };
+    }];
   });
 }
 
@@ -432,6 +440,11 @@ export async function tavernTitles(db: Db, tavernId: string, characters: TitleCa
   const announce = !!tavern?.titles_baseline_at;
   if (!announce && ranked.some((t) => holderOf(t))) {
     await db.query('update taverns set titles_baseline_at = now() where id = $1 and titles_baseline_at is null', [tavernId]);
+  }
+  // A title left out of the ranking (hidden while no one scores) has no holder.
+  const gone = [...incumbents.keys()].filter((key) => !ranked.some((t) => t.key === key));
+  if (gone.length) {
+    await db.query('delete from tavern_title_holders where tavern_id = $1 and title_key = any($2::text[])', [tavernId, gone]);
   }
   for (const t of ranked) {
     const holder = holderOf(t);
