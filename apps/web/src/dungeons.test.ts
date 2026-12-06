@@ -72,7 +72,7 @@ describe('assignCharactersToDungeons', () => {
 describe('dungeon bosses', () => {
   it('only names bosses for listed dungeons, without duplicates', () => {
     expect(findDungeon('Ragefire Chasm')?.bosses).toContain('Taragaman the Hungerer');
-    expect(findDungeon('Hall of Thanes')?.bosses).toBeUndefined();
+    expect(findDungeon('Hall of Thanes')?.bosses).toContain('Faldrim Anvilmar');
     for (const d of dungeons) {
       if (d.bosses) expect(new Set(d.bosses).size).toBe(d.bosses.length);
     }
@@ -85,7 +85,7 @@ describe('dungeon quests', () => {
   });
 
   it('has an ID and sharing details for every original Classic quest', () => {
-    const classic = Object.entries(DUNGEON_QUESTS).filter(([name]) => findDungeon(name)?.bosses).flatMap(([, quests]) => quests);
+    const classic = Object.entries(DUNGEON_QUESTS).filter(([name]) => findDungeon(name)?.wowheadZone).flatMap(([, quests]) => quests);
     expect(classic.length).toBeGreaterThan(100);
     for (const quest of classic) {
       expect(quest.id, quest.name).toBeTypeOf('number');
