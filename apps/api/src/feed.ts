@@ -1,3 +1,4 @@
+import { itemInfo } from './auctionActivity.js';
 import type { BlizzardClient, CompletedAchievement, EquippedItem } from './blizzard/client.js';
 import type { Db } from './db.js';
 import { IMAGE_ERROR_SQL, IMAGE_STATUS_SQL } from './images/jobs.js';
@@ -23,7 +24,7 @@ export type FeedKind =
  * Bump when `parseEquipment` starts keeping more detail, so gear saved by an older version is re-fetched once
  * instead of waiting for the character's next login. 2 = tooltip details (stats, effects, ...). 3 = vendor sell price.
  */
-export const EQUIPMENT_VERSION = 3;
+export const EQUIPMENT_VERSION = 4;
 
 /** Item qualities worth a post. */
 export const NOTABLE_QUALITIES = new Set(['RARE', 'EPIC', 'LEGENDARY', 'ARTIFACT']);
@@ -135,6 +136,7 @@ export async function detectProgress(
     blizzard.getEquipment && (() => blizzard.getEquipment!(row.region, row.name, row.surname)),
   );
   if (items) {
+    await fillItemLevels(db, blizzard, row.region, items);
     // Keep the full set for the character details pane.
     await db.query(
       'update characters set equipment = $2::jsonb, equipment_synced_at = now(), equipment_version = $3 where id = $1',
@@ -149,6 +151,27 @@ export async function detectProgress(
     blizzard.getAchievements && (() => blizzard.getAchievements!(row.region, row.name, row.surname)),
   );
   if (achievements) await detectAchievements(db, row, achievements);
+}
+
+/** Most item lookups to spend filling in one character's missing item levels. */
+const ITEM_LEVEL_LOOKUPS = 20;
+
+/**
+ * Blizzard's Classic equipment response often leaves out an item's level. Fill those in (in place) from the item
+ * data: the cache, or a lookup for items we haven't seen. Items still unknown are left without one.
+ */
+export async function fillItemLevels(db: Db, blizzard: BlizzardClient, region: string, items: EquippedItem[]): Promise<void> {
+  const ids = [...new Set(items.filter((i) => i.itemLevel == null).map((i) => i.id))];
+  if (!ids.length) return;
+  try {
+    const info = await itemInfo(db, blizzard, region, ids, { details: true, budget: ITEM_LEVEL_LOOKUPS, placeholders: false });
+    for (const i of items) {
+      const level = info.get(i.id)?.itemLevel;
+      if (i.itemLevel == null && typeof level === 'number' && level > 0) i.itemLevel = level;
+    }
+  } catch (err) {
+    console.warn('Item level lookup failed:', err instanceof Error ? err.message : err);
+  }
 }
 
 // ---- Reading the feed ----

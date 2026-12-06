@@ -10,11 +10,13 @@ interface FakeState {
   lastLoginAt: Date | null;
   equipmentError?: boolean;
   mediaError?: boolean;
+  /** Item levels the item API knows, by id. With none, the fake has no item API. */
+  itemLevels?: Record<number, number>;
 }
 
 /** A Blizzard client whose answers the test controls. */
 function fakeBlizzard(state: FakeState) {
-  const calls = { equipment: 0, achievements: 0, media: 0 };
+  const calls = { equipment: 0, achievements: 0, media: 0, items: 0 };
   const client: BlizzardClient = {
     async getCharacter(_region, name, surname) {
       return { name, surname, class: 'Mage', race: 'Gnome', level: state.level, ruleset: 'Normal', lastLoginAt: state.lastLoginAt };
@@ -30,6 +32,11 @@ function fakeBlizzard(state: FakeState) {
     async getAchievements() {
       calls.achievements++;
       return state.achievements;
+    },
+    async getItem(_region, id) {
+      calls.items++;
+      const level = state.itemLevels?.[id];
+      return level == null ? null : { id, name: `Item ${id}`, quality: 'COMMON', itemLevel: level, requiredLevel: 0, itemClass: 'Armor' };
     },
     async getMedia() {
       calls.media++;
@@ -149,12 +156,12 @@ describe('activity feed', () => {
     const login = new Date('2026-11-01T00:00:00Z');
     const state: FakeState = { level: 40, items: [], achievements: [], lastLoginAt: login };
     const w = await world(state);
-    expect(w.calls).toEqual({ equipment: 1, achievements: 1, media: 1 });
+    expect(w.calls).toEqual({ equipment: 1, achievements: 1, media: 1, items: 0 });
     await w.resync();
-    expect(w.calls).toEqual({ equipment: 1, achievements: 1, media: 1 });
+    expect(w.calls).toEqual({ equipment: 1, achievements: 1, media: 1, items: 0 });
     state.lastLoginAt = new Date('2026-11-02T00:00:00Z');
     await w.resync();
-    expect(w.calls).toEqual({ equipment: 2, achievements: 2, media: 2 });
+    expect(w.calls).toEqual({ equipment: 2, achievements: 2, media: 2, items: 0 });
   });
 
   it('re-fetches gear saved by an older parser once, even without a new login', async () => {
@@ -290,5 +297,28 @@ describe('activity feed', () => {
     await w.db.query(`update characters set media_synced_at = now() - interval '2 days'`);
     const row = await w.resync();
     expect(row).toMatchObject({ status: 'ok', avatar_url: 'https://render.example/2-avatar.jpg' });
+  });
+
+  it('fills in item levels the equipment response leaves out, from the item API', async () => {
+    const state: FakeState = {
+      level: 20,
+      items: [{ ...item(1, 'UNCOMMON'), itemLevel: null }, { ...item(2, 'RARE'), itemLevel: null }, item(3, 'COMMON')],
+      achievements: [],
+      lastLoginAt: new Date(1000),
+      itemLevels: { 1: 24 },
+    };
+    const w = await world(state);
+    const details = (await w.alice.get(`/api/taverns/${w.tavern.id}/characters/${w.ch.id}`)).body;
+    expect(details.equipment.map((i: { id: number; itemLevel: number | null }) => [i.id, i.itemLevel])).toEqual([
+      [1, 24],
+      [2, null], // unknown to the item API too
+      [3, 60], // already had one: not looked up
+    ]);
+    expect(w.calls.items).toBe(2);
+
+    // Known items come from the cache next time.
+    state.lastLoginAt = new Date(2000);
+    await w.resync();
+    expect(w.calls.items).toBe(3); // only item 2, still unknown, is asked about again
   });
 });
