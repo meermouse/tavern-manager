@@ -284,17 +284,17 @@ export function WorldMap() {
             ))}
 
           {zoomedIn &&
-            ZONE_SHAPES.filter((z) => z.continent === activeContinent).map((z) => (
-              <text
-                key={z.id}
-                x={z.seed[0]}
-                y={z.seed[1]}
-                fontSize={(selectedZone?.id === z.id ? 14 : 10) * s}
-                className={`map-zone-label${z.isNew ? ' new' : ''}`}
-              >
-                {z.name}
-              </text>
-            ))}
+            ZONE_SHAPES.filter((z) => z.continent === activeContinent).map((z) => {
+              const size = (selectedZone?.id === z.id ? 14 : 10) * s;
+              return (
+                <text key={z.id} x={z.seed[0]} y={z.seed[1]} fontSize={size} className={`map-zone-label${z.isNew ? ' new' : ''}`}>
+                  {z.name}
+                  <tspan x={z.seed[0]} dy={size * 1.05} fontSize={size * 0.78} className="map-zone-levels">
+                    {levelRange(z)}
+                  </tspan>
+                </text>
+              );
+            })}
 
           {visiblePois.map((poi) => {
             const r = (poi.kind === 'capital' ? 6 : poi.kind === 'dungeon' ? 5.5 : 3) * s * (zoomedIn ? 1 : 0.8);

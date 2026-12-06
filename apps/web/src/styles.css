@@ -368,6 +368,7 @@ textarea.commission-prompt { display: block; box-sizing: border-box; width: 100%
 .map-continent-label { fill: #f4ead8; stroke: #1a120a; stroke-width: 4px; font-weight: 600; letter-spacing: 0.08em; }
 .map-zone-label { fill: #f8efdc; stroke: #1a120a; stroke-width: 0.35em; font-weight: 600; }
 .map-zone-label.new { fill: #ffd27a; }
+.map-zone-levels { fill: #e3c98f; font-weight: 500; }
 .map-capital-label { fill: #f4ead8; stroke: #1a120a; stroke-width: 0.3em; font-style: italic; }
 .map-sea-label { fill: #5c8aa1; font-style: italic; letter-spacing: 0.3em; opacity: 0.6; }
 .map-panel h3 { font-family: Georgia, serif; font-size: 0.95rem; margin: 0.9rem 0 0.35rem; }
