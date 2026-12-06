@@ -919,3 +919,5 @@ button.details-portrait.enlargeable:hover .enlarge-hint, button.details-portrait
 .boss-drop-bar > span { display: block; height: 100%; background: var(--accent); opacity: 0.7; }
 .dungeon-quests { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
 .dungeon-quests > li { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.8rem; }
+.boss-drop-chance.unknown { color: var(--muted); }
+.badge.boss-extra { margin-left: 0; color: var(--muted); }

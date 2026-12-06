@@ -33,7 +33,9 @@ function char(id: string, name: string, level: number): TavernCharacter {
 describe('knownBosses', () => {
   it('lists the built-in bosses, then names the tavern has logged', () => {
     const runs = [run({ dungeon: 'Hall of Thanes', bosses: ['Thane Ulfgar', 'Old Grimtooth'] })];
-    expect(knownBosses('Hall of Thanes', runs)).toEqual(['Thane Ulfgar', 'Old Grimtooth']);
+    expect(knownBosses('Hall of Thanes', runs)).toEqual([
+      'Faldrim Anvilmar', 'Magmatus', 'Plunder', 'Durgen Dirgehammer', 'Thane Ulfgar', 'Old Grimtooth',
+    ]);
     expect(knownBosses('Ragefire Chasm', [run({ bosses: ['bazzalan', 'Hidden Rat'] })])).toEqual([
       'Oggleflint', 'Taragaman the Hungerer', 'Jergosh the Invoker', 'Bazzalan', 'Hidden Rat',
     ]);

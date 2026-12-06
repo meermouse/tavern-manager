@@ -1,233 +1,460 @@
-// Generated from the CMaNGOS Classic database (github.com/cmangos/classic-db, creature and reference loot tables).
-// Chances are per kill. Only uncommon-or-better items and quest items with at least a 1% chance are listed.
+// Generated: boss loot for every dungeon. Items and their WoW Forever quality come from mmonster.co's dungeon guides
+// (mmonster.co/wow-forever/guides/dungeons); drop chances per kill come from the CMaNGOS Classic loot tables
+// (github.com/cmangos/classic-db) for items the original dungeons already dropped, and from mmonster where it has them.
+// A drop with no chance is new in Forever and its odds aren't known yet.
 import type { BossLoot } from './bossLoot';
 
-export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
-  "Ragefire Chasm": {
-    "Oggleflint": { npc: 11517, loot: [
+export const BOSS_LOOT: Record<string, BossLoot[]> = {
+  "Ragefire Chasm": [
+    { name: "Oggleflint", npc: 11517, loot: [
       { id: 1210, name: "Shadowgem", quality: 2, chance: 1.9, kind: "Trade goods" },
+      { id: 272999, name: "Barbaric Crossbow", quality: 3, kind: "Ranged" },
+      { id: 272998, name: "Bone Knuckles", quality: 3, kind: "Main Hand" },
+      { id: 252781, name: "Pattern: Stormrider's Leather Gloves", quality: 3, kind: "Recipe" },
+      { id: 252782, name: "Pattern: Wisdom's Leather Gloves", quality: 3, kind: "Recipe" },
+      { id: 272996, name: "Trogg Scepter", quality: 3, kind: "Main Hand" },
     ] },
-    "Taragaman the Hungerer": { npc: 11520, loot: [
+    { name: "Taragaman the Hungerer", npc: 11520, loot: [
       { id: 14540, name: "Taragaman the Hungerer's Heart", quality: 1, chance: 100.0, quest: true },
-      { id: 14148, name: "Crystalline Cuffs", quality: 2, chance: 40.0, kind: "Cloth Wrist" },
-      { id: 14149, name: "Subterranean Cape", quality: 2, chance: 40.0, kind: "Back" },
-      { id: 14145, name: "Cursed Felblade", quality: 2, chance: 20.0, kind: "Main Hand Sword" },
+      { id: 14148, name: "Crystalline Cuffs", quality: 3, chance: 40.0, kind: "Cloth Wrist" },
+      { id: 14149, name: "Subterranean Cape", quality: 3, chance: 40.0, kind: "Back" },
+      { id: 14145, name: "Cursed Felblade", quality: 3, chance: 20.0, kind: "Main Hand Sword" },
+      { id: 252782, name: "Pattern: Wisdom's Leather Gloves", quality: 3, kind: "Recipe" },
+      { id: 251363, name: "Plans: Acolyte's Gloves", quality: 3, kind: "Recipe" },
+      { id: 251361, name: "Plans: Guard's Gloves", quality: 3, kind: "Recipe" },
+      { id: 251362, name: "Plans: Protector's Gloves", quality: 3, kind: "Recipe" },
     ] },
-    "Jergosh the Invoker": { npc: 11518, loot: [
-      { id: 14147, name: "Cavedweller Bracers", quality: 2, chance: 40.0, kind: "Mail Wrist" },
-      { id: 14150, name: "Robe of Evocation", quality: 2, chance: 40.0, kind: "Cloth Chest" },
-      { id: 14151, name: "Chanting Blade", quality: 2, chance: 20.0, kind: "One-Hand Dagger" },
+    { name: "Jergosh the Invoker", npc: 11518, loot: [
+      { id: 14147, name: "Cavedweller Bracers", quality: 3, chance: 40.0, kind: "Mail Wrist" },
+      { id: 14150, name: "Robe of Evocation", quality: 3, chance: 40.0, kind: "Cloth Chest" },
+      { id: 14151, name: "Chanting Blade", quality: 3, chance: 20.0, kind: "One-Hand Dagger" },
+      { id: 253906, name: "Pattern: Filigreed Flame Gown", quality: 3, kind: "Recipe" },
+      { id: 251360, name: "Plans: Veteran's Gloves", quality: 3, kind: "Recipe" },
     ] },
-    "Bazzalan": { npc: 11519, loot: [
+    { name: "Bazzalan", npc: 11519, loot: [
       { id: 1210, name: "Shadowgem", quality: 2, chance: 2.2, kind: "Trade goods" },
+      { id: 273007, name: "Chasm Walkers", quality: 3, kind: "Leather Feet" },
+      { id: 253910, name: "Pattern: Filigreed Pearly Gown", quality: 3, kind: "Recipe" },
+      { id: 253908, name: "Pattern: Filigreed Shadow Gown", quality: 3, kind: "Recipe" },
+      { id: 252780, name: "Pattern: Totemic Leather Gloves", quality: 3, kind: "Recipe" },
+      { id: 252782, name: "Pattern: Wisdom's Leather Gloves", quality: 3, kind: "Recipe" },
+      { id: 273005, name: "Satyrskin Cloak", quality: 3, kind: "Back" },
+      { id: 273003, name: "Searing Dagger", quality: 3, kind: "Main Hand" },
     ] },
-  },
-  "The Deadmines": {
-    "Rhahk'Zor": { npc: 644, loot: [
-      { id: 872, name: "Rockslicer", quality: 2, chance: 5.0, kind: "Two-Hand Axe" },
+  ],
+  "Hall of Thanes": [
+    { name: "Faldrim Anvilmar", npc: 261306, loot: [
+      { id: 271096, name: "Aetherwisp Bracers", quality: 3, kind: "Cloth Wrist" },
+      { id: 270227, name: "Ephemeral Choker", quality: 3, kind: "Neck" },
+      { id: 271097, name: "Spiritwraith Drape", quality: 3, kind: "Back" },
     ] },
-    "Sneed's Shredder": { npc: 642, loot: [
+    { name: "Magmatus", npc: 261316, loot: [
+      { id: 271095, name: "Fang of Magmatus", quality: 3, kind: "Main Hand" },
+      { id: 270231, name: "Flamefist Grips", quality: 3, kind: "Leather Hands" },
+      { id: 270230, name: "Kindlegem Girdle", quality: 3, kind: "Mail Waist" },
+    ] },
+    { name: "Plunder", npc: 261311, loot: [
+      { id: 271098, name: "Golemguard Chest", quality: 3, kind: "Mail Chest" },
+      { id: 270228, name: "Golemheart Stave", quality: 3, kind: "Two-Hand" },
+      { id: 270229, name: "Treads of the Protector Golem", quality: 3, kind: "Mail Feet" },
+    ] },
+    { name: "Durgen Dirgehammer", npc: 261319, loot: [
+      { id: 270260, name: "Direhammer Leggings", quality: 3, kind: "Leather Legs" },
+      { id: 270256, name: "Durgen's Crescent Axe", quality: 3, kind: "Main Hand" },
+      { id: 270261, name: "Robes of the Disgraced Thane", quality: 3, kind: "Cloth Chest" },
+    ] },
+  ],
+  "Ruins of Lordaeron": [
+    { name: "The Baron", npc: 250660, loot: [
+      { id: 271205, name: "Abomination Bones", quality: 3, kind: "Mail Chest" },
+      { id: 271206, name: "Leftover Abomination Skin", quality: 3, kind: "Cloth Chest" },
+      { id: 271204, name: "Meathook Slicer", quality: 3, kind: "One-Hand" },
+    ] },
+    { name: "Witherfang", npc: 250483, loot: [
+      { id: 271201, name: "Atrophic Girdle", quality: 3, kind: "Mail Waist" },
+      { id: 271203, name: "Segmented Spider Leg", quality: 3, kind: "Two-Hand" },
+      { id: 271202, name: "Witherbite Bracers", quality: 3, kind: "Leather Wrist" },
+    ] },
+    { name: "The Abandoned", npc: 250631, loot: [
+      { id: 271208, name: "Grip of Fear", quality: 3, kind: "Mail Hands" },
+      { id: 271207, name: "Rotmender's Leggings", quality: 3, kind: "Cloth Legs" },
+      { id: 271216, name: "Scepter of the Abandoned", quality: 3, kind: "Main Hand" },
+    ] },
+    { name: "Bjork", npc: 256097, loot: [
+      { id: 271209, name: "Bonerust Leggings", quality: 3, kind: "Mail Legs" },
+      { id: 271217, name: "Corpse Chopper", quality: 3, kind: "Two-Hand" },
+      { id: 271210, name: "Tuskwrap Belt", quality: 3, kind: "Cloth Waist" },
+    ] },
+    { name: "Viktor the Vile", npc: 256035, loot: [
+      { id: 271212, name: "Bloodied Chestwraps", quality: 3, kind: "Leather Chest" },
+      { id: 271218, name: "Vileblood Scimitar", quality: 3, kind: "One-Hand" },
+      { id: 271211, name: "Vilewalkers", quality: 3, kind: "Mail Feet" },
+    ] },
+    { name: "Rath'mael", npc: 250657, loot: [
+      { id: 271215, name: "Coldspire Staff", quality: 3, kind: "Two-Hand" },
+      { id: 271213, name: "Mirror of Rath'mael", quality: 3, kind: "Shield" },
+      { id: 271214, name: "Rotmender's Treads", quality: 3, kind: "Cloth Feet" },
+      { id: 273103, name: "Blueprint: Arcane Salvager", quality: 2, kind: "Recipe" },
+      { id: 273085, name: "Blueprint: Fermenter", quality: 2, kind: "Recipe" },
+    ] },
+    { name: "Lordaeron Captain", npc: 255699, extra: "Rare spawn", loot: [
+      { id: 6641, name: "Haunting Blade", quality: 3, kind: "Two-Hand Sword" },
+    ] },
+  ],
+  "The Deadmines": [
+    { name: "Rhahk'Zor", npc: 644, loot: [
+      { id: 872, name: "Rockslicer", quality: 3, chance: 5.0, kind: "Two-Hand Axe" },
+      { id: 273289, name: "Ogre Loincloth", quality: 3, kind: "Cloth Legs" },
+      { id: 251363, name: "Plans: Acolyte's Gloves", quality: 3, kind: "Recipe" },
+      { id: 5187, name: "Rhahk'Zor's Hammer", quality: 3, kind: "Two-Hand Mace" },
+    ] },
+    { name: "Sneed's Shredder", npc: 642, loot: [
       { id: 7365, name: "Gnoam Sprecklesprocket", quality: 1, chance: 100.0, quest: true },
-      { id: 1937, name: "Buzz Saw", quality: 2, chance: 10.0, kind: "One-Hand Sword" },
+      { id: 1937, name: "Buzz Saw", quality: 3, chance: 10.0, kind: "One-Hand Sword" },
+      { id: 2169, name: "Buzzer Blade", quality: 3, kind: "One-Hand Dagger" },
+      { id: 285292, name: "Dull Sawblade", quality: 3, kind: "Thrown" },
     ] },
-    "Gilnid": { npc: 1763, loot: [
-      { id: 5199, name: "Smelting Pants", quality: 2, chance: 55.0, kind: "Leather Legs" },
-      { id: 1156, name: "Lavishly Jeweled Ring", quality: 3, chance: 45.0, kind: "Ring" },
+    { name: "Gilnid", npc: 1763, loot: [
+      { id: 5199, name: "Smelting Pants", quality: 3, chance: 55.0, kind: "Leather Legs" },
+      { id: 1156, name: "Lavishly Jeweled Ring", quality: 3, chance: 45.0, kind: "Finger" },
+      { id: 273297, name: "Goblin Hammer", quality: 3, kind: "Main Hand" },
+      { id: 273086, name: "Blueprint: Anvil", quality: 2, kind: "Recipe" },
     ] },
-    "Mr. Smite": { npc: 646, loot: [
-      { id: 5196, name: "Smite's Reaver", quality: 2, chance: 40.0, kind: "One-Hand Axe" },
-      { id: 5192, name: "Thief's Blade", quality: 2, chance: 40.0, kind: "One-Hand Sword" },
+    { name: "Mr. Smite", npc: 646, loot: [
+      { id: 5196, name: "Smite's Reaver", quality: 3, chance: 40.0, kind: "One-Hand Axe" },
+      { id: 5192, name: "Thief's Blade", quality: 3, chance: 40.0, kind: "One-Hand Sword" },
       { id: 7230, name: "Smite's Mighty Hammer", quality: 3, chance: 20.0, kind: "Two-Hand Mace" },
+      { id: 284715, name: "First Mate Band", quality: 3, kind: "Ring" },
     ] },
-    "Captain Greenskin": { npc: 647, loot: [
+    { name: "Captain Greenskin", npc: 647, loot: [
       { id: 5201, name: "Emberstone Staff", quality: 3, chance: 40.0, kind: "Staff" },
-      { id: 10403, name: "Blackened Defias Belt", quality: 2, chance: 30.0, kind: "Leather Waist" },
-      { id: 5200, name: "Impaling Harpoon", quality: 2, chance: 30.0, kind: "Polearm" },
+      { id: 10403, name: "Blackened Defias Belt", quality: 3, chance: 30.0, kind: "Leather Waist" },
+      { id: 5200, name: "Impaling Harpoon", quality: 3, chance: 30.0, kind: "Polearm" },
     ] },
-    "Edwin VanCleef": { npc: 639, loot: [
+    { name: "Edwin VanCleef", npc: 639, loot: [
       { id: 3637, name: "Head of VanCleef", quality: 1, chance: 100.0, quest: true },
       { id: 5193, name: "Cape of the Brotherhood", quality: 3, chance: 30.0, kind: "Back" },
       { id: 5202, name: "Corsair's Overshirt", quality: 3, chance: 30.0, kind: "Cloth Chest" },
       { id: 10399, name: "Blackened Defias Armor", quality: 3, chance: 20.0, kind: "Leather Chest" },
       { id: 5191, name: "Cruel Barb", quality: 3, chance: 20.0, kind: "One-Hand Sword" },
     ] },
-    "Cookie": { npc: 645, loot: [
-      { id: 5197, name: "Cookie's Tenderizer", quality: 2, chance: 65.0, kind: "One-Hand Mace" },
+    { name: "Cookie", npc: 645, loot: [
+      { id: 5197, name: "Cookie's Tenderizer", quality: 3, chance: 65.0, kind: "One-Hand Mace" },
       { id: 5198, name: "Cookie's Stirring Rod", quality: 3, chance: 35.0, kind: "Wand" },
-      { id: 11982, name: "Viridian Band", quality: 2, chance: 6.0, kind: "Ring" },
+      { id: 11982, name: "Viridian Band", quality: 2, chance: 6.0, kind: "Finger" },
+      { id: 273298, name: "Lookie's Spyglass", quality: 3, kind: "Trinket" },
+      { id: 273102, name: "Blueprint: Cookie's Feast", quality: 2, kind: "Recipe" },
     ] },
-  },
-  "Wailing Caverns": {
-    "Lady Anacondra": { npc: 3671, loot: [
+    { name: "Miner Johnson", npc: 3586, extra: "Rare spawn", loot: [
+      { id: 5443, name: "Gold-plated Buckler", quality: 3, kind: "Shield" },
+      { id: 5444, name: "Miner's Cape", quality: 3, kind: "Back" },
+    ] },
+  ],
+  "Wailing Caverns": [
+    { name: "Lady Anacondra", npc: 3671, loot: [
       { id: 9739, name: "Gem of Anacondra", quality: 1, chance: 100.0, quest: true },
-      { id: 10412, name: "Belt of the Fang", quality: 2, chance: 10.0, kind: "Leather Waist" },
+      { id: 10412, name: "Belt of the Fang", quality: 3, chance: 10.0, kind: "Leather Waist" },
+      { id: 5404, name: "Serpent's Shoulders", quality: 3, kind: "Leather Shoulder" },
+      { id: 273088, name: "Snake Eye Kaleidoscope", quality: 3, kind: "Neck" },
+      { id: 6446, name: "Snakeskin Bag", quality: 2, kind: "Bag" },
     ] },
-    "Lord Cobrahn": { npc: 3669, loot: [
+    { name: "Lord Cobrahn", npc: 3669, loot: [
       { id: 9738, name: "Gem of Cobrahn", quality: 1, chance: 100.0, quest: true },
-      { id: 6465, name: "Robe of the Moccasin", quality: 2, chance: 60.0, kind: "Cloth Chest" },
+      { id: 6465, name: "Robe of the Moccasin", quality: 3, chance: 60.0, kind: "Cloth Chest" },
       { id: 6460, name: "Cobrahn's Grasp", quality: 3, chance: 20.0, kind: "Mail Waist" },
       { id: 10410, name: "Leggings of the Fang", quality: 3, chance: 20.0, kind: "Leather Legs" },
     ] },
-    "Kresh": { npc: 3653, loot: [
+    { name: "Kresh", npc: 3653, loot: [
       { id: 6443, name: "Deviate Hide", quality: 1, chance: 80.0, quest: true },
       { id: 13245, name: "Kresh's Back", quality: 3, chance: 10.0, kind: "Shield" },
+      { id: 273084, name: "Cloak of Hermitic Bliss", quality: 3, kind: "Back" },
+      { id: 6447, name: "Worn Turtle Shell Shield", quality: 3, kind: "Shield" },
     ] },
-    "Lord Pythas": { npc: 3670, loot: [
+    { name: "Lord Pythas", npc: 3670, loot: [
       { id: 9740, name: "Gem of Pythas", quality: 1, chance: 100.0, quest: true },
-      { id: 6473, name: "Armor of the Fang", quality: 2, chance: 60.0, kind: "Leather Chest" },
+      { id: 6473, name: "Armor of the Fang", quality: 3, chance: 60.0, kind: "Leather Chest" },
       { id: 6472, name: "Stinging Viper", quality: 3, chance: 40.0, kind: "One-Hand Mace" },
+      { id: 273089, name: "Slither Cord", quality: 3, kind: "Cloth Waist" },
     ] },
-    "Skum": { npc: 3674, loot: [
+    { name: "Skum", npc: 3674, loot: [
       { id: 6443, name: "Deviate Hide", quality: 1, chance: 80.0, quest: true },
       { id: 6449, name: "Glowing Lizardscale Cloak", quality: 3, chance: 50.0, kind: "Back" },
-      { id: 6448, name: "Tail Spike", quality: 2, chance: 50.0, kind: "One-Hand Dagger" },
+      { id: 6448, name: "Tail Spike", quality: 3, chance: 50.0, kind: "One-Hand Dagger" },
+      { id: 273137, name: "Skum's Bucket", quality: 3, kind: "Held In Off-hand" },
     ] },
-    "Lord Serpentis": { npc: 3673, loot: [
+    { name: "Lord Serpentis", npc: 3673, loot: [
       { id: 9741, name: "Gem of Serpentis", quality: 1, chance: 100.0, quest: true },
-      { id: 10411, name: "Footpads of the Fang", quality: 2, chance: 25.0, kind: "Leather Feet" },
-      { id: 6459, name: "Savage Trodders", quality: 2, chance: 25.0, kind: "Mail Feet" },
-      { id: 5970, name: "Serpent Gloves", quality: 2, chance: 25.0, kind: "Cloth Hands" },
+      { id: 10411, name: "Footpads of the Fang", quality: 3, chance: 25.0, kind: "Leather Feet" },
+      { id: 6459, name: "Savage Trodders", quality: 3, chance: 25.0, kind: "Mail Feet" },
+      { id: 5970, name: "Serpent Gloves", quality: 3, chance: 25.0, kind: "Cloth Hands" },
       { id: 6469, name: "Venomstrike", quality: 3, chance: 25.0, kind: "Bow" },
     ] },
-    "Verdan the Everliving": { npc: 5775, loot: [
+    { name: "Verdan the Everliving", npc: 5775, loot: [
       { id: 6443, name: "Deviate Hide", quality: 1, chance: 80.0, quest: true },
       { id: 6631, name: "Living Root", quality: 3, chance: 40.0, kind: "Staff" },
       { id: 6630, name: "Seedcloud Buckler", quality: 3, chance: 40.0, kind: "Shield" },
-      { id: 6629, name: "Sporid Cape", quality: 2, chance: 20.0, kind: "Back" },
+      { id: 6629, name: "Sporid Cape", quality: 3, chance: 20.0, kind: "Back" },
     ] },
-    "Mutanus the Devourer": { npc: 3654, loot: [
+    { name: "Mutanus the Devourer", npc: 3654, loot: [
       { id: 6443, name: "Deviate Hide", quality: 1, chance: 80.0, quest: true },
-      { id: 6463, name: "Deep Fathom Ring", quality: 3, chance: 33.3, kind: "Ring" },
+      { id: 6463, name: "Deep Fathom Ring", quality: 3, chance: 33.3, kind: "Finger" },
       { id: 6627, name: "Mutant Scale Breastplate", quality: 3, chance: 33.3, kind: "Mail Chest" },
       { id: 6461, name: "Slime-encrusted Pads", quality: 3, chance: 33.3, kind: "Cloth Shoulder" },
     ] },
-  },
-  "Shadowfang Keep": {
-    "Rethilgore": { npc: 3914, loot: [
+    { name: "Deviate Faerie Dragon", npc: 5912, extra: "Rare spawn", loot: [
+      { id: 6632, name: "Feyscale Cloak", quality: 3, kind: "Back" },
+      { id: 5243, name: "Firebelcher", quality: 3, kind: "Wand" },
     ] },
-    "Razorclaw the Butcher": { npc: 3886, loot: [
-      { id: 6226, name: "Bloody Apron", quality: 2, chance: 45.0, kind: "Cloth Chest" },
-      { id: 6633, name: "Butcher's Slicer", quality: 2, chance: 45.0, kind: "One-Hand Sword" },
+  ],
+  "Shadowfang Keep": [
+    { name: "Rethilgore", npc: 3914, loot: [
+      { id: 273456, name: "Cell Keeper's Claws", quality: 3, kind: "Main Hand" },
+      { id: 5254, name: "Rugged Spaulders", quality: 3, kind: "Leather Shoulder" },
+      { id: 273457, name: "Sorcerer Collar", quality: 3, kind: "Neck" },
+    ] },
+    { name: "Razorclaw the Butcher", npc: 3886, loot: [
+      { id: 6226, name: "Bloody Apron", quality: 3, chance: 45.0, kind: "Cloth Chest" },
+      { id: 6633, name: "Butcher's Slicer", quality: 3, chance: 45.0, kind: "One-Hand Sword" },
       { id: 1292, name: "Butcher's Cleaver", quality: 3, chance: 10.0, kind: "One-Hand Axe" },
     ] },
-    "Baron Silverlaine": { npc: 3887, loot: [
-      { id: 6323, name: "Baron's Scepter", quality: 2, chance: 70.0, kind: "Main Hand Mace" },
-      { id: 6321, name: "Silverlaine's Family Seal", quality: 3, chance: 30.0, kind: "Ring" },
+    { name: "Baron Silverlaine", npc: 3887, loot: [
+      { id: 6323, name: "Baron's Scepter", quality: 3, chance: 70.0, kind: "Main Hand Mace" },
+      { id: 6321, name: "Silverlaine's Family Seal", quality: 3, chance: 30.0, kind: "Finger" },
+      { id: 273637, name: "Blade of Silverlaine", quality: 3, kind: "Main Hand" },
     ] },
-    "Commander Springvale": { npc: 4278, loot: [
-      { id: 3191, name: "Arced War Axe", quality: 2, chance: 50.0, kind: "Two-Hand Axe" },
+    { name: "Commander Springvale", npc: 4278, loot: [
+      { id: 3191, name: "Arced War Axe", quality: 3, chance: 50.0, kind: "Two-Hand Axe" },
       { id: 6320, name: "Commander's Crest", quality: 3, chance: 50.0, kind: "Shield" },
+      { id: 6341, name: "Eerie Stable Lantern", quality: 3, kind: "Held In Off-hand" },
+      { id: 273643, name: "Worgenbane Talisman", quality: 3, kind: "Trinket" },
     ] },
-    "Odo the Blindwatcher": { npc: 4279, loot: [
-      { id: 6319, name: "Girdle of the Blindwatcher", quality: 2, chance: 60.0, kind: "Leather Waist" },
+    { name: "Odo the Blindwatcher", npc: 4279, loot: [
+      { id: 6319, name: "Girdle of the Blindwatcher", quality: 3, chance: 60.0, kind: "Leather Waist" },
       { id: 6318, name: "Odo's Ley Staff", quality: 3, chance: 40.0, kind: "Staff" },
+      { id: 273645, name: "Blindwatcher's Sight", quality: 3, kind: "Head" },
     ] },
-    "Fenrus the Devourer": { npc: 4274, loot: [
-      { id: 6340, name: "Fenrus' Hide", quality: 2, chance: 70.0, kind: "Back" },
-      { id: 3230, name: "Black Wolf Bracers", quality: 2, chance: 30.0, kind: "Leather Wrist" },
+    { name: "Fenrus the Devourer", npc: 4274, loot: [
+      { id: 6340, name: "Fenrus' Hide", quality: 3, chance: 70.0, kind: "Back" },
+      { id: 3230, name: "Black Wolf Bracers", quality: 3, chance: 30.0, kind: "Leather Wrist" },
+      { id: 273646, name: "Half-Eaten Boots", quality: 3, kind: "Mail Feet" },
     ] },
-    "Wolf Master Nandos": { npc: 3927, loot: [
+    { name: "Wolf Master Nandos", npc: 3927, loot: [
       { id: 3748, name: "Feline Mantle", quality: 3, chance: 60.0, kind: "Cloth Shoulder" },
-      { id: 6314, name: "Wolfmaster Cape", quality: 2, chance: 40.0, kind: "Back" },
+      { id: 6314, name: "Wolfmaster Cape", quality: 3, chance: 40.0, kind: "Back" },
+      { id: 273647, name: "Worgpelt Leggings", quality: 3, kind: "Leather Legs" },
     ] },
-    "Archmage Arugal": { npc: 4275, loot: [
+    { name: "Archmage Arugal", npc: 4275, loot: [
       { id: 5442, name: "Head of Arugal", quality: 1, chance: 100.0, quest: true },
       { id: 6392, name: "Belt of Arugal", quality: 3, chance: 40.0, kind: "Cloth Waist" },
       { id: 6324, name: "Robes of Arugal", quality: 3, chance: 40.0, kind: "Cloth Chest" },
       { id: 6220, name: "Meteor Shard", quality: 3, chance: 20.0, kind: "One-Hand Dagger" },
     ] },
-  },
-  "The Stockade": {
-    "Targorr the Dread": { npc: 1696, loot: [
+    { name: "Deathsworn Captain", npc: 3872, extra: "Rare spawn", loot: [
+      { id: 6641, name: "Haunting Blade", quality: 3, kind: "Two-Hand Sword" },
+      { id: 6642, name: "Phantom Armor", quality: 3, kind: "Mail Chest" },
+    ] },
+  ],
+  "The Stockade": [
+    { name: "Targorr the Dread", npc: 1696, loot: [
       { id: 3630, name: "Head of Targorr", quality: 1, chance: 100.0, quest: true },
+      { id: 273805, name: "Blackrock Harness", quality: 3, kind: "Leather Chest" },
+      { id: 273806, name: "Dark Horde Band", quality: 3, kind: "Ring" },
+      { id: 273804, name: "Executioner Mantle", quality: 3, kind: "Leather Shoulder" },
     ] },
-    "Kam Deepfury": { npc: 1666, loot: [
+    { name: "Kam Deepfury", npc: 1666, loot: [
       { id: 3640, name: "Head of Deepfury", quality: 1, chance: 100.0, quest: true },
-      { id: 2280, name: "Kam's Walking Stick", quality: 2, chance: 1.2, kind: "Staff" },
+      { id: 2280, name: "Kam's Walking Stick", quality: 3, chance: 1.2, kind: "Staff" },
+      { id: 273808, name: "Bridgebreaker Bindings", quality: 3, kind: "Cloth Wrist" },
+      { id: 273807, name: "Demolition Girdle", quality: 3, kind: "Leather Waist" },
     ] },
-    "Hamhock": { npc: 1717, loot: [
+    { name: "Hamhock", npc: 1717, loot: [
+      { id: 273809, name: "Hamhock's Cleaver", quality: 3, kind: "Main Hand" },
+      { id: 273810, name: "Ogre Grips", quality: 3, kind: "Mail Hands" },
+      { id: 273811, name: "Repurposed Rack", quality: 3, kind: "Shield" },
     ] },
-    "Bazil Thredd": { npc: 1716, loot: [
+    { name: "Bazil Thredd", npc: 1716, loot: [
       { id: 2926, name: "Head of Bazil Thredd", quality: 1, chance: 100.0, quest: true },
       { id: 2909, name: "Red Wool Bandana", quality: 1, chance: 80.0, quest: true },
+      { id: 273829, name: "Concealed Hand Crossbow", quality: 3, kind: "Ranged" },
+      { id: 273827, name: "Debt Collector", quality: 3, kind: "Main Hand" },
+      { id: 273824, name: "Defias Jailbreakers", quality: 3, kind: "Leather Hands" },
+      { id: 273825, name: "Red Wool Cloak", quality: 3, kind: "Back" },
     ] },
-    "Dextren Ward": { npc: 1663, loot: [
+    { name: "Dextren Ward", npc: 1663, loot: [
       { id: 3628, name: "Hand of Dextren Ward", quality: 1, chance: 100.0, quest: true },
       { id: 2909, name: "Red Wool Bandana", quality: 1, chance: 40.0, quest: true },
+      { id: 273819, name: "Boneslicer", quality: 3, kind: "Two-Hand" },
+      { id: 273817, name: "Graverobber's Shovel", quality: 3, kind: "Two-Hand" },
+      { id: 273820, name: "Nightskulker Ring", quality: 3, kind: "Ring" },
     ] },
-  },
-  "Blackfathom Deeps": {
-    "Ghamoo-ra": { npc: 4887, loot: [
-      { id: 6908, name: "Ghamoo-ra's Bind", quality: 2, chance: 60.0, kind: "Cloth Waist" },
+    { name: "Bruegal Ironknuckle", npc: 1720, extra: "Rare spawn", loot: [
+      { id: 2942, name: "Iron Knuckles", quality: 3, kind: "One-Hand Fist Weapon" },
+      { id: 3228, name: "Jimmied Handcuffs", quality: 3, kind: "Mail Wrist" },
+      { id: 2941, name: "Prison Shank", quality: 3, kind: "One-Hand Dagger" },
+    ] },
+  ],
+  "Blackfathom Deeps": [
+    { name: "Ghamoo-ra", npc: 4887, loot: [
+      { id: 6908, name: "Ghamoo-ra's Bind", quality: 3, chance: 60.0, kind: "Cloth Waist" },
       { id: 6907, name: "Tortoise Armor", quality: 3, chance: 40.0, kind: "Mail Chest" },
+      { id: 273839, name: "Spiked Shell Band", quality: 3, kind: "Ring" },
     ] },
-    "Lady Sarevess": { npc: 4831, loot: [
+    { name: "Lady Sarevess", npc: 4831, loot: [
       { id: 5952, name: "Corrupted Brain Stem", quality: 1, chance: 80.0, quest: true },
-      { id: 11121, name: "Darkwater Talwar", quality: 2, chance: 40.0, kind: "Main Hand Sword" },
+      { id: 11121, name: "Darkwater Talwar", quality: 3, chance: 40.0, kind: "Main Hand Sword" },
       { id: 888, name: "Naga Battle Gloves", quality: 3, chance: 40.0, kind: "Leather Hands" },
-      { id: 3078, name: "Naga Heartpiercer", quality: 2, chance: 20.0, kind: "Bow" },
+      { id: 3078, name: "Naga Heartpiercer", quality: 3, chance: 20.0, kind: "Bow" },
     ] },
-    "Gelihast": { npc: 6243, loot: [
+    { name: "Gelihast", npc: 6243, loot: [
       { id: 6906, name: "Algae Fists", quality: 3, chance: 50.0, kind: "Mail Hands" },
-      { id: 6905, name: "Reef Axe", quality: 2, chance: 50.0, kind: "Two-Hand Axe" },
+      { id: 6905, name: "Reef Axe", quality: 3, chance: 50.0, kind: "Two-Hand Axe" },
+      { id: 273840, name: "Cursed Murloc Eye", quality: 3, kind: "Trinket" },
+      { id: 273141, name: "Blueprint: Fishing Rack", quality: 2, kind: "Recipe" },
     ] },
-    "Lorgus Jett": { npc: 12902, loot: [
+    { name: "Lorgus Jett", npc: 12902, loot: [
+      { id: 273843, name: "Fallenroot Longbow", quality: 3, kind: "Ranged" },
+      { id: 273842, name: "Treacherous Treads", quality: 3, kind: "Mail Feet" },
+      { id: 273841, name: "Twilight Maul", quality: 3, kind: "Two-Hand" },
     ] },
-    "Baron Aquanis": { npc: 12876, loot: [
-      { id: 16782, name: "Strange Water Globe", quality: 2, chance: 100.0, kind: "Quest item" },
+    { name: "Baron Aquanis", npc: 12876, loot: [
+      { id: 16782, name: "Strange Water Globe", quality: 1, chance: 100.0, kind: "Quest item" },
     ] },
-    "Twilight Lord Kelris": { npc: 4832, loot: [
+    { name: "Twilight Lord Kelris", npc: 4832, loot: [
       { id: 5881, name: "Head of Kelris", quality: 1, chance: 100.0, quest: true },
       { id: 1155, name: "Rod of the Sleepwalker", quality: 3, chance: 60.0, kind: "Staff" },
-      { id: 6903, name: "Gaze Dreamer Pants", quality: 2, chance: 40.0, kind: "Cloth Legs" },
+      { id: 6903, name: "Gaze Dreamer Pants", quality: 3, chance: 40.0, kind: "Cloth Legs" },
+      { id: 273846, name: "Twilight Lord Girdle", quality: 3, kind: "Mail Waist" },
     ] },
-    "Old Serra'kis": { npc: 4830, loot: [
+    { name: "Old Serra'kis", npc: 4830, loot: [
       { id: 6901, name: "Glowing Thresher Cape", quality: 3, chance: 40.0, kind: "Back" },
-      { id: 6902, name: "Bands of Serra'kis", quality: 2, chance: 30.0, kind: "Leather Wrist" },
+      { id: 6902, name: "Bands of Serra'kis", quality: 3, chance: 30.0, kind: "Leather Wrist" },
       { id: 6904, name: "Bite of Serra'kis", quality: 3, chance: 30.0, kind: "One-Hand Dagger" },
     ] },
-    "Aku'mai": { npc: 4829, loot: [
+    { name: "Aku'mai", npc: 4829, loot: [
       { id: 6910, name: "Leech Pants", quality: 3, chance: 40.0, kind: "Cloth Legs" },
       { id: 6911, name: "Moss Cinch", quality: 3, chance: 40.0, kind: "Leather Waist" },
       { id: 6909, name: "Strike of the Hydra", quality: 3, chance: 20.0, kind: "Two-Hand Sword" },
     ] },
-  },
-  "Scarlet Monastery: Graveyard": {
-    "Interrogator Vishas": { npc: 3983, loot: [
+  ],
+  "Excavation Site": [
+    { name: "Saltspine", npc: 260322, loot: [
+      { id: 273024, name: "Glinteye Slippers", quality: 3, kind: "Cloth Feet" },
+      { id: 273023, name: "Saltscale Girdle", quality: 3, kind: "Mail Waist" },
+      { id: 273022, name: "Supple Bellyskin Leggings", quality: 3, kind: "Leather Legs" },
+    ] },
+    { name: "Shadetooth", npc: 260325, loot: [
+      { id: 273026, name: "Garb of Florid Feathers", quality: 3, kind: "Leather Chest" },
+      { id: 273027, name: "Raptor's Gaze", quality: 3, kind: "Held In Off-hand" },
+      { id: 273025, name: "Raptorclaw Greaves", quality: 3, kind: "Mail Feet" },
+      { id: 273106, name: "Blueprint: Greenhouse", quality: 2, kind: "Recipe" },
+    ] },
+    { name: "Highland Horror", npc: 260808, loot: [
+    ] },
+    { name: "Relic Guardian", npc: 260326, loot: [
+      { id: 273029, name: "Golemsight Long Gun", quality: 3, kind: "Ranged" },
+      { id: 273028, name: "Reliquary Mantle", quality: 3, kind: "Mail Shoulder" },
+      { id: 273030, name: "Ring of Power Regulation", quality: 3, kind: "Ring" },
+      { id: 273097, name: "Blueprint: Rock Garden", quality: 2, kind: "Recipe" },
+    ] },
+  ],
+  "Scarlet Monastery: Graveyard": [
+    { name: "Interrogator Vishas", npc: 3983, loot: [
       { id: 7682, name: "Torturing Poker", quality: 3, chance: 10.0, kind: "One-Hand Dagger" },
       { id: 5805, name: "Heart of Zeal", quality: 1, chance: 2.0, quest: true },
+      { id: 7683, name: "Bloody Brass Knuckles", quality: 3, kind: "One-Hand Fist Weapon" },
+      { id: 274290, name: "Painwalker Buckler", quality: 3, kind: "Shield" },
     ] },
-    "Bloodmage Thalnos": { npc: 4543, loot: [
-      { id: 7684, name: "Bloodmage Mantle", quality: 2, chance: 50.0, kind: "Cloth Shoulder" },
+    { name: "Bloodmage Thalnos", npc: 4543, loot: [
+      { id: 7684, name: "Bloodmage Mantle", quality: 3, chance: 50.0, kind: "Cloth Shoulder" },
       { id: 7685, name: "Orb of the Forgotten Seer", quality: 3, chance: 50.0, kind: "Held In Off-hand" },
+      { id: 274291, name: "Polished Skullcap", quality: 3, kind: "Mail Head" },
     ] },
-  },
-  "Gnomeregan": {
-    "Grubbis": { npc: 7361, loot: [
+    { name: "Azshir the Sleepless", npc: 6490, extra: "Rare spawn", loot: [
+      { id: 7709, name: "Blighted Leggings", quality: 3, kind: "Cloth Legs" },
+      { id: 7731, name: "Ghostshard Talisman", quality: 3, kind: "Neck" },
+      { id: 7708, name: "Necrotic Wand", quality: 3, kind: "Wand" },
+    ] },
+    { name: "Fallen Champion", npc: 6488, extra: "Rare spawn", loot: [
+      { id: 7690, name: "Ebon Vise", quality: 3, kind: "Leather Hands" },
+      { id: 7691, name: "Embalmed Shroud", quality: 3, kind: "Cloth Head" },
+      { id: 7689, name: "Morbid Dawn", quality: 3, kind: "Two-Hand Sword" },
+    ] },
+    { name: "Ironspine", npc: 6489, extra: "Rare spawn", loot: [
+      { id: 7686, name: "Ironspine's Eye", quality: 3, kind: "Finger" },
+      { id: 7687, name: "Ironspine's Fist", quality: 3, kind: "One-Hand Mace" },
+      { id: 7688, name: "Ironspine's Ribcage", quality: 3, kind: "Mail Chest" },
+    ] },
+  ],
+  "City of Dalaran": [
+    { name: "Atrexis the Grave Knight", npc: 247126, loot: [
+      { id: 273036, name: "Graveweave Bindings", quality: 3, chance: 37.9, kind: "Cloth Wrist" },
+      { id: 273032, name: "Bonebinder's Signet", quality: 3, chance: 31.0, kind: "Ring" },
+      { id: 273033, name: "Gravespike Repeater", quality: 3, chance: 31.0, kind: "Ranged" },
+    ] },
+    { name: "Arcane Anomaly", npc: 245999, loot: [
+      { id: 273034, name: "Ephemeral Grips", quality: 3, chance: 37.2, kind: "Cloth Hands" },
+      { id: 273031, name: "Runemender's Seal", quality: 3, chance: 32.1, kind: "Ring" },
+      { id: 273035, name: "Mana-Warped Chain Shirt", quality: 3, chance: 30.8, kind: "Mail Chest" },
+    ] },
+    { name: "Mana Devourer", npc: 246008, loot: [
+      { id: 273041, name: "Slitherwrap Girdle", quality: 3, chance: 40.6, kind: "Leather Waist" },
+      { id: 273042, name: "Manascale Treads", quality: 3, chance: 35.0, kind: "Mail Feet" },
+      { id: 273040, name: "Spine of the Devourer", quality: 3, chance: 24.5, kind: "Two-Hand" },
+    ] },
+    { name: "Fel Ancient", npc: 246003, loot: [
+      { id: 273038, name: "Garb of Fallen Felbark", quality: 3, chance: 34.6, kind: "Leather Chest" },
+      { id: 273039, name: "Blightleaf Rope", quality: 3, chance: 33.3, kind: "Cloth Waist" },
+      { id: 273037, name: "Felbough Arm", quality: 3, chance: 32.1, kind: "Two-Hand" },
+    ] },
+    { name: "Unstable Sentinel", npc: 246017, loot: [
+      { id: 273047, name: "Unstable Crystalline Shoulderpads", quality: 3, chance: 35.4, kind: "Leather Shoulder" },
+      { id: 273046, name: "Guardian's Dualblade", quality: 3, chance: 32.9, kind: "Two-Hand" },
+      { id: 273048, name: "Refractory Scaleguards", quality: 3, chance: 31.7, kind: "Mail Legs" },
+      { id: 273099, name: "Blueprint: Spinning Wheel", quality: 2, chance: 8.5, kind: "Recipe" },
+    ] },
+    { name: "Arcanic Enigma", npc: 246016, loot: [
+      { id: 273045, name: "Drape of Shifting Energy", quality: 3, chance: 35.8, kind: "Back" },
+      { id: 273044, name: "Violet Sorcerer's Robes", quality: 3, chance: 34.9, kind: "Cloth Chest" },
+      { id: 273043, name: "Wand of Mana Concentration", quality: 3, chance: 29.2, kind: "Ranged" },
+    ] },
+    { name: "Shade of the Archmage", npc: 246020, loot: [
+      { id: 273049, name: "Archmagister's Faceted Pendant", quality: 3, chance: 35.1, kind: "Neck" },
+      { id: 273052, name: "Ponderous Orb", quality: 3, chance: 31.6, kind: "Held In Off-hand" },
+      { id: 273051, name: "Violet Sorcerer's Mantle", quality: 3, chance: 31.6, kind: "Cloth Shoulder" },
+      { id: 273103, name: "Blueprint: Arcane Salvager", quality: 2, chance: 7.6, kind: "Recipe" },
+    ] },
+    { name: "Lyn the Ignored", npc: 247032, extra: "Rare spawn", loot: [
+      { id: 273054, name: "Cartilage Shapers", quality: 3, chance: 43.6, kind: "Leather Hands" },
+      { id: 273055, name: "Bonepile Gaze", quality: 3, chance: 30.9, kind: "Shield" },
+      { id: 273053, name: "Tendonscraper Dagger", quality: 3, chance: 25.5, kind: "Main Hand" },
+    ] },
+  ],
+  "Gnomeregan": [
+    { name: "Grubbis", npc: 7361, loot: [
       { id: 9445, name: "Grubbis Paws", quality: 3, chance: 10.0, kind: "Mail Hands" },
     ] },
-    "Viscous Fallout": { npc: 7079, loot: [
+    { name: "Viscous Fallout", npc: 7079, loot: [
       { id: 9454, name: "Acidic Walkers", quality: 3, chance: 55.0, kind: "Cloth Feet" },
       { id: 9453, name: "Toxic Revenger", quality: 3, chance: 25.0, kind: "One-Hand Dagger" },
       { id: 9452, name: "Hydrocane", quality: 3, chance: 20.0, kind: "Staff" },
     ] },
-    "Electrocutioner 6000": { npc: 6235, loot: [
-      { id: 9447, name: "Electrocutioner Lagnut", quality: 3, chance: 40.0, kind: "Ring" },
-      { id: 9448, name: "Spidertank Oilrag", quality: 2, chance: 40.0, kind: "Cloth Wrist" },
+    { name: "Electrocutioner 6000", npc: 6235, loot: [
+      { id: 9447, name: "Electrocutioner Lagnut", quality: 3, chance: 40.0, kind: "Finger" },
+      { id: 9448, name: "Spidertank Oilrag", quality: 3, chance: 40.0, kind: "Cloth Wrist" },
       { id: 9446, name: "Electrocutioner Leg", quality: 3, chance: 20.0, kind: "Main Hand Sword" },
       { id: 9309, name: "Robo-mechanical Guts", quality: 1, chance: 5.0, quest: true },
       { id: 9327, name: "Security DELTA Data Access Card", quality: 2, chance: 1.0 },
     ] },
-    "Crowd Pummeler 9-60": { npc: 6229, loot: [
-      { id: 9450, name: "Gnomebot Operating Boots", quality: 2, chance: 60.0, kind: "Leather Feet" },
+    { name: "Crowd Pummeler 9-60", npc: 6229, loot: [
+      { id: 9450, name: "Gnomebot Operating Boots", quality: 3, chance: 60.0, kind: "Leather Feet" },
       { id: 9449, name: "Manual Crowd Pummeler", quality: 3, chance: 40.0, kind: "Two-Hand Mace" },
       { id: 9309, name: "Robo-mechanical Guts", quality: 1, chance: 5.0, quest: true },
       { id: 11827, name: "Schematic: Lil' Smoky", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 9327, name: "Security DELTA Data Access Card", quality: 2, chance: 1.0 },
     ] },
-    "Mekgineer Thermaplugg": { npc: 7800, loot: [
+    { name: "Mekgineer Thermaplugg", npc: 7800, loot: [
       { id: 9299, name: "Thermaplugg's Safe Combination", quality: 1, chance: 100.0, kind: "Key", quest: true },
-      { id: 9461, name: "Charged Gear", quality: 3, chance: 30.0, kind: "Ring" },
+      { id: 9461, name: "Charged Gear", quality: 3, chance: 30.0, kind: "Finger" },
       { id: 9458, name: "Thermaplugg's Central Core", quality: 3, chance: 30.0, kind: "Shield" },
       { id: 9459, name: "Thermaplugg's Left Arm", quality: 3, chance: 25.0, kind: "Two-Hand Axe" },
       { id: 9492, name: "Electromagnetic Gigaflux Reactivator", quality: 3, chance: 15.0, kind: "Cloth Head" },
@@ -238,147 +465,238 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 4411, name: "Schematic: Flame Deflector", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 9327, name: "Security DELTA Data Access Card", quality: 2, chance: 1.0 },
     ] },
-  },
-  "Scarlet Monastery: Library": {
-    "Houndmaster Loksey": { npc: 3974, loot: [
-      { id: 7756, name: "Dog Training Gloves", quality: 2, chance: 60.0, kind: "Leather Hands" },
-      { id: 3456, name: "Dog Whistle", quality: 2, chance: 30.0, kind: "Consumable" },
+    { name: "Dark Iron Ambassador", npc: 6228, extra: "Rare spawn", loot: [
+      { id: 9455, name: "Emissary Cuffs", quality: 3, kind: "Leather Wrist" },
+      { id: 9456, name: "Glass Shooter", quality: 3, kind: "Gun" },
+      { id: 9457, name: "Royal Diplomatic Scepter", quality: 3, kind: "One-Hand Mace" },
+    ] },
+  ],
+  "Scarlet Monastery: Library": [
+    { name: "Houndmaster Loksey", npc: 3974, loot: [
+      { id: 7756, name: "Dog Training Gloves", quality: 3, chance: 60.0, kind: "Leather Hands" },
+      { id: 3456, name: "Dog Whistle", quality: 3, chance: 30.0, kind: "Consumable" },
       { id: 7710, name: "Loksey's Training Stick", quality: 3, chance: 10.0, kind: "Staff" },
       { id: 5805, name: "Heart of Zeal", quality: 1, chance: 2.0, quest: true },
     ] },
-    "Arcanist Doan": { npc: 6487, loot: [
+    { name: "Arcanist Doan", npc: 6487, loot: [
       { id: 7714, name: "Hypnotic Blade", quality: 3, chance: 25.0, kind: "One-Hand Dagger" },
       { id: 7713, name: "Illusionary Rod", quality: 3, chance: 25.0, kind: "Staff" },
       { id: 7712, name: "Mantle of Doan", quality: 2, chance: 25.0, kind: "Cloth Shoulder" },
       { id: 7711, name: "Robe of Doan", quality: 2, chance: 25.0, kind: "Cloth Chest" },
       { id: 5805, name: "Heart of Zeal", quality: 1, chance: 2.0, quest: true },
     ] },
-  },
-  "Razorfen Kraul": {
-    "Roogug": { npc: 6168, loot: [
+  ],
+  "Razorfen Kraul": [
+    { name: "Roogug", npc: 6168, loot: [
       { id: 6841, name: "Vial of Phlogiston", quality: 1, chance: 100.0, kind: "Consumable", quest: true },
       { id: 5825, name: "Treshala's Pendant", quality: 1, chance: 10.0, quest: true },
+      { id: 274155, name: "Geomancer Headdress", quality: 3, kind: "Leather Head" },
+      { id: 274152, name: "Roogug's Severed Head", quality: 3, kind: "Trinket" },
+      { id: 274149, name: "Thornweaver Drape", quality: 3, kind: "Back" },
     ] },
-    "Aggem Thorncurse": { npc: 4424, loot: [
+    { name: "Aggem Thorncurse", npc: 4424, loot: [
       { id: 5825, name: "Treshala's Pendant", quality: 1, chance: 10.0, quest: true },
+      { id: 274158, name: "Death Prophet Spine", quality: 3, kind: "Two-Hand" },
+      { id: 274159, name: "Thorncursed Grips", quality: 3, kind: "Leather Hands" },
+      { id: 6681, name: "Thornspike", quality: 3, kind: "One-Hand Dagger" },
     ] },
-    "Death Speaker Jargba": { npc: 4428, loot: [
-      { id: 6685, name: "Death Speaker Mantle", quality: 2, chance: 40.0, kind: "Cloth Shoulder" },
-      { id: 6682, name: "Death Speaker Robes", quality: 2, chance: 40.0, kind: "Cloth Chest" },
+    { name: "Death Speaker Jargba", npc: 4428, loot: [
+      { id: 6685, name: "Death Speaker Mantle", quality: 3, chance: 40.0, kind: "Cloth Shoulder" },
+      { id: 6682, name: "Death Speaker Robes", quality: 3, chance: 40.0, kind: "Cloth Chest" },
       { id: 2816, name: "Death Speaker Scepter", quality: 3, chance: 20.0, kind: "Main Hand Mace" },
       { id: 5825, name: "Treshala's Pendant", quality: 1, chance: 10.0, quest: true },
     ] },
-    "Overlord Ramtusk": { npc: 4420, loot: [
-      { id: 6686, name: "Tusken Helm", quality: 2, chance: 60.0, kind: "Mail Head" },
+    { name: "Overlord Ramtusk", npc: 4420, loot: [
+      { id: 6686, name: "Tusken Helm", quality: 3, chance: 60.0, kind: "Mail Head" },
       { id: 6687, name: "Corpsemaker", quality: 3, chance: 40.0, kind: "Two-Hand Axe" },
       { id: 5825, name: "Treshala's Pendant", quality: 1, chance: 10.0, quest: true },
+      { id: 274161, name: "Quillord Mail Leggings", quality: 3, kind: "Mail Legs" },
     ] },
-    "Agathelos the Raging": { npc: 4422, loot: [
-      { id: 6690, name: "Ferine Leggings", quality: 2, chance: 60.0, kind: "Leather Legs" },
+    { name: "Agathelos the Raging", npc: 4422, loot: [
+      { id: 6690, name: "Ferine Leggings", quality: 3, chance: 60.0, kind: "Leather Legs" },
       { id: 6691, name: "Swinetusk Shank", quality: 3, chance: 40.0, kind: "One-Hand Dagger" },
+      { id: 274160, name: "Quilrager Throwing Axe", quality: 3, kind: "Thrown" },
     ] },
-    "Charlga Razorflank": { npc: 4421, loot: [
+    { name: "Charlga Razorflank", npc: 4421, loot: [
       { id: 5793, name: "Razorflank's Heart", quality: 1, chance: 100.0, quest: true },
       { id: 5792, name: "Razorflank's Medallion", quality: 1, chance: 100.0, quest: true },
-      { id: 6693, name: "Agamaggan's Clutch", quality: 3, chance: 40.0, kind: "Ring" },
+      { id: 6693, name: "Agamaggan's Clutch", quality: 3, chance: 40.0, kind: "Finger" },
       { id: 6694, name: "Heart of Agamaggan", quality: 3, chance: 40.0, kind: "Shield" },
       { id: 6692, name: "Pronged Reaver", quality: 3, chance: 20.0, kind: "One-Hand Axe" },
       { id: 5825, name: "Treshala's Pendant", quality: 1, chance: 10.0, quest: true },
     ] },
-  },
-  "Scarlet Monastery: Armory": {
-    "Herod": { npc: 3975, loot: [
+    { name: "Blind Hunter", npc: 4425, extra: "Rare spawn", loot: [
+      { id: 6697, name: "Batwing Mantle", quality: 3, kind: "Cloth Shoulder" },
+      { id: 6696, name: "Nightstalker Bow", quality: 3, kind: "Bow" },
+      { id: 6695, name: "Stygian Bone Amulet", quality: 3, kind: "Neck" },
+    ] },
+    { name: "Earthcaller Halmgar", npc: 4842, extra: "Rare spawn", loot: [
+      { id: 6688, name: "Whisperwind Headdress", quality: 3, kind: "Leather Head" },
+      { id: 6689, name: "Wind Spirit Staff", quality: 3, kind: "Staff" },
+    ] },
+  ],
+  "Scarlet Monastery: Armory": [
+    { name: "Herod", npc: 3975, loot: [
       { id: 7718, name: "Herod's Shoulder", quality: 3, chance: 35.0, kind: "Mail Shoulder" },
       { id: 7719, name: "Raging Berserker's Helm", quality: 3, chance: 35.0, kind: "Mail Head" },
       { id: 7717, name: "Ravager", quality: 3, chance: 15.0, kind: "Two-Hand Axe" },
       { id: 10330, name: "Scarlet Leggings", quality: 3, chance: 15.0, kind: "Mail Legs" },
       { id: 5805, name: "Heart of Zeal", quality: 1, chance: 2.0, quest: true },
     ] },
-  },
-  "Scarlet Monastery: Cathedral": {
-    "High Inquisitor Fairbanks": { npc: 4542, loot: [
-      { id: 19508, name: "Branded Leather Bracers", quality: 2, chance: 33.3, kind: "Leather Wrist" },
-      { id: 19509, name: "Dusty Mail Boots", quality: 2, chance: 33.3, kind: "Mail Feet" },
-      { id: 19507, name: "Inquisitor's Shawl", quality: 2, chance: 33.3, kind: "Cloth Shoulder" },
+  ],
+  "Scarlet Monastery: Cathedral": [
+    { name: "High Inquisitor Fairbanks", npc: 4542, loot: [
+      { id: 19508, name: "Branded Leather Bracers", quality: 3, chance: 33.3, kind: "Leather Wrist" },
+      { id: 19509, name: "Dusty Mail Boots", quality: 3, chance: 33.3, kind: "Mail Feet" },
+      { id: 19507, name: "Inquisitor's Shawl", quality: 3, chance: 33.3, kind: "Cloth Shoulder" },
     ] },
-    "Scarlet Commander Mograine": { npc: 3976, loot: [
+    { name: "Scarlet Commander Mograine", npc: 3976, loot: [
       { id: 7726, name: "Aegis of the Scarlet Commander", quality: 3, chance: 40.0, kind: "Shield" },
       { id: 7724, name: "Gauntlets of Divinity", quality: 3, chance: 22.5, kind: "Mail Hands" },
       { id: 7723, name: "Mograine's Might", quality: 3, chance: 22.5, kind: "Two-Hand Mace" },
       { id: 10330, name: "Scarlet Leggings", quality: 3, chance: 15.0, kind: "Mail Legs" },
       { id: 5805, name: "Heart of Zeal", quality: 1, chance: 2.0, quest: true },
     ] },
-    "High Inquisitor Whitemane": { npc: 3977, loot: [
+    { name: "High Inquisitor Whitemane", npc: 3977, loot: [
       { id: 7722, name: "Triune Amulet", quality: 3, chance: 40.0, kind: "Neck" },
       { id: 7720, name: "Whitemane's Chapeau", quality: 3, chance: 40.0, kind: "Cloth Head" },
       { id: 7721, name: "Hand of Righteousness", quality: 3, chance: 20.0, kind: "Main Hand Mace" },
       { id: 5805, name: "Heart of Zeal", quality: 1, chance: 2.0, quest: true },
     ] },
-  },
-  "Razorfen Downs": {
-    "Tuten'kash": { npc: 7355, loot: [
+  ],
+  "The Drowned City": [
+    { name: "Zul'Alai", npc: 258905, loot: [
+      { id: 274600, name: "Berserker Shackles", quality: 3, kind: "Mail Wrist" },
+      { id: 274598, name: "Bloodslash Axe", quality: 3, kind: "One-Hand" },
+      { id: 274599, name: "Oathbound Bracers", quality: 3, kind: "Leather Wrist" },
+    ] },
+    { name: "Var'Taka", npc: 258924, loot: [
+      { id: 274602, name: "Brinebelly Leggings", quality: 3, kind: "Leather Legs" },
+      { id: 274601, name: "Harpoon of Command", quality: 3, kind: "Two-Hand" },
+      { id: 274613, name: "Priestess Cloak", quality: 3, kind: "Back" },
+    ] },
+    { name: "Captain Dreadrise", npc: 260042, loot: [
+      { id: 274605, name: "Briny Sash", quality: 3, kind: "Cloth Waist" },
+      { id: 274603, name: "Dreadfrost Saber", quality: 3, kind: "Main Hand" },
+      { id: 274604, name: "Frosty Blunderbuss", quality: 3, kind: "Ranged" },
+    ] },
+    { name: "Deathless Marrow", npc: 260202, loot: [
+      { id: 274606, name: "Bloodspine Staff", quality: 3, kind: "Two-Hand" },
+      { id: 274614, name: "Knucklebone Ring", quality: 3, kind: "Ring" },
+      { id: 274607, name: "Viscera Spaulders", quality: 3, kind: "Mail Shoulder" },
+    ] },
+    { name: "Min'loth the Serpent", npc: 260243, loot: [
+      { id: 274608, name: "Maw of Min'loth", quality: 3, kind: "Shield" },
+      { id: 274610, name: "Ritual-Binder's Gloves", quality: 3, kind: "Leather Hands" },
+      { id: 274609, name: "Serpentbane Crown", quality: 3, kind: "Mail Head" },
+    ] },
+    { name: "Gill", npc: 264177, extra: "Rare spawn", loot: [
+      { id: 286646, name: "Gill's Gills", quality: 3, kind: "Trinket" },
+      { id: 286649, name: "Tidebound Dagger", quality: 3, kind: "Main Hand" },
+    ] },
+    { name: "Umbra", npc: 264172, extra: "Rare spawn", loot: [
+      { id: 286662, name: "Deep-Dweller's Grips", quality: 3, kind: "Cloth Hands" },
+      { id: 286658, name: "Umbral Scaled Belt", quality: 3, kind: "Mail Waist" },
+    ] },
+    { name: "Primeval Elemental", npc: 273738, extra: "Event", loot: [
+      { id: 274615, name: "Heart of the Primeval", quality: 3, kind: "Trinket" },
+      { id: 274611, name: "Robe of the Drowned", quality: 3, kind: "Cloth Chest" },
+      { id: 274612, name: "Waterlogged Burial Shroud", quality: 3, kind: "Back" },
+    ] },
+  ],
+  "Krol’dok Stronghold": [
+    { name: "Slavecrusher Grox", npc: 258966, loot: [
+      { id: 274997, name: "Chain of Binding", quality: 3, kind: "Mail Waist" },
+      { id: 274996, name: "Resistance Breaker Spaulder", quality: 3, kind: "Mail Shoulder" },
+      { id: 274995, name: "Slavecrusher Scepter", quality: 3, kind: "One-Hand" },
+      { id: 273101, name: "Blueprint: Expert Campfire", quality: 2, kind: "Recipe" },
+    ] },
+    { name: "Twilight Commander Zarmok", npc: 258972, loot: [
+      { id: 274999, name: "Shadecaster's Leggings", quality: 3, kind: "Cloth Legs" },
+      { id: 274998, name: "Shadowlight Athame", quality: 3, kind: "Main Hand" },
+      { id: 275000, name: "Zarmok's Plated Signet", quality: 3, kind: "Ring" },
+    ] },
+    { name: "War Handler Ashka", npc: 259281, loot: [
+      { id: 275001, name: "Bloodied Gutslicer", quality: 3, kind: "Two-Hand" },
+      { id: 275002, name: "War Handler's Gaze", quality: 3, kind: "Leather Head" },
+      { id: 275003, name: "Worgbinder's Treads", quality: 3, kind: "Mail Feet" },
+    ] },
+    { name: "Nar'gurk", npc: 258964, loot: [
+      { id: 275004, name: "Chain of the Corruptor", quality: 3, kind: "Neck" },
+      { id: 275005, name: "Krol'dok Warplate Chest", quality: 3, kind: "Mail Chest" },
+      { id: 275006, name: "Krol'dok Warplate Helmet", quality: 3, kind: "Mail Head" },
+    ] },
+    { name: "Overlord Mugg", npc: 258968, loot: [
+      { id: 275009, name: "Emblem of Slamming", quality: 3, kind: "Trinket" },
+      { id: 275008, name: "Mugg's Crosser", quality: 3, kind: "One-Hand" },
+      { id: 275007, name: "Mugg's Jabber", quality: 3, kind: "One-Hand" },
+      { id: 275010, name: "Strongly Scented Hood", quality: 3, kind: "Cloth Head" },
+    ] },
+  ],
+  "Razorfen Downs": [
+    { name: "Tuten'kash", npc: 7355, loot: [
       { id: 10777, name: "Arachnid Gloves", quality: 3, chance: 33.3, kind: "Leather Hands" },
       { id: 10775, name: "Carapace of Tuten'kash", quality: 3, chance: 33.3, kind: "Plate Chest" },
       { id: 10776, name: "Silky Spider Cape", quality: 3, chance: 33.3, kind: "Back" },
     ] },
-    "Mordresh Fire Eye": { npc: 7357, loot: [
+    { name: "Mordresh Fire Eye", npc: 7357, loot: [
       { id: 10771, name: "Deathmage Sash", quality: 3, chance: 33.3, kind: "Cloth Waist" },
       { id: 10769, name: "Glowing Eye of Mordresh", quality: 3, chance: 33.3, kind: "Neck" },
       { id: 10770, name: "Mordresh's Lifeless Skull", quality: 3, chance: 33.3, kind: "Held In Off-hand" },
     ] },
-    "Glutton": { npc: 8567, loot: [
+    { name: "Glutton", npc: 8567, loot: [
       { id: 10774, name: "Fleshhide Shoulders", quality: 3, chance: 50.0, kind: "Leather Shoulder" },
-      { id: 10772, name: "Glutton's Cleaver", quality: 2, chance: 50.0, kind: "One-Hand Axe" },
+      { id: 10772, name: "Glutton's Cleaver", quality: 3, chance: 50.0, kind: "One-Hand Axe" },
     ] },
-    "Amnennar the Coldbringer": { npc: 7358, loot: [
+    { name: "Amnennar the Coldbringer", npc: 7358, loot: [
       { id: 10420, name: "Skull of the Coldbringer", quality: 1, chance: 100.0, quest: true },
-      { id: 10765, name: "Bonefingers", quality: 2, chance: 20.0, kind: "Leather Hands" },
+      { id: 10765, name: "Bonefingers", quality: 3, chance: 20.0, kind: "Leather Hands" },
       { id: 10761, name: "Coldrage Dagger", quality: 3, chance: 20.0, kind: "One-Hand Dagger" },
       { id: 10764, name: "Deathchill Armor", quality: 3, chance: 20.0, kind: "Mail Chest" },
       { id: 10763, name: "Icemetal Barbute", quality: 3, chance: 20.0, kind: "Plate Head" },
       { id: 10762, name: "Robes of the Lich", quality: 3, chance: 20.0, kind: "Cloth Chest" },
     ] },
-  },
-  "Uldaman": {
-    "Revelosh": { npc: 6910, loot: [
-      { id: 9388, name: "Revelosh's Armguards", quality: 2, chance: 25.0, kind: "Mail Wrist" },
-      { id: 9387, name: "Revelosh's Boots", quality: 2, chance: 25.0, kind: "Plate Feet" },
-      { id: 9390, name: "Revelosh's Gloves", quality: 2, chance: 25.0, kind: "Cloth Hands" },
-      { id: 9389, name: "Revelosh's Spaulders", quality: 2, chance: 25.0, kind: "Leather Shoulder" },
+  ],
+  "Uldaman": [
+    { name: "Revelosh", npc: 6910, loot: [
+      { id: 9388, name: "Revelosh's Armguards", quality: 3, chance: 25.0, kind: "Mail Wrist" },
+      { id: 9387, name: "Revelosh's Boots", quality: 3, chance: 25.0, kind: "Plate Feet" },
+      { id: 9390, name: "Revelosh's Gloves", quality: 3, chance: 25.0, kind: "Cloth Hands" },
+      { id: 9389, name: "Revelosh's Spaulders", quality: 3, chance: 25.0, kind: "Leather Shoulder" },
     ] },
-    "Ironaya": { npc: 7228, loot: [
+    { name: "Ironaya", npc: 7228, loot: [
       { id: 9409, name: "Ironaya's Bracers", quality: 3, chance: 40.0, kind: "Mail Wrist" },
       { id: 9407, name: "Stoneweaver Leggings", quality: 3, chance: 40.0, kind: "Cloth Legs" },
       { id: 9408, name: "Ironshod Bludgeon", quality: 3, chance: 20.0, kind: "Staff" },
     ] },
-    "Obsidian Sentinel": { npc: 7023, loot: [
+    { name: "Obsidian Sentinel", npc: 7023, loot: [
       { id: 8053, name: "Obsidian Power Source", quality: 1, chance: 100.0, quest: true },
     ] },
-    "Ancient Stone Keeper": { npc: 7206, loot: [
+    { name: "Ancient Stone Keeper", npc: 7206, loot: [
       { id: 9410, name: "Cragfists", quality: 3, chance: 50.0, kind: "Plate Hands" },
-      { id: 9411, name: "Rockshard Pauldrons", quality: 2, chance: 50.0, kind: "Mail Shoulder" },
+      { id: 9411, name: "Rockshard Pauldrons", quality: 3, chance: 50.0, kind: "Mail Shoulder" },
     ] },
-    "Galgann Firehammer": { npc: 7291, loot: [
-      { id: 11311, name: "Emberscale Cape", quality: 2, chance: 40.0, kind: "Back" },
+    { name: "Galgann Firehammer", npc: 7291, loot: [
+      { id: 11311, name: "Emberscale Cape", quality: 3, chance: 40.0, kind: "Back" },
       { id: 11310, name: "Flameseer Mantle", quality: 3, chance: 20.0, kind: "Cloth Shoulder" },
       { id: 9412, name: "Galgann's Fireblaster", quality: 3, chance: 20.0, kind: "Gun" },
-      { id: 9419, name: "Galgann's Firehammer", quality: 2, chance: 20.0, kind: "One-Hand Mace" },
+      { id: 9419, name: "Galgann's Firehammer", quality: 3, chance: 20.0, kind: "One-Hand Mace" },
     ] },
-    "Grimlok": { npc: 4854, loot: [
+    { name: "Grimlok", npc: 4854, loot: [
       { id: 7670, name: "Shattered Necklace Sapphire", quality: 1, chance: 100.0, quest: true },
       { id: 9415, name: "Grimlok's Tribal Vestments", quality: 3, chance: 40.0, kind: "Cloth Chest" },
-      { id: 9414, name: "Oilskin Leggings", quality: 2, chance: 40.0, kind: "Leather Legs" },
+      { id: 9414, name: "Oilskin Leggings", quality: 3, chance: 40.0, kind: "Leather Legs" },
       { id: 9416, name: "Grimlok's Charge", quality: 3, chance: 20.0, kind: "Polearm" },
     ] },
-    "Archaedas": { npc: 2748, loot: [
+    { name: "Archaedas", npc: 2748, loot: [
       { id: 7672, name: "Shattered Necklace Power Source", quality: 1, chance: 100.0, quest: true },
-      { id: 11118, name: "Archaedic Stone", quality: 3, chance: 60.0, kind: "Ring" },
+      { id: 11118, name: "Archaedic Stone", quality: 3, chance: 60.0, kind: "Finger" },
       { id: 9418, name: "Stoneslayer", quality: 3, chance: 20.0, kind: "Two-Hand Sword" },
       { id: 9413, name: "The Rockpounder", quality: 3, chance: 20.0, kind: "Two-Hand Mace" },
     ] },
-  },
-  "Zul'Farrak": {
-    "Antu'sul": { npc: 8127, loot: [
+  ],
+  "Zul'Farrak": [
+    { name: "Antu'sul", npc: 8127, loot: [
       { id: 9523, name: "Troll Temper", quality: 1, chance: 55.0, quest: true },
       { id: 9641, name: "Lifeblood Amulet", quality: 3, chance: 35.0, kind: "Neck" },
       { id: 9640, name: "Vice Grips", quality: 3, chance: 35.0, kind: "Plate Hands" },
@@ -386,43 +704,43 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 9379, name: "Sang'thraze the Deflector", quality: 3, chance: 10.0, kind: "One-Hand Sword" },
       { id: 9243, name: "Shriveled Heart", quality: 2, chance: 2.0, kind: "Neck" },
     ] },
-    "Theka the Martyr": { npc: 7272, loot: [
+    { name: "Theka the Martyr", npc: 7272, loot: [
       { id: 10660, name: "First Mosh'aru Tablet", quality: 1, chance: 100.0, quest: true },
       { id: 9523, name: "Troll Temper", quality: 1, chance: 55.0, quest: true },
       { id: 8623, name: "OOX-17/TN Distress Beacon", quality: 2, chance: 1.0, kind: "Quest item" },
     ] },
-    "Witch Doctor Zum'rah": { npc: 7271, loot: [
+    { name: "Witch Doctor Zum'rah", npc: 7271, loot: [
       { id: 18083, name: "Jumanza Grips", quality: 3, chance: 40.0, kind: "Cloth Hands" },
       { id: 18082, name: "Zum'rah's Vexing Cane", quality: 3, chance: 20.0, kind: "Staff" },
       { id: 9243, name: "Shriveled Heart", quality: 2, chance: 2.0, kind: "Neck" },
     ] },
-    "Nekrum Gutchewer": { npc: 7796, loot: [
+    { name: "Nekrum Gutchewer", npc: 7796, loot: [
       { id: 9471, name: "Nekrum's Medallion", quality: 1, chance: 100.0, quest: true },
       { id: 9523, name: "Troll Temper", quality: 1, chance: 55.0, quest: true },
       { id: 8623, name: "OOX-17/TN Distress Beacon", quality: 2, chance: 1.0, kind: "Quest item" },
     ] },
-    "Shadowpriest Sezz'ziz": { npc: 7275, loot: [
+    { name: "Shadowpriest Sezz'ziz", npc: 7275, loot: [
       { id: 9470, name: "Bad Mojo Mask", quality: 3, chance: 25.0, kind: "Cloth Head" },
       { id: 9475, name: "Diabolic Skiver", quality: 3, chance: 25.0, kind: "Polearm" },
       { id: 9474, name: "Jinxed Hoodoo Kilt", quality: 3, chance: 25.0, kind: "Leather Legs" },
       { id: 9473, name: "Jinxed Hoodoo Skin", quality: 3, chance: 25.0, kind: "Leather Chest" },
       { id: 9243, name: "Shriveled Heart", quality: 2, chance: 2.0, kind: "Neck" },
     ] },
-    "Sergeant Bly": { npc: 7604, loot: [
+    { name: "Sergeant Bly", npc: 7604, loot: [
       { id: 8548, name: "Divino-matic Rod", quality: 1, chance: 100.0, kind: "Consumable", quest: true },
       { id: 8623, name: "OOX-17/TN Distress Beacon", quality: 2, chance: 1.0, kind: "Quest item" },
     ] },
-    "Hydromancer Velratha": { npc: 7795, loot: [
+    { name: "Hydromancer Velratha", npc: 7795, loot: [
       { id: 10661, name: "Second Mosh'aru Tablet", quality: 1, chance: 100.0, quest: true },
       { id: 9234, name: "Tiara of the Deep", quality: 1, chance: 100.0, quest: true },
       { id: 8623, name: "OOX-17/TN Distress Beacon", quality: 2, chance: 1.0, kind: "Quest item" },
     ] },
-    "Gahz'rilla": { npc: 7273, loot: [
+    { name: "Gahz'rilla", npc: 7273, loot: [
       { id: 8707, name: "Gahz'rilla's Electrified Scale", quality: 1, chance: 100.0, quest: true },
-      { id: 9467, name: "Gahz'rilla Fang", quality: 2, chance: 50.0, kind: "One-Hand Dagger" },
+      { id: 9467, name: "Gahz'rilla Fang", quality: 3, chance: 50.0, kind: "One-Hand Dagger" },
       { id: 9469, name: "Gahz'rilla Scale Armor", quality: 3, chance: 50.0, kind: "Mail Chest" },
     ] },
-    "Chief Ukorz Sandscalp": { npc: 7267, loot: [
+    { name: "Chief Ukorz Sandscalp", npc: 7267, loot: [
       { id: 9523, name: "Troll Temper", quality: 1, chance: 55.0, quest: true },
       { id: 9476, name: "Big Bad Pauldrons", quality: 3, chance: 30.0, kind: "Plate Shoulder" },
       { id: 9479, name: "Embrace of the Lycan", quality: 3, chance: 20.0, kind: "Leather Head" },
@@ -431,57 +749,60 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11086, name: "Jang'thraze the Protector", quality: 3, chance: 10.0, kind: "Main Hand Sword" },
       { id: 9243, name: "Shriveled Heart", quality: 2, chance: 2.0, kind: "Neck" },
     ] },
-  },
-  "Maraudon": {
-    "Noxxion": { npc: 13282, loot: [
+    { name: "Zerillis", npc: 10082, extra: "Rare spawn", loot: [
+      { id: 12470, name: "Sandstalker Ankleguards", quality: 3, kind: "Leather Feet" },
+    ] },
+  ],
+  "Maraudon": [
+    { name: "Noxxion", npc: 13282, loot: [
       { id: 17702, name: "Celebrian Rod", quality: 1, chance: 100.0, quest: true },
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
       { id: 17744, name: "Heart of Noxxion", quality: 3, chance: 40.0, kind: "Trinket" },
       { id: 17746, name: "Noxxion's Shackles", quality: 3, chance: 40.0, kind: "Plate Wrist" },
       { id: 17745, name: "Noxious Shooter", quality: 3, chance: 20.0, kind: "Wand" },
     ] },
-    "Razorlash": { npc: 12258, loot: [
+    { name: "Razorlash", npc: 12258, loot: [
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
-      { id: 17751, name: "Brusslehide Leggings", quality: 2, chance: 25.0, kind: "Leather Legs" },
-      { id: 17750, name: "Chloromesh Girdle", quality: 2, chance: 25.0, kind: "Cloth Waist" },
       { id: 17749, name: "Phytoskin Spaulders", quality: 3, chance: 25.0, kind: "Leather Shoulder" },
       { id: 17748, name: "Vinerot Sandals", quality: 3, chance: 25.0, kind: "Cloth Feet" },
+      { id: 17751, name: "Brusslehide Leggings", quality: 2, chance: 25.0, kind: "Leather Legs" },
+      { id: 17750, name: "Chloromesh Girdle", quality: 2, chance: 25.0, kind: "Cloth Waist" },
     ] },
-    "Lord Vyletongue": { npc: 12236, loot: [
+    { name: "Lord Vyletongue", npc: 12236, loot: [
       { id: 17703, name: "Celebrian Diamond", quality: 1, chance: 100.0, quest: true },
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
       { id: 17754, name: "Infernal Trickster Leggings", quality: 3, chance: 33.3, kind: "Mail Legs" },
       { id: 17752, name: "Satyr's Lash", quality: 3, chance: 33.3, kind: "One-Hand Dagger" },
       { id: 17755, name: "Satyrmane Sash", quality: 3, chance: 33.3, kind: "Cloth Waist" },
     ] },
-    "Celebras the Cursed": { npc: 12225, loot: [
+    { name: "Celebras the Cursed", npc: 12225, loot: [
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
       { id: 17738, name: "Claw of Celebras", quality: 3, chance: 33.3, kind: "Off Hand Fist Weapon" },
       { id: 17739, name: "Grovekeeper's Drape", quality: 3, chance: 33.3, kind: "Back" },
       { id: 17740, name: "Soothsayer's Headdress", quality: 3, chance: 33.3, kind: "Leather Head" },
     ] },
-    "Landslide": { npc: 12203, loot: [
+    { name: "Landslide", npc: 12203, loot: [
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
       { id: 17737, name: "Cloud Stone", quality: 3, chance: 25.0, kind: "Held In Off-hand" },
       { id: 17943, name: "Fist of Stone", quality: 3, chance: 25.0, kind: "Main Hand Mace" },
       { id: 17734, name: "Helm of the Mountain", quality: 3, chance: 25.0, kind: "Plate Head" },
       { id: 17736, name: "Rockgrip Gauntlets", quality: 3, chance: 25.0, kind: "Mail Hands" },
     ] },
-    "Tinkerer Gizlock": { npc: 13601, loot: [
+    { name: "Tinkerer Gizlock", npc: 13601, loot: [
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
       { id: 17718, name: "Gizlock's Hypertech Buckler", quality: 3, chance: 33.3, kind: "Shield" },
       { id: 17719, name: "Inventor's Focal Sword", quality: 3, chance: 33.3, kind: "One-Hand Sword" },
       { id: 17717, name: "Megashot Rifle", quality: 3, chance: 33.3, kind: "Gun" },
     ] },
-    "Rotgrip": { npc: 13596, loot: [
+    { name: "Rotgrip", npc: 13596, loot: [
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
       { id: 17728, name: "Albino Crocscale Boots", quality: 3, chance: 40.0, kind: "Leather Feet" },
       { id: 17732, name: "Rotgrip Mantle", quality: 3, chance: 40.0, kind: "Cloth Shoulder" },
       { id: 17730, name: "Gatorbite Axe", quality: 3, chance: 20.0, kind: "Two-Hand Axe" },
     ] },
-    "Princess Theradras": { npc: 12201, loot: [
+    { name: "Princess Theradras", npc: 12201, loot: [
       { id: 17684, name: "Theradric Crystal Carving", quality: 1, chance: 80.0, quest: true },
-      { id: 17713, name: "Blackstone Ring", quality: 3, chance: 25.0, kind: "Ring" },
+      { id: 17713, name: "Blackstone Ring", quality: 3, chance: 25.0, kind: "Finger" },
       { id: 17714, name: "Bracers of the Stone Princess", quality: 3, chance: 25.0, kind: "Mail Wrist" },
       { id: 17710, name: "Charstone Dirk", quality: 3, chance: 20.0, kind: "Main Hand Dagger" },
       { id: 17711, name: "Elemental Rockridge Leggings", quality: 3, chance: 20.0, kind: "Plate Legs" },
@@ -489,73 +810,103 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 17707, name: "Gemshard Heart", quality: 3, chance: 20.0, kind: "Neck" },
       { id: 17766, name: "Princess Theradras' Scepter", quality: 3, chance: 20.0, kind: "Two-Hand Mace" },
     ] },
-  },
-  "Sunken Temple": {
-    "Atal'alarion": { npc: 8580, loot: [
+    { name: "Meshlok the Harvester", npc: 12237, extra: "Rare spawn", loot: [
+      { id: 17741, name: "Nature's Embrace", quality: 3, kind: "Cloth Chest" },
+    ] },
+  ],
+  "Alcaz Prison": [
+    { name: "Overseer Wrex", npc: 255391, loot: [
+      { id: 276732, name: "Alcaz Willcrusher", quality: 3, kind: "Two-Hand" },
+      { id: 276733, name: "Grips of Control", quality: 3, kind: "Mail Hands" },
+      { id: 276734, name: "Wrex's Pinky Ring", quality: 3, kind: "Ring" },
+    ] },
+    { name: "Tidemistress Ca'zass", npc: 255997, loot: [
+      { id: 276737, name: "Cloak of the Tidemistress", quality: 3, kind: "Back" },
+      { id: 276736, name: "Seascale Bracers", quality: 3, kind: "Mail Wrist" },
+      { id: 276735, name: "Tidesong Wand", quality: 3, kind: "Ranged" },
+    ] },
+    { name: "Katerina the Cleaner", npc: 257016, loot: [
+      { id: 276739, name: "Cutthroat Chestguard", quality: 3, kind: "Mail Chest" },
+      { id: 276738, name: "Katerina's Shanker", quality: 3, kind: "One-Hand" },
+      { id: 276740, name: "Sentimental Locket", quality: 3, kind: "Neck" },
+    ] },
+    { name: "The Questioner", npc: 256236, loot: [
+      { id: 276741, name: "Defias Enforcer's Shoulderpads", quality: 3, kind: "Leather Shoulder" },
+      { id: 276743, name: "Fingerbreaker Stamp", quality: 3, kind: "Trinket" },
+      { id: 276742, name: "Girdle of Extracted Answers", quality: 3, kind: "Mail Waist" },
+    ] },
+    { name: "Blazeroar", npc: 255702, loot: [
+      { id: 276745, name: "Beastbond Robe", quality: 3, kind: "Cloth Chest" },
+      { id: 276746, name: "Defias Enforcer's Legguards", quality: 3, kind: "Leather Legs" },
+      { id: 276744, name: "Zarla's Snack Pouch", quality: 3, kind: "Trinket" },
+    ] },
+  ],
+  "Sunken Temple": [
+    { name: "Atal'alarion", npc: 8580, loot: [
       { id: 22444, name: "Putrid Vine", quality: 1, chance: 100.0, quest: true },
       { id: 10798, name: "Atal'alarion's Tusk Ring", quality: 3, chance: 40.0, kind: "Plate Waist" },
       { id: 10800, name: "Darkwater Bracers", quality: 3, chance: 40.0, kind: "Leather Wrist" },
       { id: 6181, name: "Fetish of Hakkar", quality: 1, chance: 40.0, quest: true },
       { id: 10799, name: "Headspike", quality: 3, chance: 20.0, kind: "Polearm" },
     ] },
-    "Dreamscythe": { npc: 5721, loot: [
+    { name: "Dreamscythe", npc: 5721, loot: [
       { id: 12464, name: "Bloodfire Talons", quality: 3, chance: 6.2, kind: "Leather Hands" },
       { id: 12466, name: "Dawnspire Cord", quality: 3, chance: 6.2, kind: "Cloth Waist" },
-      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Ring" },
+      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Finger" },
       { id: 12463, name: "Drakefang Butcher", quality: 3, chance: 6.2, kind: "Two-Hand Sword" },
       { id: 10796, name: "Drakestone", quality: 3, chance: 6.2, kind: "Held In Off-hand" },
       { id: 10797, name: "Firebreather", quality: 3, chance: 6.2, kind: "One-Hand Sword" },
       { id: 12465, name: "Nightfall Drape", quality: 3, chance: 6.2, kind: "Back" },
       { id: 12243, name: "Smoldering Claw", quality: 3, chance: 6.2, kind: "Polearm" },
     ] },
-    "Weaver": { npc: 5720, loot: [
+    { name: "Weaver", npc: 5720, loot: [
       { id: 12464, name: "Bloodfire Talons", quality: 3, chance: 6.2, kind: "Leather Hands" },
       { id: 12466, name: "Dawnspire Cord", quality: 3, chance: 6.2, kind: "Cloth Waist" },
-      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Ring" },
+      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Finger" },
       { id: 12463, name: "Drakefang Butcher", quality: 3, chance: 6.2, kind: "Two-Hand Sword" },
       { id: 10796, name: "Drakestone", quality: 3, chance: 6.2, kind: "Held In Off-hand" },
       { id: 10797, name: "Firebreather", quality: 3, chance: 6.2, kind: "One-Hand Sword" },
       { id: 12465, name: "Nightfall Drape", quality: 3, chance: 6.2, kind: "Back" },
       { id: 12243, name: "Smoldering Claw", quality: 3, chance: 6.2, kind: "Polearm" },
     ] },
-    "Jammal'an the Prophet": { npc: 5710, loot: [
+    { name: "Jammal'an the Prophet", npc: 5710, loot: [
       { id: 6212, name: "Head of Jammal'an", quality: 1, chance: 100.0, quest: true },
       { id: 6181, name: "Fetish of Hakkar", quality: 1, chance: 40.0, quest: true },
       { id: 10808, name: "Gloves of the Atal'ai Prophet", quality: 3, chance: 33.3, kind: "Cloth Hands" },
       { id: 10807, name: "Kilt of the Atal'ai Prophet", quality: 3, chance: 33.3, kind: "Cloth Legs" },
       { id: 10806, name: "Vestments of the Atal'ai Prophet", quality: 3, chance: 33.3, kind: "Cloth Chest" },
     ] },
-    "Ogom the Wretched": { npc: 5711, loot: [
+    { name: "Ogom the Wretched", npc: 5711, loot: [
       { id: 6181, name: "Fetish of Hakkar", quality: 1, chance: 40.0, quest: true },
+      { id: 10804, name: "Fist of the Damned", quality: 3, chance: 33.3, kind: "One-Hand Mace" },
       { id: 10803, name: "Blade of the Wretched", quality: 2, chance: 33.3, kind: "Main Hand Sword" },
       { id: 10805, name: "Eater of the Dead", quality: 2, chance: 33.3, kind: "Main Hand Axe" },
-      { id: 10804, name: "Fist of the Damned", quality: 2, chance: 33.3, kind: "One-Hand Mace" },
     ] },
-    "Morphaz": { npc: 5719, loot: [
+    { name: "Morphaz", npc: 5719, loot: [
       { id: 20085, name: "Arcane Shard", quality: 1, chance: 100.0, quest: true },
       { id: 20022, name: "Azure Key", quality: 1, chance: 100.0, quest: true },
       { id: 20025, name: "Blood of Morphaz", quality: 1, chance: 100.0, quest: true },
       { id: 20019, name: "Tooth of Morphaz", quality: 1, chance: 100.0, quest: true },
       { id: 12464, name: "Bloodfire Talons", quality: 3, chance: 6.2, kind: "Leather Hands" },
       { id: 12466, name: "Dawnspire Cord", quality: 3, chance: 6.2, kind: "Cloth Waist" },
-      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Ring" },
+      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Finger" },
       { id: 12463, name: "Drakefang Butcher", quality: 3, chance: 6.2, kind: "Two-Hand Sword" },
       { id: 10796, name: "Drakestone", quality: 3, chance: 6.2, kind: "Held In Off-hand" },
       { id: 10797, name: "Firebreather", quality: 3, chance: 6.2, kind: "One-Hand Sword" },
       { id: 12465, name: "Nightfall Drape", quality: 3, chance: 6.2, kind: "Back" },
       { id: 12243, name: "Smoldering Claw", quality: 3, chance: 6.2, kind: "Polearm" },
     ] },
-    "Hazzas": { npc: 5722, loot: [
+    { name: "Hazzas", npc: 5722, loot: [
       { id: 12464, name: "Bloodfire Talons", quality: 3, chance: 6.2, kind: "Leather Hands" },
       { id: 12466, name: "Dawnspire Cord", quality: 3, chance: 6.2, kind: "Cloth Waist" },
-      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Ring" },
+      { id: 10795, name: "Drakeclaw Band", quality: 3, chance: 6.2, kind: "Finger" },
       { id: 12463, name: "Drakefang Butcher", quality: 3, chance: 6.2, kind: "Two-Hand Sword" },
       { id: 10796, name: "Drakestone", quality: 3, chance: 6.2, kind: "Held In Off-hand" },
       { id: 10797, name: "Firebreather", quality: 3, chance: 6.2, kind: "One-Hand Sword" },
       { id: 12465, name: "Nightfall Drape", quality: 3, chance: 6.2, kind: "Back" },
       { id: 12243, name: "Smoldering Claw", quality: 3, chance: 6.2, kind: "Polearm" },
     ] },
-    "Avatar of Hakkar": { npc: 8443, loot: [
+    { name: "Avatar of Hakkar", npc: 8443, loot: [
       { id: 10663, name: "Essence of Hakkar", quality: 1, chance: 100.0, kind: "Consumable", quest: true },
       { id: 10843, name: "Featherskin Cape", quality: 3, chance: 40.0, kind: "Back" },
       { id: 10842, name: "Windscale Sarong", quality: 3, chance: 40.0, kind: "Leather Legs" },
@@ -564,8 +915,8 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 10838, name: "Might of Hakkar", quality: 3, chance: 20.0, kind: "Main Hand Mace" },
       { id: 10844, name: "Spire of Hakkar", quality: 3, chance: 20.0, kind: "Staff" },
     ] },
-    "Shade of Eranikus": { npc: 5709, loot: [
-      { id: 10454, name: "Essence of Eranikus", quality: 2, chance: 100.0, kind: "Quest item" },
+    { name: "Shade of Eranikus", npc: 5709, loot: [
+      { id: 10454, name: "Essence of Eranikus", quality: 1, chance: 100.0, kind: "Quest item" },
       { id: 10829, name: "Dragon's Eye", quality: 3, chance: 40.0, kind: "Neck" },
       { id: 10833, name: "Horns of Eranikus", quality: 3, chance: 40.0, kind: "Mail Head" },
       { id: 10835, name: "Crest of Supremacy", quality: 3, chance: 39.8, kind: "Shield" },
@@ -573,15 +924,15 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 10828, name: "Dire Nail", quality: 3, chance: 20.0, kind: "One-Hand Dagger" },
       { id: 10837, name: "Tooth of Eranikus", quality: 3, chance: 20.0, kind: "Main Hand Axe" },
     ] },
-  },
-  "Blackrock Depths": {
-    "High Interrogator Gerstahn": { npc: 9018, loot: [
+  ],
+  "Blackrock Depths": [
+    { name: "High Interrogator Gerstahn", npc: 9018, loot: [
       { id: 11626, name: "Blackveil Cape", quality: 3, chance: 25.0, kind: "Back" },
       { id: 11625, name: "Enthralled Sphere", quality: 3, chance: 25.0, kind: "Held In Off-hand" },
       { id: 22240, name: "Greaves of Withering Despair", quality: 3, chance: 25.0, kind: "Mail Feet" },
       { id: 11624, name: "Kentic Amice", quality: 3, chance: 25.0, kind: "Cloth Shoulder" },
     ] },
-    "Lord Roccor": { npc: 9025, loot: [
+    { name: "Lord Roccor", npc: 9025, loot: [
       { id: 11129, name: "Essence of the Elements", quality: 1, chance: 80.0, quest: true },
       { id: 11632, name: "Earthslag Shoulders", quality: 3, chance: 25.0, kind: "Plate Shoulder" },
       { id: 22397, name: "Idol of Ferocity", quality: 3, chance: 25.0, kind: "Idol" },
@@ -590,20 +941,29 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11630, name: "Rockshard Pellets", quality: 3, chance: 16.0, kind: "Ammo" },
       { id: 11813, name: "Formula: Smoking Heart of the Mountain", quality: 2, chance: 15.0, kind: "Recipe" },
     ] },
-    "Houndmaster Grebmar": { npc: 9319, loot: [
+    { name: "Houndmaster Grebmar", npc: 9319, loot: [
       { id: 11627, name: "Fleetfoot Greaves", quality: 3, chance: 35.0, kind: "Mail Feet" },
       { id: 11623, name: "Spritecaster Cape", quality: 3, chance: 35.0, kind: "Back" },
       { id: 11628, name: "Houndmaster's Bow", quality: 3, chance: 15.0, kind: "Bow" },
       { id: 11629, name: "Houndmaster's Rifle", quality: 3, chance: 15.0, kind: "Gun" },
     ] },
-    "Pyromancer Loregrain": { npc: 9024, loot: [
+    { name: "Ring of Law", loot: [
+      { id: 11726, name: "Savage Gladiator Chain", quality: 4, kind: "Mail Chest" },
+      { id: 11610, name: "Plans: Dark Iron Pulverizer", quality: 3, kind: "Recipe" },
+      { id: 11731, name: "Savage Gladiator Greaves", quality: 3, kind: "Mail Feet" },
+      { id: 11730, name: "Savage Gladiator Grips", quality: 3, kind: "Mail Hands" },
+      { id: 11729, name: "Savage Gladiator Helm", quality: 3, kind: "Mail Head" },
+      { id: 11728, name: "Savage Gladiator Leggings", quality: 3, kind: "Mail Legs" },
+      { id: 11633, name: "Spiderfang Carapace", quality: 3, kind: "Plate Chest" },
+    ] },
+    { name: "Pyromancer Loregrain", npc: 9024, loot: [
       { id: 11207, name: "Formula: Enchant Weapon - Fiery Weapon", quality: 2, chance: 40.0, kind: "Recipe" },
       { id: 11747, name: "Flamestrider Robes", quality: 3, chance: 26.7, kind: "Leather Chest" },
       { id: 11748, name: "Pyric Caduceus", quality: 3, chance: 26.7, kind: "Wand" },
       { id: 11749, name: "Searingscale Leggings", quality: 3, chance: 26.7, kind: "Mail Legs" },
       { id: 11750, name: "Kindling Stave", quality: 3, chance: 20.0, kind: "Staff" },
     ] },
-    "Lord Incendius": { npc: 9017, loot: [
+    { name: "Lord Incendius", npc: 9017, loot: [
       { id: 21987, name: "Incendicite of Incendius", quality: 1, chance: 100.0, quest: true },
       { id: 11126, name: "Tablet of Kurniya", quality: 1, chance: 100.0, quest: true },
       { id: 11129, name: "Essence of the Elements", quality: 1, chance: 80.0, quest: true },
@@ -613,13 +973,13 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11765, name: "Pyremail Wristguards", quality: 3, chance: 25.0, kind: "Mail Wrist" },
       { id: 19268, name: "Ace of Elementals", quality: 3, chance: 2.0 },
     ] },
-    "Warder Stilgiss": { npc: 9041, loot: [
+    { name: "Warder Stilgiss", npc: 9041, loot: [
       { id: 11784, name: "Arbiter's Blade", quality: 3, chance: 25.0, kind: "Main Hand Sword" },
       { id: 11782, name: "Boreal Mantle", quality: 3, chance: 25.0, kind: "Cloth Shoulder" },
       { id: 11783, name: "Chillsteel Girdle", quality: 3, chance: 25.0, kind: "Mail Waist" },
       { id: 22241, name: "Dark Warder's Pauldrons", quality: 3, chance: 25.0, kind: "Leather Shoulder" },
     ] },
-    "Fineous Darkvire": { npc: 9056, loot: [
+    { name: "Fineous Darkvire", npc: 9056, loot: [
       { id: 10999, name: "Ironfel", quality: 1, chance: 100.0, quest: true },
       { id: 11468, name: "Dark Iron Fanny Pack", quality: 1, chance: 80.0, quest: true },
       { id: 11839, name: "Chief Architect's Monocle", quality: 3, chance: 25.0, kind: "Cloth Head" },
@@ -627,13 +987,13 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11842, name: "Lead Surveyor's Mantle", quality: 3, chance: 25.0, kind: "Mail Shoulder" },
       { id: 11841, name: "Senior Designer's Pantaloons", quality: 3, chance: 25.0, kind: "Cloth Legs" },
     ] },
-    "Bael'Gar": { npc: 9016, loot: [
+    { name: "Bael'Gar", npc: 9016, loot: [
       { id: 11803, name: "Force of Magma", quality: 3, chance: 32.0, kind: "Two-Hand Mace" },
       { id: 11802, name: "Lavacrest Leggings", quality: 3, chance: 32.0, kind: "Plate Legs" },
       { id: 11805, name: "Rubidium Hammer", quality: 3, chance: 18.0, kind: "Main Hand Mace" },
       { id: 11807, name: "Sash of the Burning Heart", quality: 3, chance: 18.0, kind: "Cloth Waist" },
     ] },
-    "General Angerforge": { npc: 9033, loot: [
+    { name: "General Angerforge", npc: 9033, loot: [
       { id: 11464, name: "Marshal Windsor's Lost Information", quality: 1, chance: 100.0, quest: true },
       { id: 11468, name: "Dark Iron Fanny Pack", quality: 1, chance: 80.0, quest: true },
       { id: 11816, name: "Angerforge's Battle Axe", quality: 3, chance: 20.0, kind: "Two-Hand Axe" },
@@ -642,16 +1002,16 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11820, name: "Royal Decorated Armor", quality: 3, chance: 20.0, kind: "Mail Chest" },
       { id: 11821, name: "Warstrife Leggings", quality: 3, chance: 20.0, kind: "Leather Legs" },
     ] },
-    "Golem Lord Argelmach": { npc: 8983, loot: [
+    { name: "Golem Lord Argelmach", npc: 8983, loot: [
       { id: 11268, name: "Head of Argelmach", quality: 1, chance: 100.0, quest: true },
       { id: 11465, name: "Marshal Windsor's Lost Information", quality: 1, chance: 100.0, quest: true },
       { id: 11468, name: "Dark Iron Fanny Pack", quality: 1, chance: 80.0, quest: true },
       { id: 11823, name: "Luminary Kilt", quality: 3, chance: 30.7, kind: "Leather Legs" },
-      { id: 11669, name: "Naglering", quality: 3, chance: 30.7, kind: "Ring" },
+      { id: 11669, name: "Naglering", quality: 3, chance: 30.7, kind: "Finger" },
       { id: 11822, name: "Omnicast Boots", quality: 3, chance: 30.7, kind: "Cloth Feet" },
       { id: 11819, name: "Second Wind", quality: 3, chance: 8.0, kind: "Trinket" },
     ] },
-    "Hurley Blackbreath": { npc: 9537, loot: [
+    { name: "Hurley Blackbreath", npc: 9537, loot: [
       { id: 11312, name: "Lost Thunderbrew Recipe", quality: 1, chance: 100.0, quest: true },
       { id: 11468, name: "Dark Iron Fanny Pack", quality: 1, chance: 80.0, quest: true },
       { id: 18043, name: "Coal Miner Boots", quality: 3, chance: 30.3, kind: "Leather Feet" },
@@ -659,24 +1019,24 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18044, name: "Hurley's Tankard", quality: 3, chance: 30.3, kind: "Main Hand Mace" },
       { id: 11735, name: "Ragefury Eyepatch", quality: 3, chance: 9.0, kind: "Leather Head" },
     ] },
-    "Phalanx": { npc: 9502, loot: [
+    { name: "Phalanx", npc: 9502, loot: [
       { id: 11744, name: "Bloodfist", quality: 3, chance: 33.3, kind: "One-Hand Fist Weapon" },
       { id: 11745, name: "Fists of Phalanx", quality: 3, chance: 33.3, kind: "Plate Hands" },
       { id: 22212, name: "Golem Fitted Pauldrons", quality: 3, chance: 33.3, kind: "Mail Shoulder" },
     ] },
-    "Ribbly Screwspigot": { npc: 9543, loot: [
+    { name: "Ribbly Screwspigot", npc: 9543, loot: [
       { id: 11313, name: "Ribbly's Head", quality: 1, chance: 100.0, quest: true },
       { id: 11612, name: "Plans: Dark Iron Plate", quality: 3, chance: 34.0, kind: "Recipe" },
       { id: 11742, name: "Wayfarer's Knapsack", quality: 2, chance: 34.0, kind: "Bag" },
       { id: 2663, name: "Ribbly's Bandolier", quality: 2, chance: 16.0, kind: "Quiver" },
       { id: 2662, name: "Ribbly's Quiver", quality: 2, chance: 16.0, kind: "Quiver" },
     ] },
-    "Plugger Spazzring": { npc: 9499, loot: [
+    { name: "Plugger Spazzring", npc: 9499, loot: [
       { id: 12791, name: "Barman Shanker", quality: 3, chance: 33.3, kind: "Main Hand Dagger" },
       { id: 12793, name: "Mixologist's Tunic", quality: 3, chance: 33.3, kind: "Leather Chest" },
       { id: 18653, name: "Schematic: Goblin Jumper Cables XL", quality: 2, chance: 33.3, kind: "Recipe" },
     ] },
-    "Ambassador Flamelash": { npc: 9156, loot: [
+    { name: "Ambassador Flamelash", npc: 9156, loot: [
       { id: 11129, name: "Essence of the Elements", quality: 1, chance: 80.0, quest: true },
       { id: 11812, name: "Cape of the Fire Salamander", quality: 3, chance: 31.0, kind: "Back" },
       { id: 11814, name: "Molten Fists", quality: 3, chance: 31.0, kind: "Mail Hands" },
@@ -684,17 +1044,19 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11832, name: "Burst of Knowledge", quality: 3, chance: 17.0, kind: "Trinket" },
       { id: 11808, name: "Circle of Flame", quality: 4, chance: 1.0, kind: "Cloth Head" },
     ] },
-    "Magmus": { npc: 9938, loot: [
+    { name: "The Seven", loot: [
+    ] },
+    { name: "Magmus", npc: 9938, loot: [
       { id: 11746, name: "Golem Skull Helm", quality: 3, chance: 20.0, kind: "Plate Head" },
       { id: 22208, name: "Lavastone Hammer", quality: 3, chance: 20.0, kind: "Two-Hand Mace" },
       { id: 22400, name: "Libram of Truth", quality: 3, chance: 20.0, kind: "Libram" },
       { id: 11935, name: "Magmus Stone", quality: 3, chance: 20.0, kind: "Held In Off-hand" },
       { id: 22395, name: "Totem of Rage", quality: 3, chance: 20.0, kind: "Totem" },
     ] },
-    "Emperor Dagran Thaurissan": { npc: 9019, loot: [
+    { name: "Emperor Dagran Thaurissan", npc: 9019, loot: [
       { id: 21524, name: "Red Winter Hat", quality: 2, chance: 100.0, kind: "Head" },
       { id: 11468, name: "Dark Iron Fanny Pack", quality: 1, chance: 80.0, quest: true },
-      { id: 11934, name: "Emperor's Seal", quality: 3, chance: 20.0, kind: "Ring" },
+      { id: 11934, name: "Emperor's Seal", quality: 3, chance: 20.0, kind: "Finger" },
       { id: 11932, name: "Guiding Stave of Wisdom", quality: 3, chance: 20.0, kind: "Staff" },
       { id: 11924, name: "Robes of the Royal Crown", quality: 3, chance: 20.0, kind: "Cloth Chest" },
       { id: 22207, name: "Sash of the Grand Hunt", quality: 3, chance: 20.0, kind: "Mail Waist" },
@@ -705,25 +1067,26 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 11930, name: "The Emperor's New Cape", quality: 3, chance: 19.8, kind: "Back" },
       { id: 22204, name: "Wristguards of Renown", quality: 3, chance: 19.8, kind: "Leather Wrist" },
       { id: 11684, name: "Ironfoe", quality: 4, chance: 1.0, kind: "Main Hand Mace" },
+      { id: 16724, name: "Lightforge Gauntlets", quality: 3, kind: "Plate Hands" },
     ] },
-  },
-  "Dire Maul: East": {
-    "Pusillin": { npc: 14354, loot: [
-      { id: 18261, name: "Book of Incantations", quality: 1, chance: 100.0, quest: true },
+  ],
+  "Dire Maul: East": [
+    { name: "Pusillin", npc: 14354, loot: [
       { id: 18267, name: "Recipe: Runn Tum Tuber Surprise", quality: 2, chance: 100.0, kind: "Recipe" },
+      { id: 18261, name: "Book of Incantations", quality: 1, chance: 100.0, quest: true },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Zevrim Thornhoof": { npc: 11490, loot: [
-      { id: 18308, name: "Clever Hat", quality: 2, chance: 20.0, kind: "Leather Head" },
+    { name: "Zevrim Thornhoof", npc: 11490, loot: [
       { id: 18319, name: "Fervent Helm", quality: 3, chance: 20.0, kind: "Mail Head" },
-      { id: 18306, name: "Gloves of Shadowy Mist", quality: 2, chance: 20.0, kind: "Cloth Hands" },
       { id: 18313, name: "Helm of Awareness", quality: 3, chance: 20.0, kind: "Plate Head" },
       { id: 18323, name: "Satyr's Bow", quality: 3, chance: 20.0, kind: "Bow" },
+      { id: 18308, name: "Clever Hat", quality: 2, chance: 20.0, kind: "Leather Head" },
+      { id: 18306, name: "Gloves of Shadowy Mist", quality: 2, chance: 20.0, kind: "Cloth Hands" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Hydrospawn": { npc: 13280, loot: [
+    { name: "Hydrospawn", npc: 13280, loot: [
       { id: 18299, name: "Hydrospawn Essence", quality: 1, chance: 100.0, quest: true },
       { id: 18305, name: "Breakwater Legguards", quality: 2, chance: 25.0, kind: "Plate Legs" },
       { id: 18307, name: "Riptide Shoes", quality: 2, chance: 25.0, kind: "Cloth Feet" },
@@ -735,32 +1098,32 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Lethtendris": { npc: 14327, loot: [
+    { name: "Lethtendris", npc: 14327, loot: [
       { id: 18426, name: "Lethtendris's Web", quality: 1, chance: 100.0, quest: true },
-      { id: 18302, name: "Band of Vigor", quality: 2, chance: 30.0, kind: "Ring" },
       { id: 18325, name: "Felhide Cap", quality: 3, chance: 30.0, kind: "Leather Head" },
+      { id: 18302, name: "Band of Vigor", quality: 2, chance: 30.0, kind: "Finger" },
       { id: 18301, name: "Lethtendris's Wand", quality: 2, chance: 30.0, kind: "Wand" },
       { id: 18311, name: "Quel'dorai Channeling Rod", quality: 3, chance: 10.0, kind: "Staff" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Alzzin the Wildshaper": { npc: 11492, loot: [
+    { name: "Alzzin the Wildshaper", npc: 11492, loot: [
       { id: 18321, name: "Energetic Rod", quality: 3, chance: 20.0, kind: "Main Hand Mace" },
       { id: 18312, name: "Energized Chestplate", quality: 3, chance: 20.0, kind: "Plate Chest" },
       { id: 18310, name: "Fiendish Machete", quality: 3, chance: 20.0, kind: "One-Hand Sword" },
       { id: 18309, name: "Gloves of Restoration", quality: 3, chance: 20.0, kind: "Leather Hands" },
       { id: 18318, name: "Merciful Greaves", quality: 3, chance: 20.0, kind: "Mail Feet" },
       { id: 18326, name: "Razor Gauntlets", quality: 3, chance: 20.0, kind: "Plate Hands" },
-      { id: 18314, name: "Ring of Demonic Guile", quality: 3, chance: 20.0, kind: "Ring" },
-      { id: 18315, name: "Ring of Demonic Potency", quality: 3, chance: 20.0, kind: "Ring" },
+      { id: 18314, name: "Ring of Demonic Guile", quality: 3, chance: 20.0, kind: "Finger" },
+      { id: 18315, name: "Ring of Demonic Potency", quality: 3, chance: 20.0, kind: "Finger" },
       { id: 18328, name: "Shadewood Cloak", quality: 3, chance: 20.0, kind: "Back" },
       { id: 18327, name: "Whipvine Cord", quality: 3, chance: 20.0, kind: "Cloth Waist" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-  },
-  "Lower Blackrock Spire": {
-    "Highlord Omokk": { npc: 9196, loot: [
+  ],
+  "Lower Blackrock Spire": [
+    { name: "Highlord Omokk", npc: 9196, loot: [
       { id: 21982, name: "Ogre Warbeads", quality: 1, chance: 40.0, quest: true },
       { id: 16670, name: "Boots of Elements", quality: 3, chance: 16.7, kind: "Mail Feet" },
       { id: 13167, name: "Fist of Omokk", quality: 3, chance: 16.7, kind: "Two-Hand Mace" },
@@ -771,7 +1134,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12336, name: "Gemstone of Spirestone", quality: 2, chance: 13.0, kind: "Quest item" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Shadow Hunter Vosh'gajin": { npc: 9236, loot: [
+    { name: "Shadow Hunter Vosh'gajin", npc: 9236, loot: [
       { id: 13352, name: "Vosh'gajin's Snakestone", quality: 1, chance: 100.0, quest: true },
       { id: 12654, name: "Doomshot", quality: 3, chance: 30.0, kind: "Ammo" },
       { id: 13257, name: "Demonic Runed Spaulders", quality: 3, chance: 21.0, kind: "Leather Shoulder" },
@@ -782,7 +1145,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12653, name: "Riphook", quality: 3, chance: 8.0, kind: "Bow" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "War Master Voone": { npc: 9237, loot: [
+    { name: "War Master Voone", npc: 9237, loot: [
       { id: 13173, name: "Flightblade Throwing Axe", quality: 3, chance: 100.0, kind: "Thrown" },
       { id: 21524, name: "Red Winter Hat", quality: 2, chance: 100.0, kind: "Head" },
       { id: 16676, name: "Beaststalker's Gloves", quality: 3, chance: 20.0, kind: "Mail Hands" },
@@ -793,43 +1156,43 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12335, name: "Gemstone of Smolderthorn", quality: 2, chance: 17.0, kind: "Quest item" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Mother Smolderweb": { npc: 10596, loot: [
+    { name: "Mother Smolderweb", npc: 10596, loot: [
       { id: 13244, name: "Gilded Gauntlets", quality: 3, chance: 35.0, kind: "Mail Hands" },
       { id: 13213, name: "Smolderweb's Eye", quality: 3, chance: 35.0, kind: "Trinket" },
       { id: 13183, name: "Venomspitter", quality: 3, chance: 15.0, kind: "One-Hand Mace" },
       { id: 16715, name: "Wildheart Boots", quality: 3, chance: 15.0, kind: "Leather Feet" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Urok Doomhowl": { npc: 10584, loot: [
+    { name: "Urok Doomhowl", npc: 10584, loot: [
       { id: 12712, name: "Warosh's Mojo", quality: 1, chance: 100.0, kind: "Consumable", quest: true },
       { id: 21982, name: "Ogre Warbeads", quality: 1, chance: 40.0, quest: true },
       { id: 22232, name: "Marksman's Girdle", quality: 3, chance: 25.0, kind: "Mail Waist" },
       { id: 13259, name: "Ribsteel Footguards", quality: 3, chance: 25.0, kind: "Plate Feet" },
-      { id: 13178, name: "Rosewine Circle", quality: 3, chance: 25.0, kind: "Ring" },
+      { id: 13178, name: "Rosewine Circle", quality: 3, chance: 25.0, kind: "Finger" },
       { id: 13258, name: "Slaghide Gauntlets", quality: 3, chance: 25.0, kind: "Leather Hands" },
       { id: 18784, name: "Top Half of Advanced Armorsmithing: Volume III", quality: 3, chance: 16.0, kind: "Quest item" },
     ] },
-    "Quartermaster Zigris": { npc: 9736, loot: [
+    { name: "Quartermaster Zigris", npc: 9736, loot: [
       { id: 22138, name: "Blackrock Bracer", quality: 1, chance: 80.0, quest: true },
       { id: 13252, name: "Cloudrunner Girdle", quality: 3, chance: 16.0, kind: "Leather Waist" },
       { id: 13253, name: "Hands of Power", quality: 3, chance: 14.0, kind: "Cloth Hands" },
       { id: 12835, name: "Plans: Annihilator", quality: 3, chance: 10.0, kind: "Recipe" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Halycon": { npc: 10220, loot: [
+    { name: "Halycon", npc: 10220, loot: [
       { id: 13212, name: "Halycon's Spiked Collar", quality: 3, chance: 28.7, kind: "Neck" },
       { id: 22313, name: "Ironweave Bracers", quality: 3, chance: 28.7, kind: "Cloth Wrist" },
       { id: 13211, name: "Slashclaw Bracers", quality: 3, chance: 28.7, kind: "Mail Wrist" },
       { id: 13210, name: "Pads of the Dread Wolf", quality: 3, chance: 14.0, kind: "Leather Feet" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Gizrul the Slavener": { npc: 10268, loot: [
+    { name: "Gizrul the Slavener", npc: 10268, loot: [
       { id: 13208, name: "Bleak Howler Armguards", quality: 3, chance: 28.3, kind: "Leather Wrist" },
       { id: 13205, name: "Rhombeard Protector", quality: 3, chance: 28.3, kind: "Shield" },
       { id: 13206, name: "Wolfshear Leggings", quality: 3, chance: 28.3, kind: "Cloth Legs" },
       { id: 16718, name: "Wildheart Spaulders", quality: 3, chance: 15.0, kind: "Leather Shoulder" },
     ] },
-    "Overlord Wyrmthalak": { npc: 9568, loot: [
+    { name: "Overlord Wyrmthalak", npc: 9568, loot: [
       { id: 16786, name: "Black Dragonspawn Eye", quality: 1, chance: 80.0, quest: true },
       { id: 12337, name: "Gemstone of Bloodaxe", quality: 2, chance: 26.0, kind: "Quest item" },
       { id: 16679, name: "Beaststalker's Mantle", quality: 3, chance: 20.0, kind: "Mail Shoulder" },
@@ -837,42 +1200,82 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13162, name: "Reiver Claws", quality: 3, chance: 20.0, kind: "Plate Hands" },
       { id: 13163, name: "Relentless Scythe", quality: 3, chance: 20.0, kind: "Two-Hand Sword" },
       { id: 13161, name: "Trindlehaven Staff", quality: 3, chance: 20.0, kind: "Staff" },
+      { id: 13143, name: "Mark of the Dragon Lord", quality: 4, chance: 2.0, kind: "Finger" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
-      { id: 13143, name: "Mark of the Dragon Lord", quality: 4, chance: 2.0, kind: "Ring" },
     ] },
-  },
-  "Dire Maul: West": {
-    "Tendris Warpwood": { npc: 11489, loot: [
-      { id: 18352, name: "Petrified Bark Shield", quality: 2, chance: 25.0, kind: "Shield" },
-      { id: 18353, name: "Stoneflower Staff", quality: 2, chance: 25.0, kind: "Staff" },
+    { name: "Bannok Grimaxe", npc: 9596, extra: "Rare spawn", loot: [
+      { id: 12838, name: "Plans: Arcanite Reaper", quality: 3, kind: "Recipe" },
+    ] },
+  ],
+  "Blackmaw Hold": [
+    { name: "Withermaw", npc: 247195, loot: [
+      { id: 280063, name: "Bloodfur Bulwark", quality: 3, kind: "Shield" },
+      { id: 280062, name: "Cloak of the Fleshborer", quality: 3, kind: "Back" },
+      { id: 280064, name: "Withering Grips", quality: 3, kind: "Leather Hands" },
+    ] },
+    { name: "Impaan the Imprisoner", npc: 247206, loot: [
+      { id: 280056, name: "Flameslash Crescent", quality: 3, kind: "Two-Hand" },
+      { id: 280058, name: "Impish Chain Hood", quality: 3, kind: "Mail Head" },
+      { id: 280057, name: "Robes of Dark Summons", quality: 3, kind: "Cloth Chest" },
+    ] },
+    { name: "Elder Shaman Bloodmane", npc: 247209, loot: [
+      { id: 280068, name: "Bloody Claws of Attack", quality: 3, kind: "One-Hand" },
+      { id: 280069, name: "Shamanic Wristguards", quality: 3, kind: "Mail Wrist" },
+      { id: 280070, name: "Veilpiercer Girdle", quality: 3, kind: "Leather Waist" },
+    ] },
+    { name: "Bonesnout the Unbroken", npc: 247198, loot: [
+      { id: 280060, name: "Lucky Shovelnose Tuft", quality: 3, kind: "Trinket" },
+      { id: 280061, name: "Spike Crested Bracers", quality: 3, kind: "Mail Wrist" },
+      { id: 280059, name: "Tuskblade Halberd", quality: 3, kind: "Two-Hand" },
+    ] },
+    { name: "Blackmaw Behemoth", npc: 247207, loot: [
+      { id: 280065, name: "Behemoth Bones", quality: 3, kind: "Trinket" },
+      { id: 280067, name: "Blackmaw Chain Belt", quality: 3, kind: "Mail Waist" },
+      { id: 280066, name: "Trousers of the Ebon Giant", quality: 3, kind: "Cloth Legs" },
+    ] },
+    { name: "Unbound Spirit", npc: 247231, loot: [
+      { id: 280073, name: "Burnished Pridescales", quality: 3, kind: "Mail Chest" },
+      { id: 280072, name: "Cowl of Dark Ambition", quality: 3, kind: "Cloth Head" },
+      { id: 280071, name: "Flamebreak Talisman", quality: 3, kind: "Trinket" },
+    ] },
+    { name: "Varrox Bleakhoof", npc: 247234, loot: [
+      { id: 280075, name: "Bleak Eye Shoulderplates", quality: 3, kind: "Mail Shoulder" },
+      { id: 280076, name: "Horns of Varrox", quality: 3, kind: "Leather Head" },
+      { id: 280074, name: "Scalding Flamehoof", quality: 3, kind: "Trinket" },
+    ] },
+  ],
+  "Dire Maul: West": [
+    { name: "Tendris Warpwood", npc: 11489, loot: [
       { id: 18390, name: "Tanglemoss Leggings", quality: 3, chance: 25.0, kind: "Leather Legs" },
       { id: 18393, name: "Warpwood Binding", quality: 3, chance: 25.0, kind: "Mail Waist" },
+      { id: 18352, name: "Petrified Bark Shield", quality: 2, chance: 25.0, kind: "Shield" },
+      { id: 18353, name: "Stoneflower Staff", quality: 2, chance: 25.0, kind: "Staff" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Illyanna Ravenoak": { npc: 11488, loot: [
+    { name: "Illyanna Ravenoak", npc: 11488, loot: [
       { id: 22206, name: "Bouquet of Red Roses", quality: 2, chance: 100.0, kind: "Held In Off-hand" },
       { id: 18383, name: "Force Imbued Gauntlets", quality: 3, chance: 25.0, kind: "Plate Hands" },
-      { id: 18349, name: "Gauntlets of Accuracy", quality: 2, chance: 25.0, kind: "Mail Hands" },
       { id: 18386, name: "Padre's Trousers", quality: 3, chance: 25.0, kind: "Cloth Legs" },
+      { id: 18349, name: "Gauntlets of Accuracy", quality: 2, chance: 25.0, kind: "Mail Hands" },
       { id: 18347, name: "Well Balanced Axe", quality: 2, chance: 25.0, kind: "One-Hand Axe" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Magister Kalendris": { npc: 11487, loot: [
-      { id: 18350, name: "Amplifying Cloak", quality: 2, chance: 20.0, kind: "Back" },
+    { name: "Magister Kalendris", npc: 11487, loot: [
       { id: 18397, name: "Elder Magus Pendant", quality: 3, chance: 20.0, kind: "Neck" },
       { id: 18374, name: "Flamescarred Shoulders", quality: 3, chance: 20.0, kind: "Leather Shoulder" },
-      { id: 18351, name: "Magically Sealed Bracers", quality: 2, chance: 20.0, kind: "Plate Wrist" },
       { id: 18371, name: "Mindtap Talisman", quality: 3, chance: 20.0, kind: "Trinket" },
+      { id: 18350, name: "Amplifying Cloak", quality: 2, chance: 20.0, kind: "Back" },
+      { id: 18351, name: "Magically Sealed Bracers", quality: 2, chance: 20.0, kind: "Plate Wrist" },
       { id: 22309, name: "Pattern: Big Bag of Enchantment", quality: 2, chance: 15.0, kind: "Recipe" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Immol'thar": { npc: 11496, loot: [
+    { name: "Immol'thar", npc: 11496, loot: [
       { id: 18384, name: "Bile-etched Spaulders", quality: 3, chance: 20.0, kind: "Plate Shoulder" },
       { id: 18372, name: "Blade of the New Moon", quality: 3, chance: 20.0, kind: "Main Hand Dagger" },
       { id: 18389, name: "Cloak of the Cosmos", quality: 3, chance: 20.0, kind: "Back" },
@@ -887,13 +1290,13 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Prince Tortheldrin": { npc: 11486, loot: [
+    { name: "Prince Tortheldrin", npc: 11486, loot: [
       { id: 21525, name: "Green Winter Hat", quality: 2, chance: 100.0, kind: "Head" },
       { id: 18375, name: "Bracers of the Eclipse", quality: 3, chance: 20.0, kind: "Leather Wrist" },
       { id: 18373, name: "Chestplate of Tranquility", quality: 3, chance: 20.0, kind: "Leather Chest" },
       { id: 18392, name: "Distracting Dagger", quality: 3, chance: 20.0, kind: "Off Hand Dagger" },
       { id: 18380, name: "Eldritch Reinforced Legplates", quality: 3, chance: 20.0, kind: "Plate Legs" },
-      { id: 18395, name: "Emerald Flame Ring", quality: 3, chance: 20.0, kind: "Ring" },
+      { id: 18395, name: "Emerald Flame Ring", quality: 3, chance: 20.0, kind: "Finger" },
       { id: 18382, name: "Fluctuating Cloak", quality: 3, chance: 20.0, kind: "Back" },
       { id: 18396, name: "Mind Carver", quality: 3, chance: 20.0, kind: "Main Hand Sword" },
       { id: 18378, name: "Silvermoon Leggings", quality: 3, chance: 20.0, kind: "Mail Legs" },
@@ -903,37 +1306,41 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-  },
-  "Dire Maul: North": {
-    "Guard Mol'dar": { npc: 14326, loot: [
-      { id: 18250, name: "Gordok Shackle Key", quality: 2, chance: 13.0 },
+    { name: "Tsu'zee", npc: 11467, extra: "Rare spawn", loot: [
+      { id: 18345, name: "Murmuring Ring", quality: 3, kind: "Finger" },
+      { id: 18346, name: "Threadbare Trousers", quality: 3, kind: "Cloth Legs" },
+    ] },
+  ],
+  "Dire Maul: North": [
+    { name: "Guard Mol'dar", npc: 14326, loot: [
+      { id: 18250, name: "Gordok Shackle Key", quality: 1, chance: 13.0 },
       { id: 18493, name: "Bulky Iron Spaulders", quality: 3, chance: 7.7, kind: "Plate Shoulder" },
       { id: 18494, name: "Denwatcher's Shoulders", quality: 3, chance: 7.7, kind: "Mail Shoulder" },
-      { id: 18459, name: "Gallant's Wristguards", quality: 2, chance: 7.7, kind: "Plate Wrist" },
-      { id: 18464, name: "Gordok Nose Ring", quality: 2, chance: 7.7, kind: "Ring" },
       { id: 18498, name: "Hedgecutter", quality: 3, chance: 7.7, kind: "One-Hand Axe" },
       { id: 18496, name: "Heliotrope Cloak", quality: 3, chance: 7.7, kind: "Back" },
+      { id: 18497, name: "Sublime Wristguards", quality: 3, chance: 7.7, kind: "Cloth Wrist" },
+      { id: 18459, name: "Gallant's Wristguards", quality: 2, chance: 7.7, kind: "Plate Wrist" },
+      { id: 18464, name: "Gordok Nose Ring", quality: 2, chance: 7.7, kind: "Finger" },
       { id: 18451, name: "Hyena Hide Belt", quality: 2, chance: 7.7, kind: "Leather Waist" },
       { id: 18462, name: "Jagged Bone Fist", quality: 2, chance: 7.7, kind: "Main Hand Fist Weapon" },
       { id: 18458, name: "Modest Armguards", quality: 2, chance: 7.7, kind: "Mail Wrist" },
       { id: 18463, name: "Ogre Pocket Knife", quality: 2, chance: 7.7, kind: "One-Hand Sword" },
       { id: 18450, name: "Robe of Combustion", quality: 2, chance: 7.7, kind: "Cloth Chest" },
-      { id: 18497, name: "Sublime Wristguards", quality: 3, chance: 7.7, kind: "Cloth Wrist" },
       { id: 18460, name: "Unsophisticated Hand Cannon", quality: 2, chance: 7.7, kind: "Gun" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Stomper Kreeg": { npc: 14322, loot: [
-      { id: 18425, name: "Kreeg's Mug", quality: 2, chance: 40.0, kind: "Held In Off-hand" },
+    { name: "Stomper Kreeg", npc: 14322, loot: [
+      { id: 18425, name: "Kreeg's Mug", quality: 3, chance: 40.0, kind: "Held In Off-hand" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Guard Fengus": { npc: 14321, loot: [
-      { id: 18250, name: "Gordok Shackle Key", quality: 2, chance: 13.0 },
+    { name: "Guard Fengus", npc: 14321, loot: [
+      { id: 18250, name: "Gordok Shackle Key", quality: 1, chance: 13.0 },
       { id: 18459, name: "Gallant's Wristguards", quality: 2, chance: 12.5, kind: "Plate Wrist" },
-      { id: 18464, name: "Gordok Nose Ring", quality: 2, chance: 12.5, kind: "Ring" },
+      { id: 18464, name: "Gordok Nose Ring", quality: 2, chance: 12.5, kind: "Finger" },
       { id: 18451, name: "Hyena Hide Belt", quality: 2, chance: 12.5, kind: "Leather Waist" },
       { id: 18462, name: "Jagged Bone Fist", quality: 2, chance: 12.5, kind: "Main Hand Fist Weapon" },
       { id: 18458, name: "Modest Armguards", quality: 2, chance: 12.5, kind: "Mail Wrist" },
@@ -944,38 +1351,38 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Guard Slip'kik": { npc: 14323, loot: [
-      { id: 18250, name: "Gordok Shackle Key", quality: 2, chance: 13.0 },
+    { name: "Guard Slip'kik", npc: 14323, loot: [
+      { id: 18250, name: "Gordok Shackle Key", quality: 1, chance: 13.0 },
       { id: 18493, name: "Bulky Iron Spaulders", quality: 3, chance: 7.7, kind: "Plate Shoulder" },
       { id: 18494, name: "Denwatcher's Shoulders", quality: 3, chance: 7.7, kind: "Mail Shoulder" },
-      { id: 18459, name: "Gallant's Wristguards", quality: 2, chance: 7.7, kind: "Plate Wrist" },
-      { id: 18464, name: "Gordok Nose Ring", quality: 2, chance: 7.7, kind: "Ring" },
       { id: 18498, name: "Hedgecutter", quality: 3, chance: 7.7, kind: "One-Hand Axe" },
       { id: 18496, name: "Heliotrope Cloak", quality: 3, chance: 7.7, kind: "Back" },
+      { id: 18497, name: "Sublime Wristguards", quality: 3, chance: 7.7, kind: "Cloth Wrist" },
+      { id: 18459, name: "Gallant's Wristguards", quality: 2, chance: 7.7, kind: "Plate Wrist" },
+      { id: 18464, name: "Gordok Nose Ring", quality: 2, chance: 7.7, kind: "Finger" },
       { id: 18451, name: "Hyena Hide Belt", quality: 2, chance: 7.7, kind: "Leather Waist" },
       { id: 18462, name: "Jagged Bone Fist", quality: 2, chance: 7.7, kind: "Main Hand Fist Weapon" },
       { id: 18458, name: "Modest Armguards", quality: 2, chance: 7.7, kind: "Mail Wrist" },
       { id: 18463, name: "Ogre Pocket Knife", quality: 2, chance: 7.7, kind: "One-Hand Sword" },
       { id: 18450, name: "Robe of Combustion", quality: 2, chance: 7.7, kind: "Cloth Chest" },
-      { id: 18497, name: "Sublime Wristguards", quality: 3, chance: 7.7, kind: "Cloth Wrist" },
       { id: 18460, name: "Unsophisticated Hand Cannon", quality: 2, chance: 7.7, kind: "Gun" },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Captain Kromcrush": { npc: 14325, loot: [
+    { name: "Captain Kromcrush", npc: 14325, loot: [
       { id: 18507, name: "Boots of the Full Moon", quality: 3, chance: 25.0, kind: "Cloth Feet" },
       { id: 18503, name: "Kromcrush's Chestplate", quality: 3, chance: 25.0, kind: "Plate Chest" },
       { id: 18502, name: "Monstrous Glaive", quality: 3, chance: 25.0, kind: "Polearm" },
       { id: 18505, name: "Mugger's Belt", quality: 3, chance: 25.0, kind: "Leather Waist" },
-      { id: 18250, name: "Gordok Shackle Key", quality: 2, chance: 13.0 },
+      { id: 18250, name: "Gordok Shackle Key", quality: 1, chance: 13.0 },
       { id: 18333, name: "Libram of Focus", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "King Gordok": { npc: 11501, loot: [
+    { name: "King Gordok", npc: 11501, loot: [
       { id: 21982, name: "Ogre Warbeads", quality: 1, chance: 40.0, quest: true },
-      { id: 18522, name: "Band of the Ogre King", quality: 3, chance: 25.0, kind: "Ring" },
+      { id: 18522, name: "Band of the Ogre King", quality: 3, chance: 25.0, kind: "Finger" },
       { id: 18520, name: "Barbarous Blade", quality: 3, chance: 25.0, kind: "Two-Hand Sword" },
       { id: 18525, name: "Bracers of Prosperity", quality: 3, chance: 25.0, kind: "Leather Wrist" },
       { id: 18523, name: "Brightly Glowing Stone", quality: 3, chance: 25.0, kind: "Held In Off-hand" },
@@ -989,9 +1396,9 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18332, name: "Libram of Rapidity", quality: 2, chance: 4.0, kind: "Recipe" },
       { id: 18334, name: "Libram of Protection", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-  },
-  "Scholomance": {
-    "Kirtonos the Herald": { npc: 10506, loot: [
+  ],
+  "Scholomance": [
+    { name: "Kirtonos the Herald", npc: 10506, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 16734, name: "Boots of Valor", quality: 3, chance: 11.1, kind: "Plate Feet" },
       { id: 13956, name: "Clutch of Andros", quality: 3, chance: 11.1, kind: "Cloth Waist" },
@@ -1003,7 +1410,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13955, name: "Stoneform Shoulders", quality: 3, chance: 11.1, kind: "Plate Shoulder" },
       { id: 13967, name: "Windreaver Greaves", quality: 3, chance: 11.1, kind: "Mail Feet" },
     ] },
-    "Jandice Barov": { npc: 10503, loot: [
+    { name: "Jandice Barov", npc: 10503, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13725, name: "Krastinov's Bag of Horrors", quality: 1, chance: 100.0, quest: true },
       { id: 16701, name: "Dreadmist Mantle", quality: 3, chance: 17.0, kind: "Cloth Shoulder" },
@@ -1017,7 +1424,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12808, name: "Essence of Undeath", quality: 2, chance: 2.2 },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "Rattlegore": { npc: 11622, loot: [
+    { name: "Rattlegore", npc: 11622, loot: [
       { id: 18782, name: "Top Half of Advanced Armorsmithing: Volume II", quality: 3, chance: 40.0, kind: "Quest item" },
       { id: 16711, name: "Shadowcraft Boots", quality: 3, chance: 16.0, kind: "Leather Feet" },
       { id: 18686, name: "Bone Golem Shoulders", quality: 3, chance: 14.0, kind: "Mail Shoulder" },
@@ -1029,17 +1436,17 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12808, name: "Essence of Undeath", quality: 2, chance: 2.1 },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "Marduk Blackpool": { npc: 10433, loot: [
+    { name: "Marduk Blackpool", npc: 10433, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 18692, name: "Death Knight Sabatons", quality: 3, chance: 7.0, kind: "Plate Feet" },
       { id: 14576, name: "Ebon Hilt of Marduk", quality: 3, chance: 7.0, kind: "Main Hand Sword" },
     ] },
-    "Vectus": { npc: 10432, loot: [
+    { name: "Vectus", npc: 10432, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 18691, name: "Dark Advisor's Pendant", quality: 3, chance: 7.0, kind: "Neck" },
       { id: 14577, name: "Skullsmoke Pants", quality: 3, chance: 7.0, kind: "Cloth Legs" },
     ] },
-    "Ras Frostwhisper": { npc: 10508, loot: [
+    { name: "Ras Frostwhisper", npc: 10508, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13626, name: "Human Head of Ras Frostwhisper", quality: 1, chance: 100.0, quest: true },
       { id: 14487, name: "Bonechill Hammer", quality: 3, chance: 16.7, kind: "One-Hand Mace" },
@@ -1058,7 +1465,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12808, name: "Essence of Undeath", quality: 2, chance: 2.4 },
       { id: 13314, name: "Alanna's Embrace", quality: 4, chance: 2.0, kind: "Cloth Chest" },
     ] },
-    "Instructor Malicia": { npc: 10505, loot: [
+    { name: "Instructor Malicia", npc: 10505, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 20520, name: "Dark Rune", quality: 2, chance: 44.0, kind: "Trade goods" },
       { id: 12753, name: "Skin of Shadow", quality: 2, chance: 17.0, kind: "Quest item" },
@@ -1080,7 +1487,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14620, name: "Deathbone Girdle", quality: 3, chance: 1.1, kind: "Plate Waist" },
       { id: 14623, name: "Deathbone Legguards", quality: 3, chance: 1.1, kind: "Plate Legs" },
       { id: 14621, name: "Deathbone Sabatons", quality: 3, chance: 1.1, kind: "Plate Feet" },
-      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Ring" },
+      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Finger" },
       { id: 18682, name: "Ghoul Skin Leggings", quality: 3, chance: 1.1, kind: "Leather Legs" },
       { id: 18683, name: "Hammer of the Vesper", quality: 3, chance: 1.1, kind: "One-Hand Mace" },
       { id: 23201, name: "Libram of Divinity", quality: 3, chance: 1.1, kind: "Libram" },
@@ -1092,7 +1499,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 23200, name: "Totem of Sustaining", quality: 3, chance: 1.1, kind: "Totem" },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "Doctor Theolen Krastinov": { npc: 11261, loot: [
+    { name: "Doctor Theolen Krastinov", npc: 11261, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 16684, name: "Magister's Gloves", quality: 3, chance: 14.0, kind: "Cloth Hands" },
       { id: 18680, name: "Ancient Bone Bow", quality: 3, chance: 1.1, kind: "Bow" },
@@ -1112,7 +1519,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14620, name: "Deathbone Girdle", quality: 3, chance: 1.1, kind: "Plate Waist" },
       { id: 14623, name: "Deathbone Legguards", quality: 3, chance: 1.1, kind: "Plate Legs" },
       { id: 14621, name: "Deathbone Sabatons", quality: 3, chance: 1.1, kind: "Plate Feet" },
-      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Ring" },
+      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Finger" },
       { id: 18682, name: "Ghoul Skin Leggings", quality: 3, chance: 1.1, kind: "Leather Legs" },
       { id: 18683, name: "Hammer of the Vesper", quality: 3, chance: 1.1, kind: "One-Hand Mace" },
       { id: 23201, name: "Libram of Divinity", quality: 3, chance: 1.1, kind: "Libram" },
@@ -1124,7 +1531,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 23200, name: "Totem of Sustaining", quality: 3, chance: 1.1, kind: "Totem" },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "Lorekeeper Polkelt": { npc: 10901, loot: [
+    { name: "Lorekeeper Polkelt", npc: 10901, loot: [
       { id: 22206, name: "Bouquet of Red Roses", quality: 2, chance: 100.0, kind: "Held In Off-hand" },
       { id: 20520, name: "Dark Rune", quality: 2, chance: 44.0, kind: "Trade goods" },
       { id: 16705, name: "Dreadmist Wraps", quality: 3, chance: 17.0, kind: "Cloth Hands" },
@@ -1147,7 +1554,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14620, name: "Deathbone Girdle", quality: 3, chance: 1.1, kind: "Plate Waist" },
       { id: 14623, name: "Deathbone Legguards", quality: 3, chance: 1.1, kind: "Plate Legs" },
       { id: 14621, name: "Deathbone Sabatons", quality: 3, chance: 1.1, kind: "Plate Feet" },
-      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Ring" },
+      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Finger" },
       { id: 18682, name: "Ghoul Skin Leggings", quality: 3, chance: 1.1, kind: "Leather Legs" },
       { id: 18683, name: "Hammer of the Vesper", quality: 3, chance: 1.1, kind: "One-Hand Mace" },
       { id: 23201, name: "Libram of Divinity", quality: 3, chance: 1.1, kind: "Libram" },
@@ -1159,7 +1566,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 23200, name: "Totem of Sustaining", quality: 3, chance: 1.1, kind: "Totem" },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "The Ravenian": { npc: 10507, loot: [
+    { name: "The Ravenian", npc: 10507, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 20520, name: "Dark Rune", quality: 2, chance: 44.0, kind: "Trade goods" },
       { id: 12753, name: "Skin of Shadow", quality: 2, chance: 17.0, kind: "Quest item" },
@@ -1182,7 +1589,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14620, name: "Deathbone Girdle", quality: 3, chance: 1.1, kind: "Plate Waist" },
       { id: 14623, name: "Deathbone Legguards", quality: 3, chance: 1.1, kind: "Plate Legs" },
       { id: 14621, name: "Deathbone Sabatons", quality: 3, chance: 1.1, kind: "Plate Feet" },
-      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Ring" },
+      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Finger" },
       { id: 18682, name: "Ghoul Skin Leggings", quality: 3, chance: 1.1, kind: "Leather Legs" },
       { id: 18683, name: "Hammer of the Vesper", quality: 3, chance: 1.1, kind: "One-Hand Mace" },
       { id: 23201, name: "Libram of Divinity", quality: 3, chance: 1.1, kind: "Libram" },
@@ -1194,7 +1601,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 23200, name: "Totem of Sustaining", quality: 3, chance: 1.1, kind: "Totem" },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "Lord Alexei Barov": { npc: 10504, loot: [
+    { name: "Lord Alexei Barov", npc: 10504, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 16722, name: "Lightforge Bracers", quality: 3, chance: 5.0, kind: "Plate Wrist" },
       { id: 18680, name: "Ancient Bone Bow", quality: 3, chance: 3.7, kind: "Bow" },
@@ -1214,7 +1621,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14620, name: "Deathbone Girdle", quality: 3, chance: 3.7, kind: "Plate Waist" },
       { id: 14623, name: "Deathbone Legguards", quality: 3, chance: 3.7, kind: "Plate Legs" },
       { id: 14621, name: "Deathbone Sabatons", quality: 3, chance: 3.7, kind: "Plate Feet" },
-      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 3.7, kind: "Ring" },
+      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 3.7, kind: "Finger" },
       { id: 18682, name: "Ghoul Skin Leggings", quality: 3, chance: 3.7, kind: "Leather Legs" },
       { id: 18683, name: "Hammer of the Vesper", quality: 3, chance: 3.7, kind: "One-Hand Mace" },
       { id: 23201, name: "Libram of Divinity", quality: 3, chance: 3.7, kind: "Libram" },
@@ -1225,7 +1632,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14626, name: "Necropile Robe", quality: 3, chance: 3.7, kind: "Cloth Chest" },
       { id: 23200, name: "Totem of Sustaining", quality: 3, chance: 3.7, kind: "Totem" },
     ] },
-    "Lady Illucia Barov": { npc: 10502, loot: [
+    { name: "Lady Illucia Barov", npc: 10502, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 20520, name: "Dark Rune", quality: 2, chance: 51.4, kind: "Trade goods" },
       { id: 12753, name: "Skin of Shadow", quality: 2, chance: 19.0, kind: "Quest item" },
@@ -1247,7 +1654,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 14620, name: "Deathbone Girdle", quality: 3, chance: 1.1, kind: "Plate Waist" },
       { id: 14623, name: "Deathbone Legguards", quality: 3, chance: 1.1, kind: "Plate Legs" },
       { id: 14621, name: "Deathbone Sabatons", quality: 3, chance: 1.1, kind: "Plate Feet" },
-      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Ring" },
+      { id: 18684, name: "Dimly Opalescent Ring", quality: 3, chance: 1.1, kind: "Finger" },
       { id: 18682, name: "Ghoul Skin Leggings", quality: 3, chance: 1.1, kind: "Leather Legs" },
       { id: 18683, name: "Hammer of the Vesper", quality: 3, chance: 1.1, kind: "One-Hand Mace" },
       { id: 23201, name: "Libram of Divinity", quality: 3, chance: 1.1, kind: "Libram" },
@@ -1259,12 +1666,12 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 23200, name: "Totem of Sustaining", quality: 3, chance: 1.1, kind: "Totem" },
       { id: 18335, name: "Pristine Black Diamond", quality: 3, chance: 1.0 },
     ] },
-    "Darkmaster Gandling": { npc: 1853, loot: [
+    { name: "Darkmaster Gandling", npc: 1853, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 21525, name: "Green Winter Hat", quality: 2, chance: 100.0, kind: "Head" },
       { id: 13938, name: "Bonecreeper Stylus", quality: 3, chance: 14.3, kind: "Wand" },
       { id: 13398, name: "Boots of the Shrieker", quality: 3, chance: 14.3, kind: "Leather Feet" },
-      { id: 22433, name: "Don Mauricio's Band of Domination", quality: 3, chance: 14.3, kind: "Ring" },
+      { id: 22433, name: "Don Mauricio's Band of Domination", quality: 3, chance: 14.3, kind: "Finger" },
       { id: 13953, name: "Silent Fang", quality: 3, chance: 14.3, kind: "Main Hand Sword" },
       { id: 13944, name: "Tombstone Breastplate", quality: 3, chance: 14.3, kind: "Leather Chest" },
       { id: 13951, name: "Vigorsteel Vambraces", quality: 3, chance: 14.3, kind: "Plate Wrist" },
@@ -1283,9 +1690,9 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 19276, name: "Ace of Portals", quality: 3, chance: 3.0 },
       { id: 13937, name: "Headmaster's Charge", quality: 4, chance: 2.0, kind: "Staff" },
     ] },
-  },
-  "Stratholme": {
-    "The Unforgiven": { npc: 10516, loot: [
+  ],
+  "Stratholme": [
+    { name: "The Unforgiven", npc: 10516, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
       { id: 13404, name: "Mask of the Unforgiven", quality: 3, chance: 20.0, kind: "Leather Head" },
@@ -1294,7 +1701,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13405, name: "Wailing Nightbane Pauldrons", quality: 3, chance: 20.0, kind: "Plate Shoulder" },
       { id: 16717, name: "Wildheart Gloves", quality: 3, chance: 20.0, kind: "Leather Hands" },
     ] },
-    "Timmy the Cruel": { npc: 10808, loot: [
+    { name: "Timmy the Cruel", npc: 10808, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
       { id: 13403, name: "Grimgore Noose", quality: 3, chance: 20.0, kind: "Cloth Waist" },
@@ -1303,9 +1710,9 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13402, name: "Timmy's Galoshes", quality: 3, chance: 20.0, kind: "Mail Feet" },
       { id: 13400, name: "Vambraces of the Sadist", quality: 3, chance: 20.0, kind: "Plate Wrist" },
     ] },
-    "Malor the Zealous": { npc: 11032, loot: [
+    { name: "Malor the Zealous", npc: 11032, loot: [
     ] },
-    "Cannon Master Willey": { npc: 10997, loot: [
+    { name: "Cannon Master Willey", npc: 10997, loot: [
       { id: 13377, name: "Miniature Cannon Balls", quality: 3, chance: 100.0, kind: "Ammo" },
       { id: 21524, name: "Red Winter Hat", quality: 2, chance: 100.0, kind: "Head" },
       { id: 18721, name: "Barrage Girdle", quality: 3, chance: 20.0, kind: "Mail Waist" },
@@ -1320,7 +1727,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13380, name: "Willey's Portable Howitzer", quality: 3, chance: 20.0, kind: "Gun" },
       { id: 12839, name: "Plans: Heartseeker", quality: 3, chance: 6.0, kind: "Recipe" },
     ] },
-    "Archivist Galford": { npc: 10811, loot: [
+    { name: "Archivist Galford", npc: 10811, loot: [
       { id: 22206, name: "Bouquet of Red Roses", quality: 2, chance: 100.0, kind: "Held In Off-hand" },
       { id: 13386, name: "Archivist Cape", quality: 3, chance: 22.0, kind: "Back" },
       { id: 18716, name: "Ash Covered Boots", quality: 3, chance: 22.0, kind: "Leather Feet" },
@@ -1329,7 +1736,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12811, name: "Righteous Orb", quality: 2, chance: 18.0, kind: "Trade goods" },
       { id: 13385, name: "Tome of Knowledge", quality: 3, chance: 12.0, kind: "Held In Off-hand" },
     ] },
-    "Balnazzar": { npc: 10813, loot: [
+    { name: "Balnazzar", npc: 10813, loot: [
       { id: 13359, name: "Crown of Tyranny", quality: 3, chance: 20.0, kind: "Mail Head" },
       { id: 13369, name: "Fire Striders", quality: 3, chance: 20.0, kind: "Cloth Feet" },
       { id: 18717, name: "Hammer of the Grand Crusader", quality: 3, chance: 20.0, kind: "Two-Hand Mace" },
@@ -1345,7 +1752,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13520, name: "Recipe: Flask of Distilled Wisdom", quality: 2, chance: 3.0, kind: "Recipe" },
       { id: 13353, name: "Book of the Dead", quality: 4, chance: 1.0, kind: "Held In Off-hand" },
     ] },
-    "Magistrate Barthilas": { npc: 10435, loot: [
+    { name: "Magistrate Barthilas", npc: 10435, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 12382, name: "Key to the City", quality: 2, chance: 100.0, kind: "Key" },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
@@ -1356,62 +1763,62 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18725, name: "Peacemaker", quality: 3, chance: 16.7, kind: "Polearm" },
       { id: 13376, name: "Royal Tribunal Cloak", quality: 3, chance: 16.7, kind: "Back" },
     ] },
-    "Nerub'enkan": { npc: 10437, loot: [
+    { name: "Nerub'enkan", npc: 10437, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
-      { id: 13533, name: "Acid-etched Pauldrons", quality: 2, chance: 20.0, kind: "Plate Shoulder" },
       { id: 16675, name: "Beaststalker's Boots", quality: 3, chance: 20.0, kind: "Mail Feet" },
       { id: 18738, name: "Carapace Spine Crossbow", quality: 3, chance: 20.0, kind: "Crossbow" },
       { id: 18739, name: "Chitinous Plate Legguards", quality: 3, chance: 20.0, kind: "Plate Legs" },
+      { id: 13529, name: "Husk of Nerub'enkan", quality: 3, chance: 20.0, kind: "Shield" },
+      { id: 18740, name: "Thuzadin Sash", quality: 3, chance: 20.0, kind: "Cloth Waist" },
+      { id: 13533, name: "Acid-etched Pauldrons", quality: 2, chance: 20.0, kind: "Plate Shoulder" },
       { id: 13531, name: "Crypt Stalker Leggings", quality: 2, chance: 20.0, kind: "Leather Legs" },
       { id: 13532, name: "Darkspinner Claws", quality: 2, chance: 20.0, kind: "Mail Hands" },
       { id: 13508, name: "Eye of Arachnida", quality: 2, chance: 20.0, kind: "Consumable" },
       { id: 13530, name: "Fangdrip Runners", quality: 2, chance: 20.0, kind: "Cloth Feet" },
-      { id: 13529, name: "Husk of Nerub'enkan", quality: 3, chance: 20.0, kind: "Shield" },
-      { id: 18740, name: "Thuzadin Sash", quality: 3, chance: 20.0, kind: "Cloth Waist" },
     ] },
-    "Baroness Anastari": { npc: 10436, loot: [
+    { name: "Baroness Anastari", npc: 10436, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
       { id: 18728, name: "Anastari Heirloom", quality: 3, chance: 20.0, kind: "Neck" },
       { id: 13534, name: "Banshee Finger", quality: 3, chance: 20.0, kind: "Wand" },
-      { id: 13539, name: "Banshee's Touch", quality: 2, chance: 20.0, kind: "Plate Hands" },
-      { id: 13537, name: "Chillhide Bracers", quality: 2, chance: 20.0, kind: "Leather Wrist" },
-      { id: 13535, name: "Coldtouch Phantom Wraps", quality: 2, chance: 20.0, kind: "Cloth Chest" },
       { id: 16704, name: "Dreadmist Sandals", quality: 3, chance: 20.0, kind: "Cloth Feet" },
       { id: 18729, name: "Screeching Bow", quality: 3, chance: 20.0, kind: "Bow" },
       { id: 18730, name: "Shadowy Laced Handwraps", quality: 3, chance: 20.0, kind: "Cloth Hands" },
+      { id: 13539, name: "Banshee's Touch", quality: 2, chance: 20.0, kind: "Plate Hands" },
+      { id: 13537, name: "Chillhide Bracers", quality: 2, chance: 20.0, kind: "Leather Wrist" },
+      { id: 13535, name: "Coldtouch Phantom Wraps", quality: 2, chance: 20.0, kind: "Cloth Chest" },
       { id: 13514, name: "Wail of the Banshee", quality: 2, chance: 20.0, kind: "Consumable" },
       { id: 13538, name: "Windshrieker Pauldrons", quality: 2, chance: 20.0, kind: "Mail Shoulder" },
     ] },
-    "Maleki the Pallid": { npc: 10438, loot: [
+    { name: "Maleki the Pallid", npc: 10438, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 18737, name: "Bone Slicing Hatchet", quality: 3, chance: 20.0, kind: "One-Hand Axe" },
-      { id: 13509, name: "Clutch of Foresight", quality: 2, chance: 20.0, kind: "Consumable" },
-      { id: 13525, name: "Darkbind Fingers", quality: 2, chance: 20.0, kind: "Cloth Hands" },
       { id: 16691, name: "Devout Sandals", quality: 3, chance: 20.0, kind: "Cloth Feet" },
-      { id: 13526, name: "Flamescarred Girdle", quality: 2, chance: 20.0, kind: "Leather Waist" },
-      { id: 13527, name: "Lavawalker Greaves", quality: 2, chance: 20.0, kind: "Plate Feet" },
       { id: 18735, name: "Maleki's Footwraps", quality: 3, chance: 20.0, kind: "Cloth Feet" },
       { id: 18734, name: "Pale Moon Cloak", quality: 3, chance: 20.0, kind: "Back" },
       { id: 13524, name: "Skull of Burning Shadows", quality: 3, chance: 20.0, kind: "Held In Off-hand" },
+      { id: 13509, name: "Clutch of Foresight", quality: 2, chance: 20.0, kind: "Consumable" },
+      { id: 13525, name: "Darkbind Fingers", quality: 2, chance: 20.0, kind: "Cloth Hands" },
+      { id: 13526, name: "Flamescarred Girdle", quality: 2, chance: 20.0, kind: "Leather Waist" },
+      { id: 13527, name: "Lavawalker Greaves", quality: 2, chance: 20.0, kind: "Plate Feet" },
       { id: 13528, name: "Twilight Void Bracers", quality: 2, chance: 20.0, kind: "Mail Wrist" },
       { id: 12833, name: "Plans: Hammer of the Titans", quality: 3, chance: 6.0, kind: "Recipe" },
     ] },
-    "Ramstein the Gorger": { npc: 10439, loot: [
+    { name: "Ramstein the Gorger", npc: 10439, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 12735, name: "Frayed Abomination Stitching", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 15880, name: "Head of Ramstein the Gorger", quality: 1, chance: 100.0, quest: true },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
       { id: 18723, name: "Animated Chain Necklace", quality: 3, chance: 14.7, kind: "Neck" },
-      { id: 13373, name: "Band of Flesh", quality: 3, chance: 14.7, kind: "Ring" },
+      { id: 13373, name: "Band of Flesh", quality: 3, chance: 14.7, kind: "Finger" },
       { id: 13375, name: "Crest of Retribution", quality: 3, chance: 14.7, kind: "Shield" },
       { id: 13515, name: "Ramstein's Lightning Bolts", quality: 3, chance: 14.7, kind: "Trinket" },
       { id: 13372, name: "Slavedriver's Cane", quality: 3, chance: 14.7, kind: "Staff" },
       { id: 13374, name: "Soulstealer Mantle", quality: 3, chance: 14.7, kind: "Cloth Shoulder" },
       { id: 16737, name: "Gauntlets of Valor", quality: 3, chance: 12.0, kind: "Plate Hands" },
     ] },
-    "Baron Rivendare": { npc: 10440, loot: [
+    { name: "Baron Rivendare", npc: 10440, loot: [
       { id: 12843, name: "Corruptor's Scourgestone", quality: 2, chance: 100.0, kind: "Quest item" },
       { id: 13251, name: "Head of Baron Rivendare", quality: 1, chance: 100.0, quest: true },
       { id: 13174, name: "Plagued Flesh Sample", quality: 1, chance: 80.0, quest: true },
@@ -1425,7 +1832,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13344, name: "Dracorian Gauntlets", quality: 3, chance: 14.1, kind: "Mail Hands" },
       { id: 13346, name: "Robes of the Exalted", quality: 3, chance: 14.1, kind: "Cloth Chest" },
       { id: 13349, name: "Scepter of the Unholy", quality: 3, chance: 14.1, kind: "Main Hand Mace" },
-      { id: 13345, name: "Seal of Rivendare", quality: 3, chance: 14.1, kind: "Ring" },
+      { id: 13345, name: "Seal of Rivendare", quality: 3, chance: 14.1, kind: "Finger" },
       { id: 13361, name: "Skullforge Reaver", quality: 3, chance: 14.1, kind: "One-Hand Sword" },
       { id: 16678, name: "Beaststalker's Pants", quality: 3, chance: 11.1, kind: "Mail Legs" },
       { id: 16694, name: "Devout Skirt", quality: 3, chance: 11.1, kind: "Cloth Legs" },
@@ -1439,20 +1846,26 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 13335, name: "Deathcharger's Reins", quality: 4, chance: 1.0 },
       { id: 13505, name: "Runeblade of Baron Rivendare", quality: 4, chance: 1.0, kind: "Two-Hand Sword" },
     ] },
-  },
-  "Upper Blackrock Spire": {
-    "Pyroguard Emberseer": { npc: 9816, loot: [
+    { name: "Hearthsinger Forresten", npc: 10558, extra: "Rare spawn", loot: [
+      { id: 16682, name: "Magister's Boots", quality: 3, kind: "Cloth Feet" },
+    ] },
+    { name: "Stonespine", npc: 10809, extra: "Rare spawn", loot: [
+      { id: 13397, name: "Stoneskin Gargoyle Cape", quality: 3, kind: "Back" },
+    ] },
+  ],
+  "Upper Blackrock Spire": [
+    { name: "Pyroguard Emberseer", npc: 9816, loot: [
       { id: 21988, name: "Ember of Emberseer", quality: 1, chance: 100.0, quest: true },
       { id: 17322, name: "Eye of the Emberseer", quality: 1, chance: 100.0, quest: true },
       { id: 12929, name: "Emberfury Talisman", quality: 3, chance: 20.0, kind: "Neck" },
-      { id: 12926, name: "Flaming Band", quality: 3, chance: 20.0, kind: "Ring" },
+      { id: 12926, name: "Flaming Band", quality: 3, chance: 20.0, kind: "Finger" },
       { id: 16672, name: "Gauntlets of Elements", quality: 3, chance: 20.0, kind: "Mail Hands" },
       { id: 12927, name: "Truestrike Shoulders", quality: 3, chance: 20.0, kind: "Leather Shoulder" },
       { id: 12905, name: "Wildfire Cape", quality: 3, chance: 20.0, kind: "Back" },
       { id: 23320, name: "Tablet of Flame Shock VI", quality: 3, chance: 8.0, kind: "Recipe" },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "Solakar Flamewreath": { npc: 10264, loot: [
+    { name: "Solakar Flamewreath", npc: 10264, loot: [
       { id: 16786, name: "Black Dragonspawn Eye", quality: 1, chance: 80.0, quest: true },
       { id: 12606, name: "Crystallized Girdle", quality: 3, chance: 20.0, kind: "Leather Waist" },
       { id: 16695, name: "Devout Mantle", quality: 3, chance: 20.0, kind: "Cloth Shoulder" },
@@ -1461,7 +1874,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 12609, name: "Polychromatic Visionwrap", quality: 3, chance: 20.0, kind: "Cloth Chest" },
       { id: 18657, name: "Schematic: Hyper-Radiant Flame Reflector", quality: 2, chance: 6.0, kind: "Recipe" },
     ] },
-    "Warchief Rend Blackhand": { npc: 10429, loot: [
+    { name: "Warchief Rend Blackhand", npc: 10429, loot: [
       { id: 12630, name: "Head of Rend Blackhand", quality: 1, chance: 100.0, quest: true },
       { id: 22138, name: "Blackrock Bracer", quality: 1, chance: 80.0, quest: true },
       { id: 12936, name: "Battleborn Armbraces", quality: 3, chance: 19.8, kind: "Plate Wrist" },
@@ -1469,7 +1882,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18102, name: "Dragonrider Boots", quality: 3, chance: 19.8, kind: "Cloth Feet" },
       { id: 16733, name: "Spaulders of Valor", quality: 3, chance: 19.8, kind: "Plate Shoulder" },
       { id: 12935, name: "Warmaster Legguards", quality: 3, chance: 19.8, kind: "Plate Legs" },
-      { id: 18103, name: "Band of Rumination", quality: 3, chance: 16.7, kind: "Ring" },
+      { id: 18103, name: "Band of Rumination", quality: 3, chance: 16.7, kind: "Finger" },
       { id: 12583, name: "Blackhand Doomsaw", quality: 3, chance: 16.7, kind: "Polearm" },
       { id: 12940, name: "Dal'Rend's Sacred Charge", quality: 3, chance: 16.7, kind: "Main Hand Sword" },
       { id: 12587, name: "Eye of Rend", quality: 3, chance: 16.7, kind: "Leather Head" },
@@ -1477,7 +1890,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 18104, name: "Feralsurge Girdle", quality: 3, chance: 16.7, kind: "Mail Waist" },
       { id: 12590, name: "Felstriker", quality: 4, chance: 1.0, kind: "One-Hand Dagger" },
     ] },
-    "The Beast": { npc: 10430, loot: [
+    { name: "The Beast", npc: 10430, loot: [
       { id: 12966, name: "Blackmist Armguards", quality: 3, chance: 20.0, kind: "Leather Wrist" },
       { id: 12963, name: "Blademaster Leggings", quality: 3, chance: 20.0, kind: "Leather Legs" },
       { id: 12967, name: "Bloodmoon Cloak", quality: 3, chance: 20.0, kind: "Back" },
@@ -1492,7 +1905,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 19227, name: "Ace of Beasts", quality: 3, chance: 5.0 },
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
     ] },
-    "General Drakkisath": { npc: 10363, loot: [
+    { name: "General Drakkisath", npc: 10363, loot: [
       { id: 16663, name: "Blood of the Black Dragon Champion", quality: 1, chance: 100.0, quest: true },
       { id: 22268, name: "Draconic Infused Emblem", quality: 3, chance: 25.0, kind: "Trinket" },
       { id: 22269, name: "Shadow Prowler's Cloak", quality: 3, chance: 25.0, kind: "Back" },
@@ -1500,7 +1913,7 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 22253, name: "Tome of the Lost", quality: 3, chance: 25.0, kind: "Held In Off-hand" },
       { id: 13142, name: "Brigam Girdle", quality: 3, chance: 24.8, kind: "Plate Waist" },
       { id: 12602, name: "Draconian Deflector", quality: 3, chance: 24.8, kind: "Shield" },
-      { id: 13098, name: "Painweaver Band", quality: 3, chance: 24.8, kind: "Ring" },
+      { id: 13098, name: "Painweaver Band", quality: 3, chance: 24.8, kind: "Finger" },
       { id: 13141, name: "Tooth of Gnarr", quality: 3, chance: 24.8, kind: "Neck" },
       { id: 16674, name: "Beaststalker's Tunic", quality: 3, chance: 11.1, kind: "Mail Chest" },
       { id: 16730, name: "Breastplate of Valor", quality: 3, chance: 11.1, kind: "Plate Chest" },
@@ -1516,5 +1929,39 @@ export const BOSS_LOOT: Record<string, Record<string, BossLoot>> = {
       { id: 16250, name: "Formula: Enchant Weapon - Superior Striking", quality: 2, chance: 2.0, kind: "Recipe" },
       { id: 12592, name: "Blackblade of Shahram", quality: 4, chance: 1.0, kind: "Two-Hand Sword" },
     ] },
-  },
+    { name: "Jed Runewatcher", npc: 10509, extra: "Rare spawn", loot: [
+      { id: 12604, name: "Starfire Tiara", quality: 3, kind: "Cloth Head" },
+    ] },
+  ],
+  "Shaper’s Terrace": [
+    { name: "Nanaya", npc: 261809, loot: [
+      { id: 280025, name: "Leggings of Curation", quality: 3, kind: "Cloth Legs" },
+      { id: 280024, name: "Legplates of Reinforced Crystal", quality: 3, kind: "Mail Legs" },
+      { id: 280023, name: "Nanaya's Control Spire", quality: 3, kind: "Two-Hand" },
+      { id: 273128, name: "Maker's Spark", quality: 2 },
+    ] },
+    { name: "Cinder", npc: 261974, extra: "Event", loot: [
+      { id: 280029, name: "Cinderedge Crescent", quality: 3, kind: "One-Hand" },
+    ] },
+    { name: "Titanosaur", npc: 253201, extra: "Event", loot: [
+      { id: 280011, name: "Deeproar Cord", quality: 3, kind: "Cloth Waist" },
+      { id: 280010, name: "Gargantuan Wristguards", quality: 3, kind: "Mail Wrist" },
+      { id: 280009, name: "Titanosaur Scale Pendant", quality: 3, kind: "Neck" },
+    ] },
+    { name: "Thunderhoof", npc: 261812, extra: "Event", loot: [
+      { id: 280020, name: "Deep Jungle Rifle", quality: 3, kind: "Ranged" },
+      { id: 280019, name: "Dinofrill Casque", quality: 3, kind: "Mail Head" },
+      { id: 280018, name: "Hammer of Thundering Hooves", quality: 3, kind: "Two-Hand" },
+    ] },
+    { name: "Venomridge", npc: 261813, extra: "Event", loot: [
+      { id: 280017, name: "Octoclaw Chain Boots", quality: 3, kind: "Mail Feet" },
+      { id: 280016, name: "Spiderchitin Wrap", quality: 3, kind: "Leather Chest" },
+      { id: 280015, name: "Venomvessel Ring", quality: 3, kind: "Ring" },
+    ] },
+    { name: "Direhorn Matriarch", npc: 262127, extra: "Event", loot: [
+      { id: 280045, name: "Regal Direhorn Drape", quality: 3, kind: "Back" },
+      { id: 280022, name: "Scaleguard Scimitar", quality: 3, kind: "One-Hand" },
+      { id: 280021, name: "Tooth of the Matriarch", quality: 3, kind: "One-Hand" },
+    ] },
+  ],
 };
