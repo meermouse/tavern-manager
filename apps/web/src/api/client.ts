@@ -126,6 +126,17 @@ export interface CharacterDetails extends TavernCharacter {
   recent: FeedEvent[];
 }
 
+/** One point on a character's level line: their level from this moment (ISO) on. */
+export interface LevelPoint {
+  at: string;
+  level: number;
+}
+
+/** A tavern's characters' levels over time, oldest point first (see the API's snapshots.ts). */
+export interface TavernProgress {
+  characters: { id: string; levels: LevelPoint[] }[];
+}
+
 /** A character with everything the leaderboard can rank by. */
 export interface LeaderboardEntry extends TavernCharacter {
   /** Sum of equipped item levels (shirt and tabard excluded); `null` before gear has synced. */
@@ -516,6 +527,7 @@ export const api = {
     request<{ ok: true }>('DELETE', `/api/taverns/${tavernId}/runs/${runId}`),
   tavernLeaderboard: (id: string) => request<LeaderboardEntry[]>('GET', `/api/taverns/${id}/leaderboard`),
   leaderboard: () => request<LeaderboardEntry[]>('GET', '/api/leaderboard'),
+  tavernProgress: (id: string) => request<TavernProgress>('GET', `/api/taverns/${id}/progress`),
   auctionStatus: () => request<AuctionStatus>('GET', '/api/auction-prices'),
   /** Tavern admins: fetch auction prices now and get back what happened. */
   refreshAuctionPrices: () => request<AuctionStatus>('POST', '/api/auction-prices/refresh'),

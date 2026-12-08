@@ -922,3 +922,46 @@ button.details-portrait.enlargeable:hover .enlarge-hint, button.details-portrait
 .dungeon-quests > li { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.6rem 0.8rem; }
 .boss-drop-chance.unknown { color: var(--muted); }
 .badge.boss-extra { margin-left: 0; color: var(--muted); }
+
+/* Progress tab: level-over-time chart. Series colours are the validated dark-mode categorical palette, in fixed
+   slot order (blue, orange, aqua, yellow, magenta, green, violet, red); never reuse them for anything else. */
+.progress-view {
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+}
+.progress-view .series-1 { --c: var(--series-1); }
+.progress-view .series-2 { --c: var(--series-2); }
+.progress-view .series-3 { --c: var(--series-3); }
+.progress-view .series-4 { --c: var(--series-4); }
+.progress-view .series-5 { --c: var(--series-5); }
+.progress-view .series-6 { --c: var(--series-6); }
+.progress-view .series-7 { --c: var(--series-7); }
+.progress-view .series-8 { --c: var(--series-8); }
+.progress-chart { position: relative; background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 0; overflow: hidden; }
+.progress-chart svg { display: block; touch-action: pan-y; }
+.progress-chart .grid { stroke: var(--border); stroke-width: 1; opacity: 0.6; }
+.progress-chart .axis { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.progress-chart .line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.progress-chart .line.other { stroke: var(--muted); stroke-width: 1.5; opacity: 0.25; }
+.progress-chart .end, .progress-chart .dot { fill: var(--c); stroke: var(--bg-raised); stroke-width: 2; }
+.progress-chart .end-label { fill: var(--text); font-size: 12px; }
+.progress-chart .crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.progress-chart .hit { fill: transparent; pointer-events: all; cursor: crosshair; }
+.chart-tooltip {
+  position: absolute; top: 1rem; pointer-events: none; min-width: 9rem;
+  background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.6rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); font-size: 0.85rem;
+}
+.chart-tooltip .tooltip-row { display: flex; align-items: center; gap: 0.4rem; }
+.chart-tooltip .tooltip-row strong { margin-left: auto; padding-left: 0.75rem; font-variant-numeric: tabular-nums; }
+.progress-view .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c, transparent); border: 1px solid var(--c, var(--border)); flex-shrink: 0; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chart-legend .legend-chip { display: inline-flex; align-items: center; gap: 0.35rem; background: transparent; border-color: var(--border); color: var(--muted); font-weight: 500; }
+.chart-legend .legend-chip.active { color: var(--text); border-color: var(--c); }
+.chart-legend .legend-chip:disabled { opacity: 0.45; cursor: not-allowed; }

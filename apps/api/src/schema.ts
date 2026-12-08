@@ -312,6 +312,21 @@ create table if not exists post_images (
 );
 create index if not exists post_images_event_idx on post_images(event_id, position);
 
+-- One row per character per UTC day: their numbers as of the day's last sync, so charts and races can show change
+-- over time (the characters table only holds the latest). Written after every successful sync (see snapshots.ts).
+create table if not exists character_snapshots (
+  character_id uuid not null references characters(id) on delete cascade,
+  day date not null,
+  level integer,
+  item_level integer,
+  achievement_points integer,
+  gear_value float8,
+  statistics jsonb,
+  character_stats jsonb,
+  taken_at timestamptz not null default now(),
+  primary key (character_id, day)
+);
+
 select pg_advisory_unlock(727274);
 `;
 

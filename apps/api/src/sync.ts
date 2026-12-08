@@ -2,6 +2,7 @@ import type { BlizzardClient } from './blizzard/client.js';
 import type { Region } from './config.js';
 import type { Db } from './db.js';
 import { bestEffort, detectProgress } from './feed.js';
+import { recordSnapshot } from './snapshots.js';
 
 export interface CharacterRow {
   id: string;
@@ -205,6 +206,11 @@ export async function syncCharacter(db: Db, blizzard: BlizzardClient, row: Chara
       result = await syncProfessions(db, blizzard, result, prev_login);
     } catch (err) {
       console.error('Professions sync failed', err);
+    }
+    try {
+      await recordSnapshot(db, result.id);
+    } catch (err) {
+      console.error('Snapshot failed', err);
     }
     return result;
   } catch (err) {
