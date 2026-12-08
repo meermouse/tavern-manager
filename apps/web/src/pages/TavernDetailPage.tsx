@@ -10,6 +10,7 @@ import { CharacterTable } from '../components/CharacterTable';
 import { DUNGEON_VIEWS, TavernDungeons, type DungeonView } from '../components/DungeonRuns';
 import { AuctionPriceStatus } from '../components/AuctionPriceStatus';
 import { LeaderboardTable } from '../components/LeaderboardTable';
+import { ProgressView } from '../components/ProgressChart';
 import { FeedFilterBar, toFeedFilters, useFeedFilters } from '../components/FeedFilters';
 import { PostComposer } from '../components/PostComposer';
 import { TavernFeed } from '../components/TavernFeed';
@@ -251,12 +252,13 @@ function FactionPicker({ value, onChange }: { value: FactionFilter; onChange: (f
 }
 
 /** One query-string parameter as state. Changes replace the history entry rather than adding one. */
-type View = 'feed' | 'characters' | 'dungeons' | 'leaderboard' | 'titles';
+type View = 'feed' | 'characters' | 'dungeons' | 'leaderboard' | 'progress' | 'titles';
 const VIEWS: [View, string][] = [
   ['feed', 'Feed'],
   ['characters', 'Characters'],
   ['dungeons', 'Dungeons'],
   ['leaderboard', 'Leaderboard'],
+  ['progress', 'Progress'],
   ['titles', 'Titles'],
 ];
 
@@ -330,6 +332,7 @@ export function TavernDetailPage() {
       qc.setQueryData(keys.tavern(id), t);
       qc.invalidateQueries({ queryKey: keys.feed(id) });
       qc.invalidateQueries({ queryKey: keys.tavernLeaderboard(id) });
+      qc.invalidateQueries({ queryKey: keys.tavernProgress(id) });
       // Fresh stats can move titles, which the top bar shows.
       qc.invalidateQueries({ queryKey: keys.me });
     },
@@ -398,6 +401,11 @@ export function TavernDetailPage() {
           </WithCharacterDetails>
         )}
         {view === 'leaderboard' && <TavernLeaderboard tavernId={t.id} visible={visible} />}
+        {view === 'progress' && (
+          <WithCharacterDetails tavernId={t.id} characters={t.characters}>
+            <ProgressView tavernId={t.id} characters={visible} />
+          </WithCharacterDetails>
+        )}
         {view === 'titles' && <TitlesView titles={t.titles ?? []} selectedKey={titleKey} onSelect={setTitleKey} />}
 
         <div className="three-col">

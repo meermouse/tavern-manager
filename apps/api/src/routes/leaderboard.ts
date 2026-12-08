@@ -5,6 +5,7 @@ import type { Db } from '../db.js';
 import { userFeed } from '../feed.js';
 import { GEAR_PRICED_SQL, GEAR_VALUE_SQL, itemPrices } from '../prices.js';
 import { equipmentIds, gearSummary, serializeCharacterDetails, serializeEquipment, serializeCharacter } from '../serialize.js';
+import { levelHistory } from '../snapshots.js';
 import type { CharacterRow } from '../sync.js';
 import { IRL_NAME_SQL } from '../tavernAccess.js';
 
@@ -91,6 +92,25 @@ export function leaderboardRoutes({ db }: AppDeps) {
         tavernId,
       ),
     );
+  });
+
+  /** Each of a tavern's characters' level over time, for the Progress chart. */
+  app.get('/taverns/:id/progress', async (c) => {
+    const user = requireUser(c);
+    const tavernId = uuidParam(c, 'id');
+    const [member] = await db.query('select 1 from tavern_members where tavern_id = $1 and user_id = $2', [
+      tavernId,
+      user.id,
+    ]);
+    if (!member) throw new HTTPException(404, { message: 'Tavern not found' });
+    const ids = await db.query<{ character_id: string }>(
+      'select character_id from tavern_characters where tavern_id = $1',
+      [tavernId],
+    );
+    const history = await levelHistory(db, ids.map((r) => r.character_id));
+    return c.json({
+      characters: [...history].map(([id, levels]) => ({ id, levels })),
+    });
   });
 
   /** Outside a tavern: your own characters plus everyone in any tavern you belong to. */

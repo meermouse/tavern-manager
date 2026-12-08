@@ -12,6 +12,8 @@ export const keys = {
   characterDetails: (tavernId: string, characterId: string) => ['taverns', tavernId, 'characters', characterId] as const,
   // Nested under the tavern key, so a tavern refresh re-ranks it.
   tavernLeaderboard: (id: string) => ['taverns', id, 'leaderboard'] as const,
+  // Nested under the tavern key, so a tavern refresh redraws the chart.
+  tavernProgress: (id: string) => ['taverns', id, 'progress'] as const,
   // Under `taverns` too: joining, leaving or a refresh changes who's on it.
   leaderboard: ['taverns', 'leaderboard'] as const,
   // Under the global leaderboard, so anything that refetches it updates an open details pane too.
@@ -89,6 +91,11 @@ export function useLeaderboard(tavernId?: string) {
     queryKey: tavernId ? keys.tavernLeaderboard(tavernId) : keys.leaderboard,
     queryFn: () => (tavernId ? api.tavernLeaderboard(tavernId) : api.leaderboard()),
   });
+}
+
+/** A tavern's characters' levels over time, for the Progress chart. */
+export function useTavernProgress(tavernId: string) {
+  return useQuery({ queryKey: keys.tavernProgress(tavernId), queryFn: () => api.tavernProgress(tavernId) });
 }
 
 /** The cache key of a tavern feed with these filters (under `keys.feed`, so invalidating that refetches every filter). */
