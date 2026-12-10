@@ -7,6 +7,7 @@ import { ClassName, classKey } from './ClassName';
 import { Coins } from './Coins';
 import { ItemLink } from './ItemLink';
 import { PortraitViewer } from './PortraitViewer';
+import { ProfileRadar } from './ProfileRadar';
 import { ProfessionList } from './ProfessionIcons';
 import { TitleBadges } from './TitleBadges';
 import { completedCount } from './DungeonLog';
@@ -309,6 +310,8 @@ export function CharacterDetails({
           <Stat label="Dungeons completed">{completedCount(c)} / {dungeons.length}</Stat>
           <Stat label="Last updated">{c.lastSyncedAt ? <Ago at={c.lastSyncedAt} /> : 'Never'}</Stat>
         </CharacterStats>
+
+        <ProfileRadar tavernId={tavernId} characterId={c.id} />
 
         <div className="details-columns">
           <div>
