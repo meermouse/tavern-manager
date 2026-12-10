@@ -338,6 +338,12 @@ textarea.commission-prompt { display: block; box-sizing: border-box; width: 100%
   .gear-table tfoot { display: table-footer-group; }
   .gear-table tr { display: table-row; padding: 0; }
   .gear-table th, .gear-table td { display: table-cell; width: auto; }
+  /* So is the profile radar's. */
+  table.radar-table { display: table; }
+  .radar-table thead { display: table-header-group; }
+  .radar-table tbody { display: table-row-group; }
+  .radar-table tr { display: table-row; padding: 0; }
+  .radar-table th, .radar-table td { display: table-cell; width: auto; }
 }
 
 /* ---- World map ---- */
@@ -999,3 +1005,25 @@ button.details-portrait.enlargeable:hover .enlarge-hint, button.details-portrait
   .census-roles td.role-cell { justify-content: flex-start; gap: 0.75rem; }
   .census-roles td.role-cell::before { flex: 0 0 4.5rem; }
 }
+
+/* Profile radar in the character details pane. Slots 1 and 2 of the validated categorical palette. */
+.profile-radar { --series-1: #338ced; --series-2: #e76624; }
+.profile-radar .series-1 { --c: var(--series-1); }
+.profile-radar .series-2 { --c: var(--series-2); }
+.profile-radar-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.profile-radar-head select { font: inherit; background: var(--bg-input); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.4rem; }
+.profile-radar-body { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; }
+.profile-radar-body > div { flex: 1 1 240px; min-width: 0; }
+.radar { flex: 0 0 auto; max-width: 100%; height: auto; overflow: visible; }
+.radar .ring { fill: none; stroke: var(--border); stroke-width: 1; }
+.radar .spoke { stroke: var(--border); stroke-width: 1; }
+.radar .axis-label { fill: var(--muted); font-size: 12px; }
+.radar-shape polygon { fill: var(--c); fill-opacity: 0.18; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
+.radar-shape circle { fill: var(--c); stroke: var(--bg-raised); stroke-width: 2; }
+.radar-shape circle.no-data { fill: var(--bg-raised); stroke: var(--c); }
+.radar-table { width: auto; margin-bottom: 0.4rem; }
+.radar-table th, .radar-table td { padding: 0.25rem 0.6rem; font-size: 0.9rem; background: none; border-bottom: 1px solid var(--border); }
+.radar-table tbody th { color: var(--text); text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-weight: 500; cursor: help; }
+.radar-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.radar-table thead th { text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: var(--text); }
+.profile-radar .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); vertical-align: 0; }
