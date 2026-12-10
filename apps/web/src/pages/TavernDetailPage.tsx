@@ -6,6 +6,7 @@ import { keys, useCharacters, useLeaderboard, useMe, useTavern } from '../api/ho
 import { AddCharacterForm } from '../components/AddCharacterForm';
 import { CharacterAvatar } from '../components/CharacterAvatar';
 import { CharacterDirectory, CharacterLink, CharacterSelect } from '../components/CharacterLink';
+import { CensusView } from '../components/CensusView';
 import { CharacterTable } from '../components/CharacterTable';
 import { DUNGEON_VIEWS, TavernDungeons, type DungeonView } from '../components/DungeonRuns';
 import { AuctionPriceStatus } from '../components/AuctionPriceStatus';
@@ -252,13 +253,14 @@ function FactionPicker({ value, onChange }: { value: FactionFilter; onChange: (f
 }
 
 /** One query-string parameter as state. Changes replace the history entry rather than adding one. */
-type View = 'feed' | 'characters' | 'dungeons' | 'leaderboard' | 'progress' | 'titles';
+type View = 'feed' | 'characters' | 'dungeons' | 'leaderboard' | 'progress' | 'census' | 'titles';
 const VIEWS: [View, string][] = [
   ['feed', 'Feed'],
   ['characters', 'Characters'],
   ['dungeons', 'Dungeons'],
   ['leaderboard', 'Leaderboard'],
   ['progress', 'Progress'],
+  ['census', 'Census'],
   ['titles', 'Titles'],
 ];
 
@@ -404,6 +406,14 @@ export function TavernDetailPage() {
         {view === 'progress' && (
           <WithCharacterDetails tavernId={t.id} characters={t.characters}>
             <ProgressView tavernId={t.id} characters={visible} />
+          </WithCharacterDetails>
+        )}
+        {view === 'census' && (
+          <WithCharacterDetails tavernId={t.id} characters={t.characters}>
+            <CensusView
+              characters={visible}
+              factions={faction === 'horde' ? ['Horde'] : faction === 'alliance' ? ['Alliance'] : ['Alliance', 'Horde']}
+            />
           </WithCharacterDetails>
         )}
         {view === 'titles' && <TitlesView titles={t.titles ?? []} selectedKey={titleKey} onSelect={setTitleKey} />}
