@@ -305,15 +305,15 @@ function GainedTable({
             const place = rows.findIndex((o) => o.gained === r.gained);
             return (
               <tr key={r.character.id}>
-                <td>{r.gained > 0 ? (MEDALS[place] ?? place + 1) : '–'}</td>
-                <td>
+                <td data-label="Place">{r.gained > 0 ? (MEDALS[place] ?? place + 1) : '–'}</td>
+                <td data-label="Character">
                   <span className={`swatch${slot != null ? ` series-${slot + 1}` : ''}`} />{' '}
                   <CharacterLink character={r.character}>{fullName(r.character)}</CharacterLink>
                 </td>
-                <td>{r.character.ownerName}</td>
-                <td className="num">{r.from ?? '–'}</td>
-                <td className="num">{r.to ?? '–'}</td>
-                <td className="num">{r.gained > 0 ? `+${r.gained}` : '0'}</td>
+                <td data-label="Player">{r.character.ownerName}</td>
+                <td data-label="From" className="num">{r.from ?? '–'}</td>
+                <td data-label="Now" className="num">{r.to ?? '–'}</td>
+                <td data-label="Gained" className="num">{r.gained > 0 ? `+${r.gained}` : '0'}</td>
               </tr>
             );
           })}

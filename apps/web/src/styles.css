@@ -965,3 +965,37 @@ button.details-portrait.enlargeable:hover .enlarge-hint, button.details-portrait
 .chart-legend .legend-chip { display: inline-flex; align-items: center; gap: 0.35rem; background: transparent; border-color: var(--border); color: var(--muted); font-weight: 500; }
 .chart-legend .legend-chip.active { color: var(--text); border-color: var(--c); }
 .chart-legend .legend-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Census tab: the tavern's make-up. One count per bar, so one hue (the categorical palette's first slot). */
+.census { --census-bar: #338ced; }
+.census-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+.census-tile { padding: 0.75rem 1rem; }
+.census-value { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.census-gaps { border-color: rgba(224, 164, 60, 0.6); }
+.census-gaps ul { margin: 0; padding-left: 1.2rem; }
+.census-gaps li { margin: 0.15rem 0; }
+.census-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 1rem; align-items: start; }
+.census-card h2 { margin-bottom: 0.5rem; }
+.census-bars th, .census-bars td { border: 0; padding: 0.3rem 0.4rem; background: none; font-size: 0.9rem; text-transform: none; letter-spacing: 0; color: var(--text); font-weight: 400; vertical-align: middle; }
+.census-bars th { white-space: nowrap; width: 1%; }
+.census-bars .bar-cell { width: 30%; min-width: 60px; }
+.census-bar { display: block; height: 10px; min-width: 0; background: var(--census-bar); border-radius: 0 4px 4px 0; }
+.census-bars td.num { width: 1%; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.census-bars td:last-child { white-space: normal; }
+.census-bars tr.empty th, .census-bars tr.empty td.num { opacity: 0.5; }
+.census-bars tr.empty .bar-cell { border-left: 1px dashed var(--border); }
+.census-profession { display: inline-flex; align-items: center; gap: 0.35rem; }
+.census-roles td.role-cell { white-space: normal; }
+.census-roles td.missing { color: var(--danger); font-weight: 600; }
+.census-roles th svg { vertical-align: -3px; }
+@media (max-width: 640px) {
+  /* Bars stay one compact row each (label, bar, count), with the names underneath. */
+  .census-bars tr { display: grid; grid-template-columns: 8.5rem minmax(40px, 1fr) 2rem; align-items: center; gap: 0 0.5rem; padding: 0.3rem 0; border-bottom: 0; }
+  .census-bars th, .census-bars td { display: block; width: auto; padding: 0.1rem 0; }
+  .census-bars td:last-child { grid-column: 1 / -1; font-size: 0.85rem; }
+  .census-bars .bar-cell { width: auto; min-width: 0; }
+  .census-bars tr.empty td:last-child { display: none; }
+  .census-roles tbody th { display: block; padding: 0.2rem 0.9rem; }
+  .census-roles td.role-cell { justify-content: flex-start; gap: 0.75rem; }
+  .census-roles td.role-cell::before { flex: 0 0 4.5rem; }
+}
