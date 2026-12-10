@@ -56,14 +56,19 @@ export const LEVELLING_ZONES: { name: string; faction: Faction | null; min: numb
   { name: 'Silithus', faction: null, min: 55, max: 60 },
 ];
 
-const HORDE_RACES = new Set(['orc', 'undead', 'forsaken', 'tauren', 'troll', 'blood elf', 'goblin']);
+// WoW Forever's Horde races. Skyborne elves are on both sides (Windshaper for the Horde, High Order for the
+// Alliance), so a plain "Skyborne" needs the saved faction.
+const HORDE_RACES = new Set(['orc', 'undead', 'forsaken', 'tauren', 'troll', 'windshaper skyborne', 'windshaper']);
 
 /** The character's side: its saved faction, or else its race. */
 export function factionOf(faction: string | null, race: string | null): Faction | null {
   const f = faction?.toLowerCase();
   if (f === 'horde' || f === 'alliance') return f === 'horde' ? 'Horde' : 'Alliance';
   if (!race) return null;
-  return HORDE_RACES.has(race.toLowerCase()) ? 'Horde' : 'Alliance';
+  const r = race.toLowerCase();
+  if (HORDE_RACES.has(r)) return 'Horde';
+  if (r === 'skyborne') return null;
+  return 'Alliance';
 }
 
 /** Up to three zones a character of this faction and level is likely questing in, best fit first. */

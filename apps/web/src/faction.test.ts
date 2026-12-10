@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { factionOf, matchesFaction, useFactionFilter } from './faction';
+import { factionOf, matchesFaction, raceName, useFactionFilter } from './faction';
 
 afterEach(() => localStorage.clear());
 
@@ -10,6 +10,23 @@ describe('factionOf', () => {
     expect(factionOf({ faction: null, race: 'Orc' })).toBe('Horde');
     expect(factionOf({ race: 'Night Elf' })).toBe('Alliance');
     expect(factionOf({ faction: null, race: null })).toBeNull();
+  });
+});
+
+describe('Skyborne', () => {
+  it('knows which side each Skyborne variant is on, and needs the faction for a plain Skyborne', () => {
+    expect(factionOf({ race: 'High Order Skyborne' })).toBe('Alliance');
+    expect(factionOf({ race: 'Windshaper Skyborne' })).toBe('Horde');
+    expect(factionOf({ race: 'Skyborne' })).toBeNull();
+    expect(factionOf({ faction: 'Horde', race: 'Skyborne' })).toBe('Horde');
+  });
+
+  it('names any Skyborne by its faction’s variant', () => {
+    expect(raceName({ faction: 'Alliance', race: 'Skyborne' })).toBe('High Order Skyborne');
+    expect(raceName({ faction: 'Horde', race: 'Skyborne' })).toBe('Windshaper Skyborne');
+    expect(raceName({ race: 'Windshaper Skyborne' })).toBe('Windshaper Skyborne');
+    expect(raceName({ race: 'Skyborne' })).toBeNull();
+    expect(raceName({ race: 'Night Elf' })).toBe('Night Elf');
   });
 });
 
