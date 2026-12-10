@@ -100,9 +100,15 @@ export async function syncStatistics(
     blizzard.getCharacterStats && (() => blizzard.getCharacterStats!(region, name, surname)),
   );
   // Stamp the attempt even when both come back empty, so an endpoint Forever doesn't have isn't retried every sync.
+  // Lifetime counters are merged into what we have rather than replacing it: Blizzard sometimes stops returning a
+  // whole category (Forever dropped "Loot" in late 2026), and a counter it no longer reports keeps its last value
+  // instead of vanishing from the leaderboard. The character sheet is replaced: it's current values, not counters.
   const [updated] = await db.query<CharacterRow>(
     `update characters set
-       statistics = coalesce($2::jsonb, statistics),
+       statistics = coalesce(
+         (case when jsonb_typeof(statistics) = 'object' then statistics else '{}'::jsonb end) || $2::jsonb,
+         statistics
+       ),
        character_stats = coalesce($3::jsonb, character_stats),
        statistics_synced_at = now()
      where id = $1 returning *`,
