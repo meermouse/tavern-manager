@@ -1,5 +1,5 @@
 import type { Role, TavernCharacter } from './api/client';
-import { factionOf, type Faction } from './faction';
+import { factionOf, raceName, SKYBORNE, type Faction } from './faction';
 import { primaryProfessions } from './components/ProfessionIcons';
 
 /**
@@ -9,9 +9,10 @@ import { primaryProfessions } from './components/ProfessionIcons';
 
 export const CLASSES = ['Warrior', 'Paladin', 'Hunter', 'Rogue', 'Priest', 'Shaman', 'Mage', 'Warlock', 'Druid'];
 
+/** WoW Forever's playable races, by faction. The Skyborne elves come in one variant per side. */
 export const RACES: Record<Faction, string[]> = {
-  Alliance: ['Human', 'Dwarf', 'Night Elf', 'Gnome', 'Draenei', 'High Elf'],
-  Horde: ['Orc', 'Undead', 'Tauren', 'Troll', 'Goblin', 'Blood Elf'],
+  Alliance: ['Human', 'Dwarf', 'Night Elf', 'Gnome', SKYBORNE.Alliance],
+  Horde: ['Orc', 'Undead', 'Tauren', 'Troll', SKYBORNE.Horde],
 };
 
 /** Classic primary professions; any others a character has trained are added as they turn up. */
@@ -77,7 +78,10 @@ export const raceBuckets = (characters: TavernCharacter[], faction: Faction) =>
   groupBy(
     characters.filter((c) => factionOf(c) === faction),
     RACES[faction],
-    (c) => (c.race ? [c.race] : []),
+    (c) => {
+      const race = raceName(c);
+      return race ? [race] : [];
+    },
   );
 
 export const professionBuckets = (characters: TavernCharacter[]) =>

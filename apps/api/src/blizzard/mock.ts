@@ -2,7 +2,7 @@ import { RULESETS, type BlizzardClient, type CharacterProfile } from './client.j
 import { mockPortraits } from './portrait.js';
 
 const CLASSES = ['Warrior', 'Paladin', 'Hunter', 'Rogue', 'Priest', 'Shaman', 'Mage', 'Warlock', 'Druid'];
-const RACES = ['Human', 'Dwarf', 'Night Elf', 'Gnome', 'Orc', 'Undead', 'Tauren', 'Troll'];
+const RACES = ['Human', 'Dwarf', 'Night Elf', 'Gnome', 'High Order Skyborne', 'Orc', 'Undead', 'Tauren', 'Troll', 'Windshaper Skyborne'];
 
 function hash(s: string): number {
   let h = 2166136261;
@@ -52,7 +52,7 @@ const MOCK_GEAR = [
   },
 ];
 
-const HORDE = new Set(['Orc', 'Undead', 'Tauren', 'Troll']);
+const HORDE = new Set(['Orc', 'Undead', 'Tauren', 'Troll', 'Windshaper Skyborne']);
 const GUILDS = ['The Foaming Tankards', 'Last Orders', 'Hearth & Home', null];
 const TITLES = [null, '{name} the Explorer', 'Private {name}', '{name} of the Tavern'];
 

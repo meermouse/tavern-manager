@@ -4,8 +4,10 @@ import type { Character } from './api/client';
 export type Faction = 'Horde' | 'Alliance';
 export type FactionFilter = 'both' | 'horde' | 'alliance';
 
-const HORDE_RACES = new Set(['orc', 'undead', 'tauren', 'troll', 'goblin', 'blood elf']);
-const ALLIANCE_RACES = new Set(['human', 'dwarf', 'night elf', 'gnome', 'draenei', 'high elf']);
+// WoW Forever's races. The Skyborne elves are on both sides: High Order Skyborne for the Alliance, Windshaper
+// Skyborne for the Horde. A plain "Skyborne" could be either, so it needs the synced faction.
+const HORDE_RACES = new Set(['orc', 'undead', 'tauren', 'troll', 'windshaper skyborne', 'windshaper']);
+const ALLIANCE_RACES = new Set(['human', 'dwarf', 'night elf', 'gnome', 'high order skyborne', 'high order']);
 
 /** A character's faction, falling back to their race when it hasn't been synced yet. */
 export function factionOf(c: Pick<Character, 'race'> & { faction?: string | null }): Faction | null {
@@ -16,6 +18,21 @@ export function factionOf(c: Pick<Character, 'race'> & { faction?: string | null
   if (race && HORDE_RACES.has(race)) return 'Horde';
   if (race && ALLIANCE_RACES.has(race)) return 'Alliance';
   return null;
+}
+
+/** The Skyborne variant for each faction. */
+export const SKYBORNE: Record<Faction, string> = { Alliance: 'High Order Skyborne', Horde: 'Windshaper Skyborne' };
+
+/**
+ * A character's race as the census lists it: any Skyborne (however Blizzard names it) becomes its faction's variant,
+ * High Order or Windshaper. `null` for a Skyborne whose faction we don't know yet.
+ */
+export function raceName(c: Pick<Character, 'race'> & { faction?: string | null }): string | null {
+  const race = c.race?.trim();
+  if (!race) return null;
+  if (!/skyborne|high order|windshaper/i.test(race)) return race;
+  const faction = factionOf(c);
+  return faction ? SKYBORNE[faction] : null;
 }
 
 /** Whether a character passes the filter. Characters with no known faction only show under "both". */

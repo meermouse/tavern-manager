@@ -30,6 +30,20 @@ describe('census', () => {
     expect(raceBuckets(chars, 'Alliance').map((b) => b.name)).not.toContain('Orc');
   });
 
+  it('lists Forever’s races, with each faction’s Skyborne however Blizzard names it', () => {
+    const chars = [
+      c('Mage', 'Skyborne', 20, {}),
+      c('Shaman', 'Windshaper Skyborne', 22),
+    ];
+    chars[0].faction = 'Alliance';
+    const alliance = raceBuckets(chars, 'Alliance');
+    expect(alliance.map((b) => b.name)).toEqual(['Human', 'Dwarf', 'Night Elf', 'Gnome', 'High Order Skyborne']);
+    expect(alliance.at(-1)!.characters).toEqual([chars[0]]);
+    const horde = raceBuckets(chars, 'Horde');
+    expect(horde.map((b) => b.name)).toEqual(['Orc', 'Undead', 'Tauren', 'Troll', 'Windshaper Skyborne']);
+    expect(horde.at(-1)!.characters).toEqual([chars[1]]);
+  });
+
   it('counts primary professions, adding unlisted ones', () => {
     const buckets = professionBuckets([
       c('Warrior', 'Orc', 20, { professions: [prof('Mining', 100), prof('Blacksmithing', 90)] }),

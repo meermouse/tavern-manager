@@ -27,6 +27,10 @@ describe('working out where a tavern is levelling', () => {
     expect(factionOf('ALLIANCE', null)).toBe('Alliance');
     expect(factionOf(null, 'Undead')).toBe('Horde');
     expect(factionOf(null, 'Gnome')).toBe('Alliance');
+    expect(factionOf(null, 'Windshaper Skyborne')).toBe('Horde');
+    expect(factionOf(null, 'High Order Skyborne')).toBe('Alliance');
+    expect(factionOf(null, 'Skyborne')).toBeNull();
+    expect(factionOf('Horde', 'Skyborne')).toBe('Horde');
     expect(factionOf(null, null)).toBeNull();
   });
 
