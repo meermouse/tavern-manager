@@ -27,6 +27,24 @@ If painting fails (for example, the image API's safety system rejects the prompt
 the post stays visible to admins only. It says why, and admins can **Try again** (same prompt) or **Remove** it.
 Admins can also remove a finished picture. A job that hasn't finished after 20 minutes counts as failed.
 
+## Special posts
+
+The tavern's **owner** (not other admins) gets a **✨ Special posts** button under **Post** in the feed's post box. It
+lists themed pictures of the whole tavern:
+
+- **🎄 Christmas**: every character in the tavern gathered round the tree in the common room, posted as "Merry
+  Christmas from The Prancing Pony".
+
+Picking one opens the same prompt dialog, and it's painted, posted, retried and removed like any other painting,
+except that only the owner can retry it. There's no limit of one each, so the owner can make another.
+
+Every character in the tavern is in the prompt, highest level first. The image API takes at most 16 reference images,
+so in a bigger tavern the first 16 with a render get theirs sent and the rest are described in words. Image models can
+lose count in a big crowd, so check the picture before sharing it further.
+
+To add another, add its caption and scene to `SPECIAL_POSTS` in `apps/api/src/images/specials.ts`, and its icon, name
+and description to `SPECIAL_POSTS` in `apps/web/src/specialPosts.ts`.
+
 ## What goes into the picture
 
 `apps/api/src/images/scene.ts` turns the post into a prompt. Only things that can be painted are used:
@@ -54,7 +72,7 @@ The prompt asks for no text, names, logos or UI in the image.
 
 Pictures come from the **OpenAI Images API** (`apps/api/src/images/generator.ts`):
 
-- With reference renders: `POST /v1/images/edits`, the prompt plus up to 8 character renders as `image[]`.
+- With reference renders: `POST /v1/images/edits`, the prompt plus up to 8 character renders (16 for a special post) as `image[]`.
   `input_fidelity=high` keeps faces and armour closer to the renders.
 - Without any (e.g. characters with no render yet): `POST /v1/images/generations` from the prompt alone.
 - 1536×1024, WebP. The picture is stored in the database (`generated_images.image`), typically a few hundred KB.
@@ -102,8 +120,10 @@ All under `/api/taverns/:id`.
 | Request | Who | Does |
 |---|---|---|
 | `POST /images` `{ eventId }` | Admins | Commission a painting of that post. `202 { eventId, imageId }`. `404` for a post the tavern can't see, `400` for one with nothing to paint, `409` if it already has a painting or another picture is being painted, `503` when not set up |
+| `POST /images` `{ special }` | Owner | Create a special post, e.g. `christmas`. `202 { eventId, imageId }`. `400` for an unknown one or a tavern with no characters, otherwise as above |
+| `POST /images/preview` `{ eventId }` or `{ special }` | As above | `{ prompt }`: what would be painted. Saves nothing |
 | `GET /images/:imageId` | Members | The picture (`Content-Type` from the API, cached privately; the URL changes on retry) |
-| `POST /images/:imageId/retry` | Admins | Paint a failed picture again with the same prompt. `202` |
+| `POST /images/:imageId/retry` | Admins (special posts: owner) | Paint a failed picture again with the same prompt. `202` |
 | `DELETE /images/:imageId` | Admins | Delete the picture and its post |
 
 The post is a `generated_image` feed event (tavern-scoped). Its `data`:
@@ -117,6 +137,8 @@ The post is a `generated_image` feed event (tavern-scoped). Its `data`:
   "image": { "id": "…", "status": "ready", "error": null, "url": "/api/taverns/…/images/…?v=1" }
 }
 ```
+
+A special post has `"special": "christmas"` instead of `sourceEventId`.
 
 `image.status` is `pending`, `generating`, `ready` or `failed`. `url` is set only when it's `ready`, `error` only when
 it's `failed`.

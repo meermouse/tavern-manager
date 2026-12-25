@@ -4,10 +4,11 @@ import { badRequest, jsonBody, requireUser, uuidParam, type AppDeps, type AppEnv
 import { tavernFeed } from '../feed.js';
 import { IMAGE_STATUS_SQL, runImageJob } from '../images/jobs.js';
 import { buildScene, PAINTABLE_KINDS, type SceneCharacter } from '../images/scene.js';
-import { adminTavern, tavernMembership } from '../tavernAccess.js';
+import { buildSpecialScene, SPECIAL_POSTS } from '../images/specials.js';
+import { adminTavern, requireOwner, tavernMembership, type TavernAccess } from '../tavernAccess.js';
 
 /**
- * Admin-only AI pictures of feed posts (see docs/generated-images.md). Generating takes a minute or so,
+ * Admin-only AI pictures of feed posts, and the owner's special posts (see docs/generated-images.md). Generating takes a minute or so,
  * so the request only saves the job and its feed post; the picture is painted in the background and the post shows
  * it once it's ready.
  */
@@ -41,8 +42,28 @@ export function imageRoutes(deps: AppDeps) {
   /** The longest prompt an admin may send (the image API's own limit is 32,000 characters). */
   const MAX_PROMPT = 32_000;
 
-  /** The post `body.eventId` names, checked to be paintable, and the scene that would be painted of it. */
-  async function sceneOf(tavern: { id: string; name: string }, userId: string, body: Record<string, unknown>) {
+  /** The special post `body.special` names (owner only), with every character in the tavern in it. */
+  async function specialSceneOf(tavern: TavernAccess, userId: string, key: unknown) {
+    requireOwner(tavern, userId);
+    const special = SPECIAL_POSTS.find((s) => s.key === key);
+    if (!special) badRequest('Unknown special post');
+    const cast = await db.query<SceneCharacter & { surname: string }>(
+      `select c.id, c.name, c.surname, c.class, c.race, c.gender, c.faction, c.level, c.title, c.render_url,
+         c.inset_url, c.avatar_url, c.equipment
+       from characters c join tavern_characters tc on tc.character_id = c.id
+       where tc.tavern_id = $1 order by c.level desc nulls last, c.name, c.id`,
+      [tavern.id],
+    );
+    if (!cast.length) badRequest('There are no characters in this tavern to paint');
+    return { eventId: null, special: special.key, scene: buildSpecialScene(special, cast, tavern.name), cast };
+  }
+
+  /**
+   * What `body` asks to have painted: a special post, or the post `eventId` names (checked to be paintable), with the
+   * scene that would be painted.
+   */
+  async function sceneOf(tavern: TavernAccess, userId: string, body: Record<string, unknown>) {
+    if (body.special !== undefined && body.special !== null) return specialSceneOf(tavern, userId, body.special);
     const eventId = typeof body.eventId === 'string' && /^\d{1,18}$/.test(body.eventId) ? body.eventId : null;
     if (!eventId) badRequest('eventId must be a post id');
 
@@ -66,11 +87,11 @@ export function imageRoutes(deps: AppDeps) {
     );
     const scene = buildScene(posts, characters, tavern.name);
     const cast = scene.characterIds.map((id) => characters.find((ch) => ch.id === id)!);
-    return { eventId, scene, cast };
+    return { eventId, special: null, scene, cast };
   }
 
   /**
-   * `{ eventId }`: the prompt a painting of this post would be painted from, so an admin can read and edit it before
+   * `{ eventId }` or `{ special }`: the prompt a painting of this post would be painted from, so an admin can read and edit it before
    * commissioning. Nothing is saved.
    */
   app.post('/taverns/:id/images/preview', async (c) => {
@@ -86,6 +107,8 @@ export function imageRoutes(deps: AppDeps) {
    * them can be painted, and each post once (unless its painting failed or was removed). `prompt` replaces the one
    * built from the post (see the preview route); the characters' renders are still sent as references. Returns the
    * new post's id.
+   *
+   * `{ special, prompt? }` (owner only) paints a special post of everyone in the tavern instead, e.g. `christmas`.
    */
   app.post('/taverns/:id/images', async (c) => {
     const user = requireUser(c);
@@ -98,13 +121,15 @@ export function imageRoutes(deps: AppDeps) {
       prompt = (body.prompt as string).trim();
       if (prompt.length > MAX_PROMPT) badRequest(`prompt can be at most ${MAX_PROMPT} characters`);
     }
-    const { eventId, scene, cast } = await sceneOf(tavern, user.id, body);
-    const [existing] = await db.query(
-      `select 1 from generated_images gi where gi.tavern_id = $1 and gi.source_event_id = $2::bigint
-         and ${IMAGE_STATUS_SQL} <> 'failed'`,
-      [tavern.id, eventId],
-    );
-    if (existing) throw new HTTPException(409, { message: 'That post already has a painting' });
+    const { eventId, special, scene, cast } = await sceneOf(tavern, user.id, body);
+    if (eventId) {
+      const [existing] = await db.query(
+        `select 1 from generated_images gi where gi.tavern_id = $1 and gi.source_event_id = $2::bigint
+           and ${IMAGE_STATUS_SQL} <> 'failed'`,
+        [tavern.id, eventId],
+      );
+      if (existing) throw new HTTPException(409, { message: 'That post already has a painting' });
+    }
     if (await inFlight(tavern.id)) {
       throw new HTTPException(409, { message: 'A picture is already being painted — wait for it to finish' });
     }
@@ -118,7 +143,7 @@ export function imageRoutes(deps: AppDeps) {
         JSON.stringify({
           caption: scene.caption,
           dungeon: scene.dungeon,
-          sourceEventId: eventId,
+          ...(special ? { special } : { sourceEventId: eventId }),
           characters: cast.map((ch) => ({
             id: ch.id, name: ch.name, surname: ch.surname, class: ch.class, level: ch.level, avatarUrl: ch.avatar_url,
           })),
@@ -153,17 +178,19 @@ export function imageRoutes(deps: AppDeps) {
     });
   });
 
-  /** Admin-only: try a failed (or lost) picture again, with the same prompt. */
+  /** Admin-only (special posts: owner-only): try a failed (or lost) picture again, with the same prompt. */
   app.post('/taverns/:id/images/:imageId/retry', async (c) => {
     const user = requireUser(c);
     const tavern = await adminTavern(db, uuidParam(c, 'id'), user.id);
     if (!deps.images) throw new HTTPException(503, { message: 'Image generation is not set up on this server' });
     const imageId = uuidParam(c, 'imageId');
-    const [row] = await db.query<{ status: string }>(
-      `select ${IMAGE_STATUS_SQL} as status from generated_images gi where gi.id = $1 and gi.tavern_id = $2`,
+    const [row] = await db.query<{ status: string; special: string | null }>(
+      `select ${IMAGE_STATUS_SQL} as status, e.data->>'special' as special
+       from generated_images gi left join feed_events e on e.id = gi.event_id where gi.id = $1 and gi.tavern_id = $2`,
       [imageId, tavern.id],
     );
     if (!row) throw new HTTPException(404, { message: 'Picture not found' });
+    if (row.special) requireOwner(tavern, user.id);
     if (row.status !== 'failed') badRequest('Only a picture that failed can be retried');
     if (await inFlight(tavern.id)) {
       throw new HTTPException(409, { message: 'A picture is already being painted — wait for it to finish' });

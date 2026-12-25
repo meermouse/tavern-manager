@@ -21,13 +21,13 @@ const judy = {
   ownerName: 'Alice',
 } as TavernCharacter;
 
-function renderComposer() {
-  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: '9' }), { status: 201 }));
+function renderComposer(isOwner = false) {
+  const fetchMock = vi.fn(async () => new Response(JSON.stringify({ id: '9', prompt: 'Snowy tavern' }), { status: 201 }));
   vi.stubGlobal('fetch', fetchMock);
   const qc = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
   render(
     <QueryClientProvider client={qc}>
-      <PostComposer tavernId="t1" viewer={viewer} characters={[judy]} />
+      <PostComposer tavernId="t1" viewer={viewer} characters={[judy]} isOwner={isOwner} />
     </QueryClientProvider>,
   );
   return fetchMock;
@@ -59,5 +59,23 @@ describe('PostComposer', () => {
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(JSON.parse(init.body as string)).toMatchObject({ characterId: 'c1' });
     expect(localStorage.getItem('post-as:t1')).toBe('c1');
+  });
+
+  it('offers special posts to the owner only', async () => {
+    renderComposer();
+    expect(screen.queryByRole('button', { name: /Special posts/ })).toBeNull();
+    cleanup();
+
+    const fetchMock = renderComposer(true);
+    fireEvent.click(screen.getByRole('button', { name: /Special posts/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Christmas/ }));
+    await screen.findByDisplayValue('Snowy tavern');
+    fireEvent.click(screen.getByRole('button', { name: 'Paint it' }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const calls = fetchMock.mock.calls as unknown as [string, RequestInit][];
+    expect(calls.map(([url]) => url)).toEqual(['/api/taverns/t1/images/preview', '/api/taverns/t1/images']);
+    expect(JSON.parse(calls[1][1].body as string)).toEqual({ special: 'christmas', prompt: 'Snowy tavern' });
+    // Done: the dialog and the list close.
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 });

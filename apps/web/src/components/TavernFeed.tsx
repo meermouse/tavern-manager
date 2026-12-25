@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient, type InfiniteData } from '@tanstack/react-query';
 import { useId, useState, type ReactNode } from 'react';
-import { api, type Cheers, type FeedEvent, type FeedFilters, type FeedPage } from '../api/client';
+import { api, type Cheers, type FeedEvent, type FeedFilters, type FeedPage, type PaintingSource } from '../api/client';
 import {
   feedKey,
   keys,
@@ -8,6 +8,7 @@ import {
   useGeneratedImages,
   useImagePrompt,
   useIsTavernAdmin,
+  useIsTavernOwner,
   useTavernFeed,
 } from '../api/hooks';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -16,6 +17,7 @@ import { CharacterLink } from './CharacterLink';
 import { ItemLink } from './ItemLink';
 import { Coins } from './Coins';
 import type { AuctionItem, AuctionSales } from '../api/client';
+import { SPECIAL_POSTS } from '../specialPosts';
 import { timeAgo } from '../time';
 import { ClassName, classKey } from './ClassName';
 
@@ -162,6 +164,13 @@ function headline(event: FeedEvent): Headline | null {
     case 'tavern_founded':
       return { icon: '🏠', text: <>{user} founded <strong>{d.tavernName ?? 'the tavern'}</strong></> };
     case 'generated_image':
+      if (d.special) {
+        return {
+          icon: SPECIAL_POSTS.find((s) => s.key === d.special)?.icon ?? '✨',
+          className: 'generated-image',
+          text: <strong>{d.caption ?? 'A special post'}</strong>,
+        };
+      }
       return {
         icon: '🎨',
         className: 'generated-image',
@@ -385,7 +394,8 @@ function PartyNames({ characters }: { characters: NonNullable<FeedEvent['data'][
 
 /** Admin controls for a generated picture that failed. */
 export interface ImageActions {
-  retry: (imageId: string) => void;
+  /** Left out when you can't retry it (special posts are the owner's). */
+  retry?: (imageId: string) => void;
   remove: (imageId: string) => void;
   busy?: boolean;
 }
@@ -417,9 +427,11 @@ function GeneratedPicture({ event, actions }: { event: FeedEvent; actions?: Imag
         </p>
         {actions && (
           <div className="feed-picture-actions">
-            <button type="button" className="ghost small" disabled={actions.busy} onClick={() => actions.retry(image.id)}>
-              Try again
-            </button>
+            {actions.retry && (
+              <button type="button" className="ghost small" disabled={actions.busy} onClick={() => actions.retry?.(image.id)}>
+                Try again
+              </button>
+            )}
             <button type="button" className="ghost small" disabled={actions.busy} onClick={() => actions.remove(image.id)}>
               Remove
             </button>
@@ -645,25 +657,27 @@ export function FeedPost({
 }
 
 /**
- * Admins only: shows the prompt the painting will be made from, in a box they can edit, before commissioning it.
+ * Admins only (special posts: the owner): shows the prompt the painting will be made from, in a box they can edit, before commissioning it.
  * The characters' renders are still sent along as reference images.
  */
 export function CommissionDialog({
   tavernId,
-  event,
+  source,
+  title = 'Commission a painting',
   busy,
   error,
   onConfirm,
   onCancel,
 }: {
   tavernId: string;
-  event: FeedEvent;
+  source: PaintingSource;
+  title?: string;
   busy?: boolean;
   error?: string | null;
   onConfirm: (prompt: string) => void;
   onCancel: () => void;
 }) {
-  const preview = useImagePrompt(tavernId, event.id);
+  const preview = useImagePrompt(tavernId, source);
   // null until edited: show the suggested prompt as it loads.
   const [edited, setEdited] = useState<string | null>(null);
   const prompt = edited ?? preview.data?.prompt ?? '';
@@ -671,7 +685,7 @@ export function CommissionDialog({
   const changed = edited !== null && preview.data && edited !== preview.data.prompt;
   return (
     <ConfirmDialog
-      title="Commission a painting"
+      title={title}
       confirmLabel="Paint it"
       className="commission-dialog"
       busy={busy}
@@ -724,6 +738,7 @@ export function TavernFeed({
   const feed = useTavernFeed(tavernId, filters);
   const cheer = useCheer(tavernId, viewerName, filters);
   const isAdmin = useIsTavernAdmin(tavernId);
+  const isOwner = useIsTavernOwner(tavernId);
   const images = useGeneratedImages(tavernId);
   const deletePost = useDeleteFeedPost(tavernId);
   const [deleting, setDeleting] = useState<FeedEvent | null>(null);
@@ -797,7 +812,7 @@ export function TavernFeed({
             key={e.id}
             event={e}
             onCheer={() => cheer.mutate({ eventId: e.id, on: !e.cheers.cheeredByMe })}
-            imageActions={imageActions}
+            imageActions={imageActions && e.data.special && !isOwner ? { ...imageActions, retry: undefined } : imageActions}
             commission={commissionFor(e)}
             onDelete={
               isAdmin || (e.kind === 'user_post' && !!viewerId && e.user?.id === viewerId)
@@ -813,7 +828,7 @@ export function TavernFeed({
       {commissioning && (
         <CommissionDialog
           tavernId={tavernId}
-          event={commissioning}
+          source={{ eventId: commissioning.id }}
           busy={images.generate.isPending}
           error={images.generate.error?.message}
           onCancel={() => setCommissioning(null)}

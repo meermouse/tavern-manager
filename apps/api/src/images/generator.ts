@@ -155,8 +155,8 @@ export function createMockImageGenerator(): ImageGenerator {
       const setting = /^Setting: (?:inside the dungeon )?(.*?)(?: — |, a World| \(|\.?$)/m.exec(prompt)?.[1] ?? 'Azeroth';
       const cast = [...prompt.matchAll(/^\d+\. ([^,]+), a (.*?)\.(?: |$)/gm)].map((m) => `${m[1]} — ${m[2]}`);
       const rows = cast
-        .slice(0, 8)
-        .map((line, i) => `<text x="80" y="${330 + i * 52}" font-size="30">${esc(line)}</text>`)
+        .slice(0, 24)
+        .map((line, i) => `<text x="${i < 12 ? 80 : 800}" y="${330 + (i % 12) * 52}" font-size="${cast.length > 12 ? 22 : 30}">${esc(line)}</text>`)
         .join('');
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" font-family="Georgia, serif">
         <defs><radialGradient id="g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#f3e2bd"/><stop offset="1" stop-color="#b98e55"/></radialGradient></defs>

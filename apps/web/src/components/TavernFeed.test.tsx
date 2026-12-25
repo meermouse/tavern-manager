@@ -352,7 +352,7 @@ describe('CommissionDialog', () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <QueryClientProvider client={qc}>
-        <CommissionDialog tavernId="t1" event={post({ id: '7' })} onConfirm={onConfirm} onCancel={vi.fn()} />
+        <CommissionDialog tavernId="t1" source={{ eventId: '7' }} onConfirm={onConfirm} onCancel={vi.fn()} />
       </QueryClientProvider>,
     );
     return { fetchMock, onConfirm };

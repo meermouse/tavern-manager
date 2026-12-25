@@ -30,5 +30,10 @@ export async function adminTavern(db: Db, tavernId: string, userId: string): Pro
   return tavern;
 }
 
+/** Throws a 403 unless the user is the tavern's owner (other admins aren't enough). */
+export function requireOwner(tavern: TavernAccess, userId: string): void {
+  if (tavern.owner_id !== userId) throw new HTTPException(403, { message: 'Only the tavern owner can do that' });
+}
+
 /** A character's IRL name in a tavern: the admin-set name if there is one, else the owner's display name. */
 export const IRL_NAME_SQL = 'coalesce(tc.irl_name, u.display_name)';

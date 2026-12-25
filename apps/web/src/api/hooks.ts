@@ -1,5 +1,14 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { api, ApiError, type Character, type FeedFilters, type NewDungeonRun, type NewPost, type Role } from './client';
+import {
+  api,
+  ApiError,
+  type Character,
+  type FeedFilters,
+  type NewDungeonRun,
+  type NewPost,
+  type PaintingSource,
+  type Role,
+} from './client';
 
 export const keys = {
   me: ['me'] as const,
@@ -50,14 +59,24 @@ export function useTavern(id: string) {
   return useQuery({ queryKey: keys.tavern(id), queryFn: () => api.tavern(id) });
 }
 
-/** Whether you're an admin of the tavern (false outside a tavern, or until it has loaded). */
-export function useIsTavernAdmin(tavernId: string | undefined) {
+/** Your rights in the tavern (none outside a tavern, or until it has loaded). */
+function useTavernRights(tavernId: string | undefined) {
   const tavern = useQuery({
     queryKey: keys.tavern(tavernId ?? ''),
     queryFn: () => api.tavern(tavernId!),
     enabled: !!tavernId,
   });
-  return !!tavernId && !!tavern.data?.isAdmin;
+  return { isAdmin: !!tavernId && !!tavern.data?.isAdmin, isOwner: !!tavernId && !!tavern.data?.isOwner };
+}
+
+/** Whether you're an admin of the tavern. */
+export function useIsTavernAdmin(tavernId: string | undefined) {
+  return useTavernRights(tavernId).isAdmin;
+}
+
+/** Whether you own the tavern. */
+export function useIsTavernOwner(tavernId: string | undefined) {
+  return useTavernRights(tavernId).isOwner;
 }
 
 /** Admin actions on one of a tavern's characters: set its IRL name, or remove it from the tavern. */
@@ -139,14 +158,14 @@ export function useDeleteFeedPost(tavernId: string) {
   });
 }
 
-/** Admin actions on generated pictures: commission one of a post, retry a failed one, or take one down. */
+/** Admin actions on generated pictures: commission one of a post (or, as owner, a special post), retry a failed one, or take one down. */
 export function useGeneratedImages(tavernId: string) {
   const qc = useQueryClient();
   const refetch = () => qc.invalidateQueries({ queryKey: keys.feed(tavernId) });
   return {
     generate: useMutation({
-      mutationFn: ({ eventId, prompt }: { eventId: string; prompt?: string }) =>
-        api.generateImage(tavernId, eventId, prompt),
+      mutationFn: ({ prompt, ...source }: PaintingSource & { prompt?: string }) =>
+        api.generateImage(tavernId, source, prompt),
       onSuccess: refetch,
     }),
     retry: useMutation({ mutationFn: (imageId: string) => api.retryImage(tavernId, imageId), onSuccess: refetch }),
@@ -154,11 +173,11 @@ export function useGeneratedImages(tavernId: string) {
   };
 }
 
-/** Admin only: the prompt a painting of this post would be painted from, fetched fresh each time it's asked for. */
-export function useImagePrompt(tavernId: string, eventId: string) {
+/** Admin only: the prompt this painting would be painted from, fetched fresh each time it's asked for. */
+export function useImagePrompt(tavernId: string, source: PaintingSource) {
   return useQuery({
-    queryKey: ['imagePrompt', tavernId, eventId],
-    queryFn: () => api.imagePrompt(tavernId, eventId),
+    queryKey: ['imagePrompt', tavernId, source],
+    queryFn: () => api.imagePrompt(tavernId, source),
     staleTime: 0,
     gcTime: 0,
     retry: false,
