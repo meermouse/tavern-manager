@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createOpenAiImageGenerator, unsupportedParam, type ImageGenerator } from '../src/images/generator.js';
 import { runImageJob } from '../src/images/jobs.js';
 import { buildScene, type SceneCharacter } from '../src/images/scene.js';
+import { buildSpecialScene, SPECIAL_POSTS } from '../src/images/specials.js';
 import { setup } from './helpers.js';
 
 /** An image generator that records what it was asked for. */
@@ -224,6 +225,47 @@ describe('generated images', () => {
     expect(ids).not.toContain(imageId);
   });
 
+  it('lets only the owner create a Christmas post, with everyone in the tavern in it', async () => {
+    const w = await world();
+    const path = `/api/taverns/${w.tavern.id}/images`;
+    // Being an admin isn't enough.
+    await w.db.query('update tavern_members set is_admin = true where tavern_id = $1', [w.tavern.id]);
+    expect((await w.bob.post(path, { special: 'christmas' })).status).toBe(403);
+    expect((await w.bob.post(`${path}/preview`, { special: 'christmas' })).status).toBe(403);
+    expect((await w.alice.post(path, { special: 'nope' })).status).toBe(400);
+    expect(w.calls).toHaveLength(0);
+
+    const preview = await w.alice.post(`${path}/preview`, { special: 'christmas' });
+    expect(preview.body.prompt).toContain('Christmas tree');
+    expect((await w.alice.post(path, { special: 'christmas', prompt: preview.body.prompt })).status).toBe(202);
+    expect(w.calls[0].prompt).toContain('Judgement');
+    expect(w.calls[0].prompt).toContain('Grimtusk');
+    expect(w.calls[0].references).toHaveLength(2);
+
+    const post = (await w.bob.get(`/api/taverns/${w.tavern.id}/feed`)).body.events[0];
+    expect(post.data).toMatchObject({
+      special: 'christmas',
+      caption: 'Merry Christmas from The Prancing Pony',
+      image: { status: 'ready' },
+    });
+    expect(post.data.characters.map((c: { name: string }) => c.name).sort()).toEqual(['Grimtusk', 'Judgement']);
+  });
+
+  it('lets only the owner retry a special post that failed', async () => {
+    const w = await world({ fail: 'Nope' });
+    const path = `/api/taverns/${w.tavern.id}/images`;
+    await w.db.query('update tavern_members set is_admin = true where tavern_id = $1', [w.tavern.id]);
+    const { imageId } = (await w.alice.post(path, { special: 'christmas' })).body;
+    expect((await w.bob.post(`${path}/${imageId}/retry`)).status).toBe(403);
+    expect((await w.alice.post(`${path}/${imageId}/retry`)).status).toBe(202);
+  });
+
+  it('has nobody to paint in an empty tavern', async () => {
+    const w = await world();
+    const empty = (await w.alice.post('/api/taverns', { name: 'Empty' })).body;
+    expect((await w.alice.post(`/api/taverns/${empty.id}/images`, { special: 'christmas' })).status).toBe(400);
+  });
+
   it('is unavailable without an image generator', async () => {
     const ctx = await setup({ images: null });
     const alice = await ctx.login('Alice#1234');
@@ -305,6 +347,18 @@ describe('buildScene', () => {
     expect(crowned.caption).toBe('Grimtusk is crowned Head Chef');
     expect(crowned.prompt).toContain('crowned with the tavern title “Head Chef”');
     expect(crowned.prompt).not.toContain('gloating');
+  });
+
+  it('puts everyone in a special post, with references for as many as the image API takes', () => {
+    const everyone = Array.from({ length: 20 }, (_, i) =>
+      ch({ id: `c${i}`, name: `Hero${i}`, render_url: `https://r.example/${i}.png` }),
+    );
+    const scene = buildSpecialScene(SPECIAL_POSTS[0], everyone, 'Pony');
+    expect(scene.characterIds).toHaveLength(20);
+    expect(scene.references).toHaveLength(16);
+    expect(scene.prompt).toContain('20 in total');
+    expect(scene.prompt).toMatch(/16\. Hero15, .*Match reference image 16/);
+    expect(scene.prompt).toMatch(/20\. Hero19, .*Give them armour typical of a Warrior/);
   });
 
   it('skips non-https renders and caps the cast', () => {

@@ -270,6 +270,7 @@ function FeedView({
   characters,
   postAs,
   viewer,
+  isOwner,
   include,
 }: {
   tavernId: string;
@@ -277,13 +278,14 @@ function FeedView({
   /** The viewer's characters in the tavern (whatever the faction filter), which they can post as. */
   postAs: TavernCharacter[];
   viewer: Me | null | undefined;
+  isOwner: boolean;
   include?: (e: FeedEvent) => boolean;
 }) {
   const [filters, setFilters] = useFeedFilters();
   const apiFilters = useMemo(() => toFeedFilters(filters), [filters]);
   return (
     <div className="stack feed-view">
-      {viewer && <PostComposer tavernId={tavernId} viewer={viewer} characters={postAs} />}
+      {viewer && <PostComposer tavernId={tavernId} viewer={viewer} characters={postAs} isOwner={isOwner} />}
       <FeedFilterBar value={filters} onChange={setFilters} characters={characters} viewerId={viewer?.id} />
       <TavernFeed
         tavernId={tavernId}
@@ -385,6 +387,7 @@ export function TavernDetailPage() {
               characters={visible}
               postAs={t.characters.filter((c) => c.ownerId === me.data?.id)}
               viewer={me.data}
+              isOwner={t.isOwner}
               include={faction === 'both' ? undefined : includePost}
             />
           </WithCharacterDetails>

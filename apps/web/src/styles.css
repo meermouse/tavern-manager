@@ -870,6 +870,9 @@ button.details-portrait.enlargeable:hover .enlarge-hint, button.details-portrait
 .post-composer-actions { display: flex; align-items: center; gap: 0.6rem; }
 .post-composer-count { margin-left: auto; }
 .post-composer .error { margin: 0; }
+.special-posts { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+.special-posts-list { list-style: none; margin: 0; padding: 0.6rem; width: 100%; box-sizing: border-box; display: grid; gap: 0.5rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; }
+.special-posts-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.6rem; }
 .feed-text { margin: 0.35rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
 .feed-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; margin: 0.55rem 0 0; max-width: 480px; }
 .feed-gallery.single { grid-template-columns: minmax(0, 1fr); }

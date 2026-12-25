@@ -135,7 +135,7 @@ function quoted(names: string[]): string {
 }
 
 /** "Judgement, a female Human Paladin of the Alliance". */
-function describe(c: SceneCharacter): string {
+export function describeCharacter(c: SceneCharacter): string {
   const what = [c.gender?.toLowerCase(), c.race, c.class ?? 'adventurer'].filter(Boolean).join(' ');
   const level = c.level != null && c.level >= MAX_LEVEL ? 'max-level ' : '';
   const faction = c.faction ? ` of the ${c.faction}` : '';
@@ -150,6 +150,23 @@ function visibleGear(c: SceneCharacter, limit = 3): string[] {
     .sort((a, b) => VISIBLE_SLOTS.indexOf(String(a.slot)) - VISIBLE_SLOTS.indexOf(String(b.slot)))
     .slice(0, limit)
     .map((i) => `“${i.name}” (${String(i.slot).toLowerCase()})`);
+}
+
+/**
+ * Reference images for up to `limit` of the cast: the full-body render when there is one. Only https URLs (the mock
+ * data uses data: SVGs). `refIndex` is each character's image number, from 1.
+ */
+export function characterReferences(cast: SceneCharacter[], limit: number) {
+  const references: ImageReference[] = [];
+  const refIndex = new Map<string, number>();
+  for (const c of cast) {
+    if (references.length >= limit) break;
+    const url = [c.render_url, c.inset_url, c.avatar_url].find((u) => !!u && /^https:\/\//i.test(u));
+    if (!url) continue;
+    references.push({ url, label: `${c.name}, ${[c.race, c.class].filter(Boolean).join(' ')}`.trim() });
+    refIndex.set(c.id, references.length);
+  }
+  return { references, refIndex };
 }
 
 function postCharacterIds(post: ScenePost): string[] {
@@ -181,15 +198,7 @@ export function buildScene(posts: ScenePost[], characters: SceneCharacter[], tav
   const cast = order.slice(0, MAX_SCENE_CHARACTERS).map((id) => byId.get(id)!);
   const inCast = (id: string | undefined) => !!id && cast.some((c) => c.id === id);
 
-  // Reference images: the full-body render when there is one. Only https URLs (the mock data uses data: SVGs).
-  const references: ImageReference[] = [];
-  const refIndex = new Map<string, number>();
-  for (const c of cast) {
-    const url = [c.render_url, c.inset_url, c.avatar_url].find((u) => !!u && /^https:\/\//i.test(u));
-    if (!url) continue;
-    references.push({ url, label: `${c.name}, ${[c.race, c.class].filter(Boolean).join(' ')}`.trim() });
-    refIndex.set(c.id, references.length);
-  }
+  const { references, refIndex } = characterReferences(cast, MAX_SCENE_CHARACTERS);
 
   const dungeon = focus ? (focus.data.dungeon as string) : null;
   const titleScene = titlePost ? titleAction(titlePost, byId, cast) : null;
@@ -231,7 +240,7 @@ export function buildScene(posts: ScenePost[], characters: SceneCharacter[], tav
     lines.push(`Characters (show each exactly once, ${cast.length === 1 ? 'alone' : 'together'} in the scene):`);
     cast.forEach((c, i) => {
       const ref = refIndex.get(c.id);
-      const parts = [`${i + 1}. ${describe(c)}.`];
+      const parts = [`${i + 1}. ${describeCharacter(c)}.`];
       if (ref) parts.push(`Match reference image ${ref}: same face, hair, armour and colours.`);
       else parts.push(`Give them armour and weapons typical of a ${c.class ?? 'adventurer'}.`);
       const gear = visibleGear(c);

@@ -1,3 +1,5 @@
+import type { SpecialKey } from '../specialPosts';
+
 export type Region = 'us' | 'eu' | 'kr' | 'tw';
 export type CharacterStatus = 'ok' | 'pending' | 'error';
 export type Role = 'tank' | 'healer' | 'damage';
@@ -286,6 +288,9 @@ export interface AuctionMarket {
 }
 
 /** An AI painting an admin commissioned of a post, and how painting it is going. */
+/** What to paint: a feed post, or a special post of the whole tavern. */
+export type PaintingSource = { eventId: string } | { special: SpecialKey };
+
 export interface GeneratedImage {
   id: string;
   status: 'pending' | 'generating' | 'ready' | 'failed';
@@ -345,6 +350,8 @@ export interface FeedEvent {
     /** generated_image: what it shows (e.g. "The Deadmines with Judy and Grim") and the post it's a painting of. */
     caption?: string;
     sourceEventId?: string;
+    /** generated_image: which special post it is (see specialPosts.ts), if it's one of those rather than a painting of a post. */
+    special?: string;
     image?: GeneratedImage;
     /** title_gained: the tavern title and the new holder's winning score. `characters` tags the new holder, then
      * the one they took it from (character titles). */
@@ -498,12 +505,12 @@ export const api = {
   },
   setCheer: (tavernId: string, eventId: string, on: boolean) =>
     request<Cheers>(on ? 'PUT' : 'DELETE', `/api/taverns/${tavernId}/feed/${eventId}/cheers`),
-  /** Admin only: commission a painting of a feed post. It's painted in the background. */
-  generateImage: (tavernId: string, eventId: string, prompt?: string) =>
-    request<{ eventId: string; imageId: string }>('POST', `/api/taverns/${tavernId}/images`, { eventId, prompt }),
-  /** Admin only: the prompt a painting of this post would be painted from (nothing is saved). */
-  imagePrompt: (tavernId: string, eventId: string) =>
-    request<{ prompt: string }>('POST', `/api/taverns/${tavernId}/images/preview`, { eventId }),
+  /** Admin only (special posts: owner only): commission a painting. It's painted in the background. */
+  generateImage: (tavernId: string, source: PaintingSource, prompt?: string) =>
+    request<{ eventId: string; imageId: string }>('POST', `/api/taverns/${tavernId}/images`, { ...source, prompt }),
+  /** Admin only: the prompt this painting would be painted from (nothing is saved). */
+  imagePrompt: (tavernId: string, source: PaintingSource) =>
+    request<{ prompt: string }>('POST', `/api/taverns/${tavernId}/images/preview`, source),
   retryImage: (tavernId: string, imageId: string) =>
     request<{ ok: true }>('POST', `/api/taverns/${tavernId}/images/${imageId}/retry`),
   /** Post to a tavern's feed as yourself, or (`characterId`) as one of your characters there. `images` are data URLs. */

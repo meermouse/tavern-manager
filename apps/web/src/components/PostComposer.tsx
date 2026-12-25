@@ -3,6 +3,7 @@ import type { Me, TavernCharacter } from '../api/client';
 import { useCreatePost } from '../api/hooks';
 import { MAX_POST_IMAGES, prepareImage } from '../postImages';
 import { CharacterAvatar } from './CharacterAvatar';
+import { SpecialPosts } from './SpecialPosts';
 
 /** The longest a post may be (matches the API's MAX_POST_TEXT). */
 export const MAX_POST_TEXT = 2000;
@@ -34,11 +35,14 @@ export function PostComposer({
   tavernId,
   viewer,
   characters,
+  isOwner,
 }: {
   tavernId: string;
   viewer: Me;
   /** Your characters in this tavern, any of which you can post as. */
   characters: TavernCharacter[];
+  /** The tavern's owner can also create special posts. */
+  isOwner?: boolean;
 }) {
   const create = useCreatePost(tavernId);
   const [text, setText] = useState('');
@@ -202,6 +206,7 @@ export function PostComposer({
           {create.isPending ? 'Posting…' : 'Post'}
         </button>
       </div>
+      {isOwner && <SpecialPosts tavernId={tavernId} />}
     </form>
   );
 }
